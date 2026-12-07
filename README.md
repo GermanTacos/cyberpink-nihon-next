@@ -72,3 +72,10 @@ several themes are pre-made and shipped, and more will exist in their own reposi
             bis</td>
     </tr>
 </table>
+
+---
+
+### credits
+
+josh: original cyberpink nihon concept
+hifumi: original mascot
