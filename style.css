@@ -1,0 +1,1041 @@
+/****************************
+ *
+ * Tokens
+ * Colors and the content width live here, so a retheme is a one-file edit.
+ * The dashboard colors match utils/dashboard.css on the site.
+ *
+ ****************************/
+:root {
+	color-scheme: light; /* dark scrollbars and form controls; a light theme sets this to light */
+
+	--content-width: 760px; /* the widest the home dashboard grows; the nav rows fill the left column */
+	--widget-width: 160px; /* github square and server list width */
+	--widget-font-size: clamp(0.75em, 3.6vw, 0.85em); /* same clamp as .popup and .lyrics, a step smaller */
+	--weather-font-size: clamp(0.8em, 3.6vw, 0.95em);
+	
+	--title-font-size: clamp(1.5em, 12vw, 3em);
+	--time-font-size: clamp(1em, 12vw, 1.85em);
+	--device-font-size: clamp(0.85em, 3.6vw, 1.125em);
+	--nav-font-size: clamp(0.75em, 4.2vw, 1.35em);
+
+	--color-bg: #ffffff; /* Change the page background color */
+	--color-line: #a0a0a0; /* Change the border color */
+	--color-surface: #ffffff; /* Change the popup background color */
+	--color-surface-raised: #000000; /* Change the headshot backdrop color */
+	--color-shadow: #000000; /* Change the shadow color under popups and the side images */
+	--color-pulse: #ededed; /* Change the live dot's pulse color */
+
+	--color-text-strong: #000000; /* Change the greeting text color */
+	--color-text: #404040; /* Change the date text color */
+	--color-text-muted: #404040; /* Change the navigation header text color */
+	--color-text-footer: #404040; /* Change the time color */
+
+	--color-accent: #0000ee; /* Change the navigation link text color */
+	--color-accent-hover: #551a8b; /* Change the navigation link text color on hover and focus */
+
+	--color-win: #00ff00; /* Change the win color */
+	--color-loss: #ff0000; /* Change the loss color */
+	--color-live: #d45b5b; /* Change the live dot color */
+
+	--color-usage-ok: #00ff00; /* Change the server meter color below the high mark */
+	--color-usage-high: #ff0000; /* Change the server meter color at or above the high mark */
+
+	--level-0: #cccccc; /* Change the github activity colors: none, then four greens */
+	--level-1: #a2d8a2;
+	--level-2: #72e572;
+	--level-3: #3cf23c;
+	--level-4: #00ff00;
+	
+	--left-image-url: url(""); /* Side border images */
+	--right-image-url: url("");
+}
+
+/****************************
+ *
+ * Default Styling
+ *
+ ****************************/
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+html {
+	box-sizing: border-box;
+}
+html,
+body {
+	height: 100%;
+	margin: 0;
+}
+body {
+	position: relative;
+	font-family: "Cabin", sans-serif;
+}
+[hidden] {
+	display: none !important; /* the hidden attribute always wins, even over an element's own display rule */
+}
+
+/****************************
+ *
+ * Links
+ *
+ ****************************/
+a {
+	color: var(--color-accent);
+	text-decoration: none;
+	text-transform: lowercase;
+}
+a:hover,
+a:focus {
+	color: var(--color-accent-hover);
+	transition: 0.5s color ease; /* only on hover and focus, so the color fades in and snaps back */
+}
+a.is-down { /* set by scripts/status.js while the service behind the link can't be reached */
+	color: var(--color-loss);
+}
+a.is-down:hover,
+a.is-down:focus {
+	color: color-mix(in srgb, var(--color-loss), var(--color-text-strong) 35%);
+}
+
+/****************************
+ *
+ * Section
+ *
+ ****************************/
+section {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	height: 100%;
+	width: 100%;
+	padding: 25px;
+	overflow: auto;
+	background-color: var(--color-bg);
+}
+
+/****************************
+ *
+ * Header
+ *
+ ****************************/
+header {
+	position: relative;
+	margin: 25px auto 10px;
+	width: 100%;
+	max-width: var(--content-width);
+}
+header h1 {
+	display: inline-block;
+	margin: 0 0 5px;
+	color: var(--color-text-strong);
+	font-size: var(--title-font-size);
+	font-weight: bold;
+}
+header h2 {
+	margin: 0;
+	color: var(--color-text);
+	font-size: var(--time-font-size);
+	font-weight: bold;
+}
+
+/****************************
+ *
+ * Main
+ *
+ ****************************/
+main nav {
+	margin: 0 auto;
+	padding: 0.55em 0;
+	border-bottom: 2px solid var(--color-line);
+	width: 100%;
+	max-width: var(--content-width);
+}
+main nav:first-child {
+	border-top: 2px solid var(--color-line);
+}
+main nav h5 {
+	display: inline-block;
+	margin: 0;
+	padding-right: 5px;
+	color: var(--color-text-muted);
+	font-size: var(--nav-font-size);
+	font-weight: 400;
+	text-transform: lowercase;
+}
+main nav ul {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+main nav ul li {
+	display: inline-block;
+	padding: 0 0.3em; /* scales with the text instead of a fixed 5px */
+}
+main nav ul li a {
+	font-size: var(--nav-font-size);
+}
+
+/****************************
+ *
+ * Footer
+ *
+ ****************************/
+footer {
+	position: relative;
+	margin: 5px auto 25px;
+	width: 100%;
+	max-width: var(--content-width);
+}
+footer h3 {
+	margin: 0;
+	color: var(--color-text-footer);
+	font-size: var(--time-font-size);
+	font-weight: bold;
+	text-align: right;
+}
+
+/****************************
+ *
+ * Popup
+ * A floating card for hover, focus and tap overlays: the live score card and the lyrics card.
+ * Add class="popup", position it with inline left/top (it is fixed to the viewport), and toggle the
+ * hidden attribute. Add your own class for its contents, and for a size if the content needs one.
+ *
+ ****************************/
+.popup {
+	position: fixed;
+	z-index: 100;
+	max-width: min(340px, calc(100vw - 20px));
+	padding: 10px 14px;
+	background-color: var(--color-surface);
+	border: 2px solid var(--color-line);
+	box-shadow: 0 0 20px #000;
+	font-size: clamp(0.75em, 3.6vw, 1em);
+	text-transform: lowercase;
+	pointer-events: none; /* the card never steals the hover that opened it */
+}
+
+/****************************
+ *
+ * Lyrics
+ * Two lyric lines in the bottom left; the popup card (see .popup) holds the song details.
+ *
+ ****************************/
+.lyrics {
+	position: fixed;
+	bottom: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 50;
+	max-width: min(var(--content-width), calc(100vw - 20px));
+	color: var(--color-text-muted);
+	font-size: clamp(0.75em, 3.6vw, 1em);
+}
+.lyrics:hover,
+.lyrics:focus {
+	color: var(--color-text);
+	transition: 0.5s color ease; /* only on hover and focus, so the color fades in and snaps back */
+}
+.lyrics p {
+	margin: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-transform: lowercase;
+	font-style: italic;
+	text-align: center;
+}
+.lyrics:hover p,
+.lyrics:focus p {
+	overflow: visible;
+	white-space: normal; /* long lines expand and wrap on hover */
+}
+.popup.lyrics-card {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-transform: none;
+}
+.lyrics-art {
+	flex: none;
+	width: 6em;
+	height: 6em;
+	object-fit: cover;
+}
+.lyrics-text {
+	min-width: 0;
+}
+.lyrics-text div + div {
+	margin-top: 0.25em;
+}
+.lyrics-song {
+	color: var(--color-text-strong);
+	font-size: 1.25em;
+	font-weight: bold;
+}
+.lyrics-artist {
+	color: var(--color-accent);
+	font-size: 1em;
+}
+.lyrics-meta {
+	color: var(--color-text-muted);
+	font-size: 1em;
+}
+
+/****************************
+ *
+ * Images
+ *
+ ****************************/
+.left-image,
+.right-image { 
+	display: none;
+}
+@media (min-width: 1400px) {
+	.left-image,
+	.right-image {
+		display: block;
+		position: absolute;
+		bottom: 0px;
+		width: auto;
+		height: 100%;
+		filter: drop-shadow(0px 0px 20px #000000);
+		z-index: 1337;
+	}
+	.left-image {
+		left: 0px;
+		content: var(--left-image-url)
+	}
+	.right-image {
+		right: 0px;
+		content: var(--right-image-url)
+	}
+}
+.map-token {
+	position: sticky;
+	bottom: 0px;
+	right: 0px;
+	max-width: 100%;
+	z-index: 69;
+}
+
+/****************************
+ *
+ * Home layout
+ *
+ *   header + date + weather | nba (fills the gap) | github, 160 x 160
+ *   nav links + time                              | servers
+ *
+ * The top row is as tall as the github square. The nba widget is centered on that square,
+ * the title block stays at the top.
+ *
+ ****************************/
+.dash {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--widget-width);
+	grid-template-areas:
+		"top github"
+		"nav servers";
+	gap: 20px 20px;
+	align-items: start;
+	width: 100%;
+	max-width: var(--content-width);
+	margin: auto; /* centers inside the flex-column section, and stays scrollable when tall */
+}
+.dash-top {
+	grid-area: top;
+	align-self: stretch;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 30px;
+	min-width: 0;
+}
+.dash-github {
+	grid-area: github;
+}
+.dash-nav {
+	grid-area: nav;
+	min-width: 0;
+}
+.dash-servers {
+	grid-area: servers;
+}
+
+/* Narrow screens: one column */
+@media (max-width: 760px) {
+	.dash {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"top"
+			"github"
+			"nav"
+			"servers";
+	}
+}
+
+/* The header, nav and footer keep their look above, but fill the left column
+   instead of the full content width */
+.ident {
+	flex: 0 0 auto;
+	align-self: flex-start;
+}
+.ident header {
+	margin: 0;
+	max-width: none;
+}
+.dash-nav nav {
+	margin: 0;
+	max-width: none;
+}
+.dash-nav footer {
+	margin: 5px 0 0;
+	max-width: none;
+}
+
+/****************************
+ *
+ * Weather
+ * Rows under the date: city, local time, icon, temperature. Each row is a subgrid so it has a box to
+ * hover and focus; scripts/weather.js fills it in. Hovering or focusing a row opens the forecast card.
+ *
+ ****************************/
+.weather {
+	display: grid;
+	grid-template-columns: auto auto auto auto;
+	justify-content: start;
+	align-items: center;
+	gap: 3px 8px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--weather-font-size);
+	text-transform: lowercase;
+}
+.weather li {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: center;
+	cursor: default;
+}
+.weather li:focus-visible {
+	outline: 1px solid var(--color-text-muted);
+	outline-offset: 3px;
+}
+.weather-city {
+	color: var(--color-text-strong);
+	font-weight: bold;
+}
+.weather-time {
+	color: var(--color-text);
+	font-variant-numeric: tabular-nums;
+}
+.weather-temp {
+	color: var(--color-text-muted);
+	white-space: nowrap;
+}
+.weather-icon {
+	width: 1.2em;
+	height: 1.2em;
+	fill: none;
+	stroke: var(--color-text-strong);
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.weather-icon .accent {
+	stroke: var(--color-accent);
+}
+.weather-icon .accent-fill {
+	fill: var(--color-accent);
+	stroke: var(--color-accent);
+}
+
+/* Hover card: a .popup (see above), opened by hovering or focusing a row */
+.weather-card {
+	width: 380px;
+	max-width: min(380px, calc(100vw - 20px));
+}
+.weather-card-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+.weather-card-city {
+	color: var(--color-text-strong);
+	font-size: 1.15em;
+	font-weight: bold;
+}
+.weather-card-offset {
+	color: var(--color-text-muted);
+}
+.weather-now {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+}
+.weather-now .weather-icon {
+	flex: none;
+	width: 1.9em;
+	height: 1.9em;
+}
+.weather-now-temp {
+	color: var(--color-accent-hover);
+	font-size: 1.6em;
+	font-weight: bold;
+	line-height: 1;
+}
+.weather-now-sub {
+	margin-left: auto;
+	color: var(--color-text-muted);
+}
+
+/* The next 12 hours: hour, icon, temperature, chance of rain */
+.weather-hours {
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	gap: 2px;
+	margin-top: 8px;
+	padding-top: 6px;
+	border-top: 1px solid var(--color-line);
+	text-align: center;
+}
+.weather-hour {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+.weather-hour-label {
+	color: var(--color-text-muted);
+	font-size: 0.75em;
+}
+.weather-hour .weather-icon {
+	width: 1.3em;
+	height: 1.3em;
+	stroke-width: 5;
+}
+.weather-hour-temp {
+	color: var(--color-text-strong);
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
+}
+.weather-rain {
+	width: 100%;
+	height: 3px;
+	background-color: var(--color-line);
+}
+.weather-rain i {
+	display: block;
+	width: var(--pct, 0%);
+	height: 100%;
+	background-color: var(--color-accent);
+}
+.weather-caption {
+	margin-top: 4px;
+	color: var(--color-text-muted);
+	font-size: 0.75em;
+}
+
+/* High and low, rain, wind, humidity and daylight: one row, wrapping on a narrow screen */
+.weather-facts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 8px;
+	margin-top: 8px;
+	padding-top: 6px;
+	border-top: 1px solid var(--color-line);
+}
+.weather-fact-label {
+	display: block;
+	color: var(--color-text-muted);
+	font-size: 0.8em;
+}
+.weather-fact-value {
+	color: var(--color-text-strong);
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+/* Exchange rate, only for a city with data-currency: today's rate against its 30 day range, on one line */
+.weather-fx {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 8px;
+	padding-top: 6px;
+	border-top: 1px solid var(--color-line);
+}
+.weather-fx-pair {
+	color: var(--color-text-muted);
+}
+.weather-fx-rate {
+	color: var(--color-text-strong);
+	font-weight: bold;
+	font-variant-numeric: tabular-nums;
+}
+.weather-fx-range {
+	flex: 1;
+	display: grid;
+	grid-template-columns: auto auto 1fr auto;
+	align-items: center;
+	gap: 6px;
+	margin-left: 6px;
+	color: var(--color-text-muted);
+	font-size: 0.8em;
+	font-variant-numeric: tabular-nums;
+}
+.weather-fx-track {
+	position: relative;
+	height: 3px;
+	background-color: var(--color-line);
+}
+.weather-fx-track i {
+	position: absolute;
+	top: -3px;
+	left: var(--pos, 50%);
+	width: 3px;
+	height: 9px;
+	margin-left: -1px;
+	background-color: var(--color-accent);
+}
+
+/****************************
+ *
+ * Minimal view
+ * A toggle in the footer under the nav links (see scripts/view.js) sets data-view="minimal" on <html>.
+ * Everything but the greeting and the nav links is hidden and the grid drops to one column.
+ *
+ ****************************/
+.view-toggle {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--color-text-muted);
+	font: inherit;
+	font-size: var(--widget-font-size);
+	text-transform: lowercase;
+	cursor: pointer;
+}
+.view-toggle:hover,
+.view-toggle:focus-visible,
+.view-toggle[aria-pressed="true"] {
+	color: var(--color-text-strong);
+	transition: 0.5s color ease; /* only on hover and focus, so the color fades in and snaps back */
+}
+html[data-view="minimal"] .dash {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas:
+		"top"
+		"nav";
+}
+html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyrics, .popup, .map-token) {
+	display: none;
+}
+
+/****************************
+ *
+ * GitHub activity
+ * A .popup card (see above) made static and fixed at 160 x 160. The week rows share the
+ * height left under the weekday labels, so a 5 or 6 week month both fit.
+ *
+ ****************************/
+.github {
+	position: static;
+	z-index: auto;
+	display: flex;
+	flex-direction: column;
+	width: var(--widget-width);
+	height: var(--widget-width);
+	padding: 8px 10px;
+	overflow: hidden;
+	box-shadow: none;
+	font-size: var(--widget-font-size);
+	pointer-events: auto; /* .popup turns this off; the days need to be hoverable */
+}
+.github-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+.github-title {
+	color: var(--color-text-strong);
+	font-weight: bold;
+}
+.github-total {
+	color: var(--color-text-muted);
+	white-space: nowrap;
+}
+.github-grid {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	grid-template-rows: auto;
+	grid-auto-rows: 1fr;
+	gap: 4px;
+}
+.github-weekday {
+	padding-bottom: 1px;
+	color: var(--color-text-muted);
+	font-size: 0.7em;
+	text-align: center;
+}
+.github-cell {
+	min-height: 0;
+	/* aspect-ratio: 1 / 1; */
+	background-color: var(--level-0);
+}
+.github-cell.is-pad,
+.github-cell.is-future {
+	background-color: transparent;
+}
+.github-cell:not(.is-pad):not(.is-future):hover {
+	outline: 1px solid var(--color-text);
+}
+.github-legend {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2px;
+	margin-top: 6px;
+	color: var(--color-text-muted);
+	font-size: 0.85em;
+}
+.github-legend span:first-child,
+.github-legend span:last-child {
+	padding: 0 2px;
+}
+.github-swatch {
+	display: block;
+	width: 8px;
+	height: 8px;
+	background-color: var(--level-0);
+}
+.github-cell[data-level="1"],
+.github-swatch[data-level="1"] {
+	background-color: var(--level-1);
+}
+.github-cell[data-level="2"],
+.github-swatch[data-level="2"] {
+	background-color: var(--level-2);
+}
+.github-cell[data-level="3"],
+.github-swatch[data-level="3"] {
+	background-color: var(--level-3);
+}
+.github-cell[data-level="4"],
+.github-swatch[data-level="4"] {
+	background-color: var(--level-4);
+}
+
+/****************************
+ *
+ * Servers
+ * One row per server: name and IP, then cpu / memory / disk meters.
+ * The fill width comes from --pct, set by scripts/server.js.
+ *
+ ****************************/
+.servers {
+	width: var(--widget-width);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--color-text);
+	font-size: var(--widget-font-size);
+	line-height: 1.3;
+	text-transform: lowercase;
+}
+.server {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 0;
+}
+.server:first-child {
+	padding-top: 0;
+}
+.server:last-child {
+	padding-bottom: 0;
+}
+.server + .server {
+	border-top: 2px solid var(--color-line);
+}
+.server-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+.server-name {
+	font-weight: bold;
+	font-size: var(--device-font-size);
+}
+.server.is-offline .server-name {
+	color: var(--color-text-muted); /* a server that did not answer */
+}
+.server-ip {
+	color: var(--color-text-muted);
+	white-space: nowrap;
+	font-size: var(--device-font-size);
+}
+.meter {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-areas:
+		"label value"
+		"track track";
+	align-items: center;
+	gap: 3px 6px;
+	margin-bottom: 4px;
+}
+.meter-label,
+.meter-value {
+	color: var(--color-text-muted);
+}
+.meter-label {
+	grid-area: label;
+}
+.meter-value {
+	grid-area: value;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.meter-track {
+	grid-area: track;
+	height: 6px;
+	background-color: var(--color-line);
+	overflow: hidden;
+}
+.meter-fill {
+	width: var(--pct, 0%);
+	height: 100%;
+	background-color: var(--color-usage-ok);
+	transition: width 0.3s ease;
+}
+.meter-fill.is-high {
+	background-color: var(--color-usage-high);
+}
+
+/****************************
+ *
+ * NBA widget
+ * Fills the space between the title and the github square. Team markup and classes follow the
+ * dashboards (.team with img, .name and .abbr).
+ * Narrow: short names (lal @ mia). Wide enough: logos and nicknames (lakers @ heat).
+ * The switch is a container query on the widget's own width.
+ *
+ ****************************/
+.nba {
+	flex: 1 1 240px;
+	min-width: 0;
+	container-type: inline-size;
+	font-size: var(--widget-font-size);
+	text-transform: lowercase;
+}
+.nba h5 {
+	margin: 0;
+	padding: 0 0 4px;
+	color: var(--color-text-muted);
+	font-size: 1.125em;
+	font-weight: 400;
+}
+.nba ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 2px solid var(--color-line);
+}
+.nba .game {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	padding: 4px 0;
+	border-bottom: 2px solid var(--color-line);
+	color: var(--color-text);
+	white-space: nowrap;
+}
+.nba .matchup {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+.nba .team {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--color-text-strong);
+	font-weight: bold;
+}
+.nba .team img,
+.nba .team .name {
+	display: none;
+}
+.nba .team img {
+	width: 1.5em;
+	height: 1.5em;
+	object-fit: contain;
+}
+.nba .sep {
+	color: var(--color-text-muted);
+}
+.nba .game.idle .team {
+	color: var(--color-text-muted);
+}
+.nba .state {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	text-align: right;
+}
+.nba .win {
+	color: var(--color-win);
+	font-weight: bold;
+}
+.nba .loss {
+	color: var(--color-loss);
+	font-weight: bold;
+}
+@container (min-width: 320px) {
+	.nba .team img {
+		display: block;
+	}
+	.nba .team .name {
+		display: inline;
+	}
+	.nba .team .abbr {
+		display: none;
+	}
+}
+
+/****************************
+ *
+ * Live games
+ * Same dot and score card as the dashboards (utils/dashboard.css). The dot sits by a live game's
+ * score; hovering, focusing or tapping it opens the card.
+ *
+ ****************************/
+.live {
+	position: relative;
+	flex: none;
+	width: 0.6em;
+	height: 0.6em;
+	margin-left: 2px;
+	border-radius: 50%;
+	background-color: var(--color-live);
+	cursor: pointer;
+	animation: live-pulse 1.6s ease-out infinite;
+}
+.live::after { /* larger tap and hover target around the dot */
+	content: "";
+	position: absolute;
+	inset: -8px;
+}
+.live:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+@keyframes live-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(237, 237, 237, 0.75); /* Change the pulse color */
+	}
+	70% {
+		box-shadow: 0 0 0 0.5em rgba(237, 237, 237, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(237, 237, 237, 0);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.live {
+		animation: none;
+		box-shadow: 0 0 0 2px rgba(237, 237, 237, 0.5);
+	}
+	.meter-fill {
+		transition: none;
+	}
+}
+
+/* Score overlay: the box itself is .popup; this only sets its width */
+.live-card {
+	min-width: 270px;
+}
+/* Top row: logo, name, score, vs or @, score, name, logo */
+.live-card .matchup {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr; /* equal outer columns keep vs/@ dead center, under the clock */
+	align-items: center;
+	gap: 12px;
+	color: var(--color-text-strong);
+	font-weight: bold;
+}
+.live-card .side {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.live-card .side:last-child {
+	justify-content: flex-end;
+}
+.live-card .side b {
+	color: var(--color-accent-hover); /* Change the score color */
+	font-size: 1.3em;
+}
+.live-card .logo {
+	flex: none;
+	width: 1.6em;
+	height: 1.6em;
+	object-fit: contain;
+}
+.live-card .sep {
+	color: var(--color-text-muted);
+	font-weight: 400;
+}
+.live-card .status {
+	margin-top: 4px;
+	color: var(--color-text);
+	text-align: center;
+}
+/* Latest play: player badge, time tag, text, points */
+.live-card .play {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--color-line);
+	color: var(--color-text-strong);
+	line-height: 1.35;
+}
+.live-card .shot {
+	flex: none;
+	width: 2.4em;
+	height: 2.4em;
+	border-radius: 50%;
+	background-color: var(--color-surface-raised);
+	object-fit: cover;
+	object-position: 50% 12%; /* headshots are usually wide with the face near the top */
+}
+.live-card .when {
+	margin-right: 8px;
+	color: var(--color-text-muted);
+}
+.live-card .pts {
+	margin-left: 6px;
+	color: var(--color-win);
+	font-weight: bold;
+}

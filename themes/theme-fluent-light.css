@@ -1,0 +1,460 @@
+/****************************
+ *
+ * Windows 11 / Fluent UI v9 Theme (Light)
+ * Overrides base style.css with Mica, Acrylic, Fluent Elevation, and Segoe UI Variable.
+ *
+ ****************************/
+
+:root {
+	color-scheme: light;
+
+	/* Fluent UI Typography */
+	--font-fluent: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-fluent-text: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+
+	/* Windows 11 Light Neutral Palette */
+	--color-bg: #f3f3f3; /* SolidFallback / Mica Base */
+	--color-line: rgba(0, 0, 0, 0.08); /* StrokeNeutral1 */
+	--color-line-strong: rgba(0, 0, 0, 0.14); /* StrokeNeutral2 */
+	--color-surface: rgba(252, 252, 252, 0.82); /* Acrylic Surface */
+	--color-surface-card: rgba(255, 255, 255, 0.72); /* LayerFillColorDefault */
+	--color-surface-hover: rgba(249, 249, 249, 0.92);
+	--color-surface-raised: #e8e8e8;
+	--color-shadow: rgba(0, 0, 0, 0.14);
+	--color-pulse: #0067c0;
+
+	/* Fluent Text Hierarchy */
+	--color-text-strong: #1a1a1a; /* TextFillColorPrimary */
+	--color-text: #5d5d5d; /* TextFillColorSecondary */
+	--color-text-muted: #767676; /* TextFillColorTertiary */
+	--color-text-footer: #5d5d5d;
+
+	/* Windows 11 Default System Accent (Blue) */
+	--color-accent: #0067c0; /* AccentTextFillColorPrimary */
+	--color-accent-hover: #003e92; /* AccentTextFillColorSecondary */
+	--color-accent-fill: #005fb8; /* AccentFillColorDefault */
+
+	/* Fluent Semantic Status Colors */
+	--color-win: #0f7b0f; /* SystemFillColorSuccess */
+	--color-loss: #c42b1c; /* SystemFillColorCritical */
+	--color-live: #c42b1c;
+
+	--color-usage-ok: #005fb8;
+	--color-usage-high: #c42b1c;
+
+	/* Fluent-harmonized GitHub Activity Ramp */
+	--level-0: rgba(0, 0, 0, 0.05);
+	--level-1: #9be9a8;
+	--level-2: #40c463;
+	--level-3: #30a14e;
+	--level-4: #216e39;
+
+	/* Fluent Design Tokens */
+	--radius-card: 8px;
+	--radius-control: 4px;
+	--radius-pill: 999px;
+	--fluent-shadow-4: 0 2px 4px rgba(0, 0, 0, 0.04), 0 0 2px rgba(0, 0, 0, 0.06);
+	--fluent-shadow-16: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+	--fluent-shadow-64: 0 32px 64px rgba(0, 0, 0, 0.18), 0 2px 21px rgba(0, 0, 0, 0.14);
+	--fluent-inner-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+/****************************
+ *
+ * Base & Mica Wallpaper Material
+ *
+ ****************************/
+body {
+	font-family: var(--font-fluent-text);
+	color: var(--color-text-strong);
+	-webkit-font-smoothing: antialiased;
+	font-feature-settings: "cv05" 1;
+}
+
+section {
+	background-color: var(--color-bg);
+	/* Windows 11 Bloom-inspired Mica Ambient Gradient */
+	background-image:
+		radial-gradient(circle at 12% 15%, rgba(0, 120, 212, 0.11) 0%, transparent 45%),
+		radial-gradient(circle at 88% 20%, rgba(135, 100, 184, 0.09) 0%, transparent 48%),
+		radial-gradient(circle at 75% 88%, rgba(0, 183, 195, 0.08) 0%, transparent 50%),
+		linear-gradient(180deg, #f7f9fc 0%, #eff2f6 100%);
+	background-attachment: fixed;
+}
+
+/****************************
+ *
+ * Typography & Header
+ *
+ ****************************/
+header h1 {
+	font-family: var(--font-fluent);
+	font-weight: 600; /* Fluent Title / Display Semibold */
+	letter-spacing: -0.02em;
+	color: var(--color-text-strong);
+}
+
+header h2,
+footer h3 {
+	font-family: var(--font-fluent);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+}
+
+/****************************
+ *
+ * Fluent Navigation Cards & Pill Links
+ *
+ ****************************/
+main nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	padding: 10px 14px;
+	margin-bottom: 8px;
+	background: var(--color-surface-card);
+	backdrop-filter: blur(20px) saturate(150%);
+	-webkit-backdrop-filter: blur(20px) saturate(150%);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-card);
+	box-shadow: var(--fluent-shadow-4), var(--fluent-inner-specular);
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+main nav:first-child {
+	border-top: 1px solid var(--color-line);
+}
+
+main nav:hover {
+	background: var(--color-surface-hover);
+	border-color: var(--color-line-strong);
+}
+
+main nav h5 {
+	font-family: var(--font-fluent);
+	font-weight: 600;
+	color: var(--color-text);
+	padding-right: 6px;
+	min-width: 68px;
+}
+
+main nav ul {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+main nav ul li {
+	padding: 0;
+}
+
+/* Fluent Subtle Button / Hyperlink Pill */
+main nav ul li a {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 4px;
+	border-radius: var(--radius-control);
+	color: var(--color-text-strong);
+	font-weight: 400;
+	border: 1px solid transparent;
+	transition:
+		background-color 0.12s cubic-bezier(0.33, 1, 0.68, 1),
+		color 0.12s cubic-bezier(0.33, 1, 0.68, 1),
+		border-color 0.12s ease,
+		transform 0.08s ease;
+}
+
+main nav ul li a:hover,
+main nav ul li a:focus-visible {
+	background-color: rgba(0, 0, 0, 0.045);
+	border-color: rgba(0, 0, 0, 0.05);
+	color: var(--color-accent);
+	outline: none;
+}
+
+main nav ul li a:active {
+	background-color: rgba(0, 0, 0, 0.025);
+	color: var(--color-accent-hover);
+	transform: scale(0.98);
+}
+
+a.is-down {
+	color: var(--color-loss);
+	background-color: rgba(196, 43, 28, 0.06);
+	border-color: rgba(196, 43, 28, 0.15);
+}
+
+a.is-down:hover,
+a.is-down:focus-visible {
+	background-color: rgba(196, 43, 28, 0.12);
+	color: #a4262c;
+}
+
+/****************************
+ *
+ * Acrylic Popups & Flyouts
+ *
+ ****************************/
+.popup {
+	background-color: var(--color-surface);
+	/* Windows 11 Acrylic Material: heavy blur + saturation boost + luminosity tint */
+	background-image: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.65) 0%,
+		rgba(249, 249, 249, 0.45) 100%
+	);
+	backdrop-filter: blur(36px) saturate(180%) brightness(1.03);
+	-webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.03);
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: var(--radius-card);
+	box-shadow: var(--fluent-shadow-16), var(--fluent-inner-specular);
+	padding: 12px 16px;
+}
+
+/****************************
+ *
+ * Cards & Widgets (GitHub, Servers, NBA, Weather)
+ *
+ ****************************/
+.github {
+	background: var(--color-surface-card);
+	background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.25) 100%);
+	backdrop-filter: blur(20px) saturate(140%);
+	-webkit-backdrop-filter: blur(20px) saturate(140%);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-card);
+	box-shadow: var(--fluent-shadow-4), var(--fluent-inner-specular);
+}
+
+.github-cell,
+.github-swatch {
+	border-radius: 2.5px;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.github-cell:not(.is-pad):not(.is-future):hover {
+	outline: 1.5px solid var(--color-accent);
+	outline-offset: 1px;
+}
+
+/* Server Cards & Fluent Progress Bars */
+.servers {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.server,
+.server:first-child,
+.server:last-child {
+	padding: 10px 12px; /* restores even padding overridden by base :first-child/:last-child */
+}
+
+.server {
+	position: relative;
+	overflow: hidden; /* clips backdrop-filter cleanly to the rounded corners */
+	background: var(--color-surface-card);
+	background-clip: padding-box;
+	backdrop-filter: blur(20px) saturate(140%);
+	-webkit-backdrop-filter: blur(20px) saturate(140%);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-card);
+	box-shadow: var(--fluent-shadow-4), var(--fluent-inner-specular);
+	transform: translateZ(0); /* forces clean GPU anti-aliasing on curved borders */
+}
+
+.server + .server {
+	border-top: 1px solid var(--color-line);
+}
+
+
+.meter-track {
+	height: 4px;
+	border-radius: var(--radius-pill);
+	background-color: rgba(0, 0, 0, 0.08);
+}
+
+.meter-fill {
+	border-radius: var(--radius-pill);
+	background: linear-gradient(90deg, #0078d4 0%, #005fb8 100%);
+}
+
+.meter-fill.is-high {
+	background: linear-gradient(90deg, #d13438 0%, #c42b1c 100%);
+}
+
+/* NBA Widget */
+.nba {
+	padding: 10px 14px;
+	background: var(--color-surface-card);
+	backdrop-filter: blur(20px) saturate(140%);
+	-webkit-backdrop-filter: blur(20px) saturate(140%);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-card);
+	box-shadow: var(--fluent-shadow-4), var(--fluent-inner-specular);
+}
+
+.nba h5 {
+	font-family: var(--font-fluent);
+	font-weight: 600;
+	color: var(--color-text);
+	padding-bottom: 6px;
+}
+
+.nba h5:empty {
+	display: none;
+}
+
+.nba ul {
+	border-top: none;
+}
+
+.nba .game {
+	padding: 6px 2px;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.nba .game:last-child {
+	border-bottom: none;
+	padding-bottom: 2px;
+}
+
+/* Weather Rows & Flyout */
+.weather li {
+	padding: 3px 8px;
+	margin: 0 -8px;
+	border-radius: var(--radius-control);
+	transition: background-color 0.12s ease;
+}
+
+.weather li:hover,
+.weather li:focus-visible {
+	background-color: rgba(255, 255, 255, 0.65);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	outline: none;
+}
+
+.weather-rain {
+	height: 4px;
+	border-radius: var(--radius-pill);
+	background-color: rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+}
+
+.weather-rain i {
+	border-radius: var(--radius-pill);
+}
+
+.weather-fx-track {
+	height: 4px;
+	border-radius: var(--radius-pill);
+	background-color: rgba(0, 0, 0, 0.08);
+}
+
+.weather-fx-track i {
+	top: -3px;
+	width: 4px;
+	height: 10px;
+	border-radius: var(--radius-pill);
+	background-color: var(--color-accent-fill);
+}
+
+/****************************
+ *
+ * Lyrics Bar & Live Indicator
+ *
+ ****************************/
+.lyrics {
+	padding: 6px 16px;
+	background: var(--color-surface);
+	backdrop-filter: blur(24px) saturate(160%);
+	-webkit-backdrop-filter: blur(24px) saturate(160%);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-pill);
+	box-shadow: var(--fluent-shadow-4), var(--fluent-inner-specular);
+	transition:
+		background-color 0.15s ease,
+		box-shadow 0.15s ease,
+		border-radius 0.15s ease;
+}
+
+.lyrics:hover,
+.lyrics:focus {
+	background: var(--color-surface-hover);
+	border-radius: var(--radius-card);
+	box-shadow: var(--fluent-shadow-16), var(--fluent-inner-specular);
+}
+
+.lyrics-art {
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.live {
+	background-color: var(--color-live);
+	animation: fluent-live-pulse 1.8s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+
+@keyframes fluent-live-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(196, 43, 28, 0.55);
+	}
+	70% {
+box-shadow: 0 0 0 0.5em rgba(196, 43, 28, 0);
+}
+100% {
+box-shadow: 0 0 0 0 rgba(196, 43, 28, 0);
+}
+}
+/****************************
+*
+• Fluent Button (.view-toggle)
+***************************/
+.view-toggle {
+padding: 4px 12px;
+border-radius: var(--radius-control);
+background: var(--color-surface-card);
+border: 1px solid var(--color-line);
+border-bottom-color: rgba(0, 0, 0, 0.16); / Fluent Standard Button bottom bevel */
+box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), var(--fluent-inner-specular);
+color: var(--color-text-strong);
+transition:
+background-color 0.12s ease,
+border-color 0.12s ease,
+color 0.12s ease;
+}
+.view-toggle:hover,
+.view-toggle:focus-visible {
+background: rgba(249, 249, 249, 0.95);
+border-color: var(--color-line-strong);
+border-bottom-color: rgba(0, 0, 0, 0.18);
+outline: none;
+}
+.view-toggle:active {
+background: rgba(240, 240, 240, 0.9);
+border-bottom-color: var(--color-line);
+color: var(--color-text);
+}
+.view-toggle[aria-pressed="true"] {
+background: var(--color-accent-fill);
+border-color: var(--color-accent-fill);
+border-bottom-color: #003e92;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+color: #ffffff;
+}
+.view-toggle[aria-pressed="true"]:hover {
+background: #196ebf;
+color: #ffffff;
+}
+/****************************
+*
+• Side Character Art Elevation
+****************************/
+@media (min-width: 1400px) {
+.left-image,
+.right-image {
+filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.18));
+}
+}

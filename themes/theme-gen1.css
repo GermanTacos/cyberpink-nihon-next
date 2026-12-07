@@ -1,0 +1,547 @@
+/* ==========================================================================
+   POKÉMON RED / BLUE (GEN 1) — PURE CSS OVERRIDE
+   Uses locally installed system font: "Pokemon Generation 1"
+   ========================================================================== */
+
+:root {
+	color-scheme: light;
+
+	--content-width: 900px;
+	--widget-width: 192px;
+
+	/* Classic DMG-01 4-Shade Palette + Super Game Boy Accents */
+	--gb-lightest: #e8f0d8;
+	--gb-light:    #a8c890;
+	--gb-dark:     #507858;
+	--gb-darkest:  #182818;
+	--gb-screen:   #c8d8b0;
+
+	--hp-green:    #38b848;
+	--hp-yellow:   #e8b828;
+	--hp-red:      #d83028;
+
+	/* Base Tokens */
+	--color-bg:             var(--gb-screen);
+	--color-line:           var(--gb-darkest);
+	--color-surface:        var(--gb-lightest);
+	--color-surface-raised: var(--gb-darkest);
+	--color-shadow:         var(--gb-darkest);
+	--color-pulse:          var(--hp-red);
+
+	--color-text-strong:    var(--gb-darkest);
+	--color-text:           var(--gb-darkest);
+	--color-text-muted:     var(--gb-dark);
+	--color-text-footer:    var(--gb-darkest);
+
+	--color-accent:         var(--gb-darkest);
+	--color-accent-hover:   var(--gb-dark);
+
+	--color-win:            var(--hp-green);
+	--color-loss:           var(--hp-red);
+	--color-live:           var(--hp-red);
+
+	--color-usage-ok:       var(--hp-green);
+	--color-usage-high:     var(--hp-red);
+
+	--level-0: #d4e0c4;
+	--level-1: #a8c890;
+	--level-2: #78a070;
+	--level-3: #487050;
+	--level-4: #182818;
+
+	/* Tuned for Pokemon Generation 1's taller, narrower 8x8 pixel proportions */
+	--title-font-size:   clamp(1.45rem, 4.5vw, 2.15rem);
+	--time-font-size:    clamp(0.95rem, 3vw, 1.25rem);
+	--device-font-size:  0.8rem;
+	--nav-font-size:     clamp(0.85rem, 2.8vw, 1.05rem);
+	--widget-font-size:  0.75rem;
+	--weather-font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   GLOBAL PIXEL TYPOGRAPHY & VIEWPORT CLEARANCE
+   ========================================================================== */
+body {
+	font-family: "Pokemon Generation 1", "Pokemon-Generation-1", "Courier New", monospace;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+	color: var(--gb-darkest);
+	image-rendering: pixelated;
+	-webkit-font-smoothing: none;
+	font-smooth: never;
+}
+
+section {
+	padding: 20px 20px 60px;
+	background-color: var(--gb-screen);
+	background-image:
+		linear-gradient(rgba(24, 40, 24, 0.06) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(24, 40, 24, 0.06) 1px, transparent 1px),
+		radial-gradient(circle at center, var(--gb-lightest) 0%, var(--gb-screen) 100%);
+	background-size: 3px 3px, 3px 3px, 100% 100%;
+}
+
+.dash {
+	gap: 16px 16px;
+}
+
+/* ==========================================================================
+   REUSABLE GEN 1 DOUBLE-LINE RPG FRAME
+   ========================================================================== */
+.ident,
+.dash-nav,
+.popup,
+.github,
+.server,
+.nba,
+.weather-card,
+.live-card {
+	background-color: var(--gb-lightest);
+	border: 3px solid var(--gb-darkest);
+	border-radius: 0;
+	box-shadow:
+		inset 0 0 0 2px var(--gb-lightest),
+		inset 0 0 0 4px var(--gb-darkest),
+		4px 4px 0 0 rgba(24, 40, 24, 0.35);
+}
+
+/* ==========================================================================
+   TOP ROW: .ident (LEFT) + .nba (CENTER) + .github (RIGHT)
+   ========================================================================== */
+.dash-top {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	gap: 16px;
+}
+
+@media (max-width: 820px) {
+	.dash-top {
+		flex-wrap: wrap;
+	}
+}
+
+.ident {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 14px 16px;
+}
+
+header h1 {
+	display: block;
+	font-weight: normal;
+	text-transform: uppercase;
+	text-shadow: 2px 2px 0 var(--gb-light);
+	margin: 0 0 6px;
+}
+
+header h2 {
+	position: relative;
+	display: inline-block;
+	font-weight: normal;
+	padding-bottom: 5px;
+	border-bottom: 3px solid var(--gb-darkest);
+}
+
+header h2::after {
+	content: "";
+	position: absolute;
+	right: -4px;
+	bottom: -3px;
+	width: 8px;
+	height: 8px;
+	border-right: 3px solid var(--gb-darkest);
+	border-bottom: 3px solid var(--gb-darkest);
+	transform: skewX(-35deg);
+}
+
+.weather {
+	margin-top: 10px;
+	padding-top: 8px;
+	border-top: 2px dashed var(--gb-dark);
+	gap: 4px 8px;
+	text-transform: uppercase;
+}
+
+.weather li {
+	padding: 1px 2px;
+}
+
+.weather li:hover {
+	background-color: var(--gb-light);
+}
+
+.weather-icon {
+	stroke: var(--gb-darkest);
+	stroke-width: 5;
+}
+
+/* ==========================================================================
+   NBA WIDGET — SITS BETWEEN .ident AND .github
+   ========================================================================== */
+.nba {
+	flex: 1 1 180px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 14px 16px;
+	text-transform: uppercase;
+}
+
+.nba h5 {
+	color: var(--gb-darkest);
+	font-size: 1.05em;
+	font-weight: normal;
+	padding-bottom: 6px;
+	border-bottom: 2px solid var(--gb-darkest);
+}
+
+.nba ul {
+	border-top: none;
+}
+
+.nba .game {
+	border-bottom: 2px dashed var(--gb-dark);
+	padding: 5px 0;
+}
+
+.nba .game:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.nba .win {
+	color: var(--gb-darkest);
+	background-color: var(--hp-green);
+	padding: 2px 4px;
+}
+
+.nba .loss {
+	color: var(--gb-lightest);
+	background-color: var(--hp-red);
+	padding: 2px 4px;
+}
+
+.live {
+	width: 0.9em;
+	height: 0.9em;
+	border: 2px solid var(--gb-darkest);
+	background: linear-gradient(
+		180deg,
+		var(--hp-red) 0%,
+		var(--hp-red) 42%,
+		var(--gb-darkest) 42%,
+		var(--gb-darkest) 58%,
+		var(--gb-lightest) 58%,
+		var(--gb-lightest) 100%
+	);
+	animation: pkmn-wobble 1.2s steps(2, end) infinite;
+}
+
+@keyframes pkmn-wobble {
+	0%, 100% { transform: rotate(0deg); }
+	25%      { transform: rotate(-18deg); }
+	75%      { transform: rotate(18deg); }
+}
+
+/* ==========================================================================
+   GITHUB ACTIVITY — POKÉDEX MATRIX
+   ========================================================================== */
+.dash-github {
+	display: flex;
+}
+
+.github {
+	width: var(--widget-width);
+	height: auto;
+	min-height: var(--widget-width);
+	padding: 14px 14px 12px;
+}
+
+.github-head {
+	margin-bottom: 6px;
+}
+
+.github-title {
+	font-weight: normal;
+	text-transform: uppercase;
+}
+
+.github-grid {
+	gap: 3px;
+}
+
+.github-cell {
+	aspect-ratio: 1 / 1;
+	border: 1px solid rgba(24, 40, 24, 0.25);
+}
+
+.github-cell.is-pad,
+.github-cell.is-future {
+	border-color: transparent;
+}
+
+.github-cell:not(.is-pad):not(.is-future):hover {
+	outline: 2px solid var(--gb-darkest);
+	outline-offset: -1px;
+}
+
+.github-legend {
+	margin-top: 6px;
+	font-size: 0.85em;
+}
+
+.github-swatch {
+	width: 7px;
+	height: 7px;
+	border: 1px solid var(--gb-darkest);
+}
+
+/* ==========================================================================
+   MAIN NAVIGATION — GEN 1 START MENU
+   ========================================================================== */
+.dash-nav {
+	padding: 14px 16px;
+}
+
+main nav {
+	padding: 0.55em 0;
+	border-bottom: 2px dashed var(--gb-dark);
+}
+
+main nav:first-child {
+	border-top: none;
+	padding-top: 0.1em;
+}
+
+main nav:last-of-type {
+	border-bottom: none;
+	padding-bottom: 0.2em;
+}
+
+main nav h5 {
+	color: var(--gb-dark);
+	text-transform: uppercase;
+	margin-right: 4px;
+}
+
+main nav h5::after {
+	content: "▶";
+	font-size: 0.7em;
+	margin-left: 5px;
+	color: var(--gb-darkest);
+}
+
+main nav ul li {
+	padding: 2px 0.25em;
+}
+
+a {
+	position: relative;
+	color: var(--gb-darkest);
+	text-transform: uppercase;
+	padding: 2px 4px 2px 0.9em;
+	transition: none;
+}
+
+a::before {
+	content: "";
+	position: absolute;
+	left: 0.15em;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 0;
+	height: 0;
+	border-top: 0.34em solid transparent;
+	border-bottom: 0.34em solid transparent;
+	border-left: 0.5em solid var(--gb-darkest);
+	opacity: 0;
+}
+
+a:hover::before,
+a:focus::before {
+	opacity: 1;
+}
+
+a:hover,
+a:focus {
+	color: var(--gb-darkest);
+	background-color: var(--gb-light);
+	transition: none;
+}
+
+a.is-down {
+	color: var(--hp-red);
+	text-decoration: line-through;
+}
+
+/* ==========================================================================
+   FOOTER & BLINKING DIALOGUE ADVANCE ARROW (▼)
+   ========================================================================== */
+footer {
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 3px solid var(--gb-darkest);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+footer h3 {
+	position: relative;
+	font-weight: normal;
+	padding-right: 1.2em;
+}
+
+footer h3::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0.15em;
+	width: 0;
+	height: 0;
+	border-left: 0.45em solid transparent;
+	border-right: 0.45em solid transparent;
+	border-top: 0.55em solid var(--hp-red);
+	animation: pkmn-bounce 0.8s steps(2, end) infinite;
+}
+
+@keyframes pkmn-bounce {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(3px); }
+}
+
+.view-toggle {
+	text-transform: uppercase;
+	padding: 4px 6px;
+	border: 2px solid var(--gb-darkest);
+	background-color: var(--gb-screen);
+	color: var(--gb-darkest);
+}
+
+.view-toggle:hover,
+.view-toggle:focus-visible {
+	background-color: var(--gb-darkest);
+	color: var(--gb-lightest);
+	transition: none;
+}
+
+/* ==========================================================================
+   SERVERS — POKÉMON PARTY STATUS
+   ========================================================================== */
+.servers {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.server {
+	padding: 14px !important;
+}
+
+.server + .server {
+	border-top: 3px solid var(--gb-darkest);
+}
+
+.server-head {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 3px;
+	border-bottom: 2px solid var(--gb-darkest);
+	padding-bottom: 6px;
+	margin-bottom: 8px;
+}
+
+.server-name {
+	font-weight: normal;
+	text-transform: uppercase;
+}
+
+.server-name::before {
+	content: ":L ";
+	font-size: 0.85em;
+	color: var(--gb-dark);
+}
+
+.server-ip {
+	font-size: 0.7rem;
+	color: var(--gb-dark);
+}
+
+.meter {
+	gap: 3px 4px;
+margin-bottom: 7px;
+}
+.meter:last-child {
+margin-bottom: 0;
+}
+.meter-label {
+color: var(--gb-darkest);
+text-transform: uppercase;
+}
+.meter-track {
+height: 8px;
+background-color: var(--gb-lightest);
+border: 2px solid var(--gb-darkest);
+border-radius: 0;
+padding: 1px;
+}
+.meter-fill {
+background-color: var(--hp-green);
+background-image: repeating-linear-gradient(
+90deg,
+transparent 0px,
+transparent 4px,
+rgba(24, 40, 24, 0.25) 4px,
+rgba(24, 40, 24, 0.25) 5px
+);
+transition: width 0.2s steps(6, end);
+}
+.meter-fill.is-high {
+background-color: var(--hp-red);
+}
+/* ==========================================================================
+LYRICS BAR & POPUP CARDS
+========================================================================== */
+.lyrics {
+bottom: 12px;
+background-color: var(--gb-lightest);
+border: 3px solid var(--gb-darkest);
+padding: 10px 16px;
+box-shadow:
+inset 0 0 0 2px var(--gb-lightest),
+inset 0 0 0 4px var(--gb-darkest),
+4px 4px 0 0 rgba(24, 40, 24, 0.35);
+color: var(--gb-darkest);
+font-size: 0.8rem;
+}
+.lyrics p {
+font-style: normal;
+text-transform: uppercase;
+}
+.popup {
+padding: 14px 16px;
+text-transform: uppercase;
+}
+.weather-hours,
+.weather-facts,
+.weather-fx,
+.live-card .play {
+border-top: 2px dashed var(--gb-dark);
+}
+.weather-rain {
+height: 6px;
+background-color: var(--gb-lightest);
+border: 1px solid var(--gb-darkest);
+}
+.weather-rain i {
+background-color: var(--gb-darkest);
+}
+.live-card .shot {
+border-radius: 0;
+border: 2px solid var(--gb-darkest);
+filter: grayscale(100%) contrast(140%);
+}

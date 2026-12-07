@@ -1,0 +1,421 @@
+/****************************
+ *
+ * Theme: fate-dark
+ * Overrides style.css tokens and applies Fire Emblem Fates 3DS dark-mode UI textures:
+ * Nohrian obsidian-mahogany watercolor washes, burnished gold bevels, and crimson banners.
+ *
+ ****************************/
+:root {
+	color-scheme: dark; /* Dark scrollbars and form controls match the obsidian-mahogany UI */
+
+	--color-bg: #141114; /* Deep obsidian-slate backdrop (Nohrian night status screen) */
+	--color-line: #b88846; /* Burnished antique gold-bronze filigree border */
+	--color-surface: #231b1f; /* Dark mahogany-slate card/popup background */
+	--color-surface-raised: #591c17; /* Deep Nohrian crimson portrait & banner backdrop */
+	--color-shadow: #070506; /* Pitch obsidian drop shadow */
+	--color-pulse: #e8b86b; /* Warm gilded highlight pulse */
+
+	--color-text-strong: #f2e4ca; /* Warm ivory parchment primary text */
+	--color-text: #d4bfa0; /* Soft antique parchment body & date text */
+	--color-text-muted: #9e8363; /* Muted antique bronze header text */
+	--color-text-footer: #8c7254; /* Weathered bronze footer & timestamp text */
+
+	--color-accent: #7B6ED1; /* Luminous astral-blue link color for dark contrast */
+	--color-accent-hover: #e87a6b; /* Glowing Nohrian rose-crimson hover state */
+
+	--color-win: #62b844; /* Tactical turf & weapon advantage green */
+	--color-loss: #d9483b; /* Enemy banner & weapon disadvantage crimson */
+	--color-live: #e64c3c; /* Active combat/turn crimson indicator */
+
+	--color-usage-ok: #62b844; /* Healthy HP / normal load green */
+	--color-usage-high: #d9483b; /* Critical HP / high load crimson */
+
+	--level-0: #2c2327; /* Empty dark inventory slot */
+	--level-1: #2a4729; /* Deep moss green */
+	--level-2: #396933; /* Tactical forest green */
+	--level-3: #4b8f3c; /* Rich emerald map green */
+	--level-4: #65bd4b; /* Bright crest green */
+}
+
+/****************************
+ *
+ * Obsidian-Slate Watercolor Backdrop & Corner Filigree
+ * Layered organic pigment blooms, tactile grain, and burnished gold corner scrolls
+ *
+ ****************************/
+section {
+	position: relative;
+	background-color: var(--color-bg);
+	background-image:
+		/* 1. Fine paper & ink grain */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.92 0 0 0 0 0.78 0 0 0 0 0.55 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23grain)'/%3E%3C/svg%3E"),
+		/* 2. Organic splotchy watercolor pigment wash (crimson, astral indigo & gold-ochre) */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='640' height='640' viewBox='0 0 640 640'%3E%3Cdefs%3E%3Cfilter id='wc-dark' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.013' numOctaves='4' seed='7' stitchTiles='stitch' result='noise'/%3E%3CfeGaussianBlur in='noise' stdDeviation='14' result='soft'/%3E%3CfeComponentTransfer in='soft'%3E%3CfeFuncR type='gamma' amplitude='1.15' exponent='1.6' offset='0'/%3E%3CfeFuncG type='gamma' amplitude='0.85' exponent='2.0' offset='0'/%3E%3CfeFuncB type='gamma' amplitude='1.1' exponent='1.8' offset='0'/%3E%3CfeFuncA type='linear' slope='0.22' intercept='-0.03'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/defs%3E%3Crect width='640' height='640' filter='url(%23wc-dark)'/%3E%3C/svg%3E"),
+		/* 3. Off-center Nohrian crimson & astral navy watercolor blooms */
+		radial-gradient(circle at 22% 28%, rgba(68, 43, 33, 0.28) 0%, transparent 48%),
+		radial-gradient(circle at 78% 70%, rgba(36, 58, 98, 0.22) 0%, transparent 50%),
+		radial-gradient(circle at 68% 22%, rgba(184, 136, 70, 0.11) 0%, transparent 42%),
+		/* 4. Subtle cross-fiber paper weave */
+		repeating-linear-gradient(
+			45deg,
+			color-mix(in srgb, var(--color-line) 4.5%, transparent) 0px,
+			color-mix(in srgb, var(--color-line) 4.5%, transparent) 1px,
+			transparent 1px,
+			transparent 6px
+		),
+		repeating-linear-gradient(
+			-45deg,
+			rgba(0, 0, 0, 0.2) 0px,
+			rgba(0, 0, 0, 0.2) 1px,
+			transparent 1px,
+			transparent 6px
+		),
+		/* 5. Warm mahogany center glow fading into deep obsidian edges */
+		radial-gradient(
+			ellipse at 50% 42%,
+			color-mix(in srgb, var(--color-surface) 75%, var(--color-bg)) 0%,
+			var(--color-bg) 58%,
+			#0b080a 100%
+		);
+	background-size:
+		180px 180px,
+		640px 640px,
+		100% 100%,
+		100% 100%,
+		100% 100%,
+		auto,
+		auto,
+		100% 100%;
+	box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.7);
+}
+
+/* Viewport corner filigree ornaments */
+section::before,
+section::after {
+	content: "";
+	position: fixed;
+	inset: 12px;
+	pointer-events: none;
+	z-index: 10;
+	opacity: 0.68;
+	background-repeat: no-repeat;
+	background-size: 96px 96px;
+}
+
+section::before {
+	background-image:
+		/* Top-left corner filigree */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23b88846' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88846' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88846' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E"),
+		/* Top-right corner filigree */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(96,0) scale(-1,1)' fill='none' stroke='%23b88846' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88846' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88846' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+	background-position: top left, top right;
+}
+
+section::after {
+	background-image:
+		/* Bottom-left corner filigree */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(0,96) scale(1,-1)' fill='none' stroke='%23b88846' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88846' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88846' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E"),
+		/* Bottom-right corner filigree */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(96,96) scale(-1,-1)' fill='none' stroke='%23b88846' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88846' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88846' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+	background-position: bottom left, bottom right;
+}
+
+@media (max-width: 640px) {
+	section::before,
+	section::after {
+		inset: 6px;
+		background-size: 56px 56px;
+		opacity: 0.5;
+	}
+}
+
+/****************************
+ *
+ * Dashboard Crest Divider
+ *
+ ****************************/
+.dash {
+	position: relative;
+}
+
+.dash::before {
+	content: "";
+	display: block;
+	grid-column: 1 / -1;
+	height: 14px;
+	margin-bottom: -8px;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 220px 14px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='220' height='14' viewBox='0 0 220 14'%3E%3Cg fill='none' stroke='%23b88846' stroke-linecap='round'%3E%3Cline x1='8' y1='7' x2='92' y2='7' stroke-width='1.2' opacity='0.7'/%3E%3Cline x1='128' y1='7' x2='212' y2='7' stroke-width='1.2' opacity='0.7'/%3E%3Cpath d='M86 7 C92 2 98 2 103 7' stroke-width='1.3'/%3E%3Cpath d='M134 7 C128 2 122 2 117 7' stroke-width='1.3'/%3E%3Cpolygon points='110,2 116,7 110,12 104,7' fill='%23b88846' stroke='none'/%3E%3Ccircle cx='98' cy='7' r='1.5' fill='%23b88846' stroke='none'/%3E%3Ccircle cx='122' cy='7' r='1.5' fill='%23b88846' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/****************************
+ *
+ * Dark Mahogany-Slate Cards & Watercolor Texture
+ * Applies subtle watercolor mottling, beveled 3DS borders, and inset corner brackets
+ *
+ ****************************/
+.popup {
+	border-radius: 6px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='260' height='260' viewBox='0 0 260 260'%3E%3Cdefs%3E%3Cfilter id='wc-card-dark'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.024' numOctaves='3' seed='19' stitchTiles='stitch'/%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3CfeColorMatrix type='matrix' values='0.6 0 0 0 0.25  0.25 0 0 0 0.08  0.2 0 0 0 0.08  0 0 0 0.16 0'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='260' height='260' filter='url(%23wc-card-dark)'/%3E%3C/svg%3E"),
+radial-gradient(circle at 22% 28%, rgba(68, 43, 33, 0.28) 0%, transparent 48%),
+radial-gradient(circle at 85% 82%, rgba(184, 136, 70, 0.12) 0%, transparent 55%),
+linear-gradient(
+180deg,
+color-mix(in srgb, var(--color-surface) 88%, #3d2e35) 0%,
+var(--color-surface) 55%,
+color-mix(in srgb, var(--color-surface) 80%, var(--color-shadow)) 100%
+);
+box-shadow:
+0 6px 16px -2px rgba(0, 0, 0, 0.85),
+inset 0 1px 0 0 rgba(255, 224, 170, 0.25),
+inset 0 -1px 0 0 rgba(0, 0, 0, 0.75),
+inset 0 0 0 2px color-mix(in srgb, var(--color-line) 30%, transparent);
+}
+.popup::before,
+.github::before {
+content: "";
+position: absolute;
+inset: 3px;
+border-radius: 3px;
+pointer-events: none;
+background-repeat: no-repeat;
+background-size: 16px 16px;
+background-position: top left, top right, bottom left, bottom right;
+background-image:
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88846' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg transform='translate(16,0) scale(-1,1)'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88846' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg transform='translate(0,16) scale(1,-1)'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88846' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg transform='translate(16,16) scale(-1,-1)'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88846' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+}
+.github {
+position: relative;
+box-shadow:
+0 4px 10px -1px rgba(0, 0, 0, 0.65),
+inset 0 1px 0 0 rgba(255, 224, 170, 0.25),
+inset 0 -1px 0 0 rgba(0, 0, 0, 0.7),
+inset 0 0 0 2px color-mix(in srgb, var(--color-line) 25%, transparent);
+}
+.github-cell,
+.github-swatch {
+border-radius: 2px;
+box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+/****************************
+*
+• NBA Tactical Matchup Rows
+• Beveled dark watercolor-mahogany cards with faction win/loss badges
+****************************/
+.nba h5 {
+display: flex;
+align-items: center;
+gap: 6px;
+font-weight: 600;
+letter-spacing: 0.03em;
+}
+.nba h5::before {
+content: "❖";
+color: var(--color-line);
+font-size: 0.85em;
+}
+.nba ul {
+display: flex;
+flex-direction: column;
+gap: 5px;
+border-top: none;
+}
+.nba .game {
+padding: 5px 8px;
+border: 1.5px solid var(--color-line);
+border-radius: 5px;
+background:
+radial-gradient(circle at 15% 50%, rgba(122, 34, 28, 0.24) 0%, transparent 55%),
+radial-gradient(circle at 88% 40%, rgba(184, 136, 70, 0.14) 0%, transparent 50%),
+linear-gradient(
+180deg,
+color-mix(in srgb, var(--color-surface) 85%, #3d2e35) 0%,
+var(--color-surface) 55%,
+color-mix(in srgb, var(--color-surface) 82%, var(--color-shadow)) 100%
+);
+box-shadow:
+0 2px 6px -1px rgba(0, 0, 0, 0.6),
+inset 0 1px 0 0 rgba(255, 224, 170, 0.22),
+inset 0 -1px 0 0 rgba(0, 0, 0, 0.65);
+transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nba .game:hover {
+border-color: #e8b86b;
+box-shadow:
+0 0 8px rgba(232, 184, 107, 0.35),
+inset 0 1px 0 0 rgba(255, 224, 170, 0.35),
+inset 0 -1px 0 0 rgba(0, 0, 0, 0.65);
+}
+.nba .game.idle {
+border-color: color-mix(in srgb, var(--color-line) 50%, transparent);
+background: linear-gradient(
+180deg,
+color-mix(in srgb, var(--level-0) 92%, #33282d) 0%,
+var(--level-0) 100%
+);
+box-shadow: inset 0 1px 0 rgba(255, 224, 170, 0.1);
+}
+.nba .win,
+.nba .loss {
+display: inline-block;
+padding: 1px 6px;
+border: 1px solid #c99a5b;
+border-radius: 3px;
+color: #f7eed6;
+font-size: 0.9em;
+line-height: 1.25;
+text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.2),
+0 1px 3px rgba(0, 0, 0, 0.65);
+}
+.nba .win {
+background: linear-gradient(180deg, #32548a 0%, #1f365e 50%, #13223d 100%);
+}
+.nba .loss {
+background: linear-gradient(180deg, #872b23 0%, #611c16 50%, #3d0f0b 100%);
+}
+/****************************
+*
+• Nohrian Crimson Nameplate Banners
+****************************/
+.weather-card-head {
+padding: 4px 8px;
+margin: -2px -4px 6px;
+background: linear-gradient(180deg, #872b23 0%, #611c16 50%, #3d0f0b 100%);
+border: 1.5px solid #c99a5b;
+border-radius: 4px;
+box-shadow:
+inset 0 1px 0 rgba(255, 224, 170, 0.22),
+0 2px 5px rgba(0, 0, 0, 0.65);
+}
+.weather-card-city {
+color: #f7eed6;
+text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.weather-card-offset {
+color: #e6c690;
+text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+/****************************
+*
+• Tactile 3DS Buttons & Compact Navigation Capsules
+****************************/
+main nav ul li {
+padding: 0 0.08em;
+}
+main nav ul li a {
+display: inline-block;
+padding: 0 0.15em;
+border: 1px solid transparent;
+border-radius: 999px;
+transition:
+color 0.2s ease,
+background 0.2s ease,
+border-color 0.2s ease,
+box-shadow 0.2s ease;
+}
+main nav ul li a:hover,
+main nav ul li a:focus-visible {
+outline: none;
+border-color: #e8b86b;
+background: linear-gradient(
+180deg,
+color-mix(in srgb, var(--color-surface) 80%, #4a373f) 0%,
+var(--color-surface) 50%,
+color-mix(in srgb, var(--color-surface) 85%, var(--color-shadow)) 100%
+);
+box-shadow:
+0 0 8px rgba(232, 184, 107, 0.4),
+inset 0 1px 0 rgba(255, 224, 170, 0.3),
+inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+}
+.view-toggle {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 0.2em 0.75em;
+font-weight: 600;
+color: var(--color-text-strong);
+border: 1.5px solid var(--color-line);
+border-radius: 999px;
+background: linear-gradient(
+180deg,
+color-mix(in srgb, var(--color-surface) 80%, #4a373f) 0%,
+var(--color-surface) 50%,
+color-mix(in srgb, var(--color-surface) 85%, var(--color-shadow)) 100%
+);
+box-shadow:
+0 2px 5px rgba(0, 0, 0, 0.65),
+inset 0 1px 0 rgba(255, 224, 170, 0.28),
+inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+transition:
+transform 0.08s ease,
+filter 0.15s ease,
+box-shadow 0.15s ease;
+}
+.view-toggle:hover,
+.view-toggle:focus-visible,
+.view-toggle[aria-pressed="true"] {
+outline: none;
+border-color: #e8b86b;
+filter: brightness(1.1);
+box-shadow:
+0 0 9px rgba(232, 184, 107, 0.45),
+inset 0 1px 0 rgba(255, 224, 170, 0.4),
+inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+}
+.view-toggle:active {
+transform: translateY(1px);
+filter: brightness(0.92);
+box-shadow:
+0 1px 2px rgba(0, 0, 0, 0.75),
+inset 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+/****************************
+*
+• HP / Server Gauges & Portraits
+****************************/
+.meter-track,
+.weather-rain,
+.weather-fx-track {
+border-radius: 999px;
+background-color: var(--level-0);
+box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+.meter-fill {
+border-radius: 999px;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.live-card .shot,
+.lyrics-art {
+border: 1.5px solid var(--color-line);
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+/****************************
+*
+• Tokenized Shadows & Live Pulse
+• Replaces hardcoded #000 and rgba(237,237,237) in style.css
+****************************/
+@media (min-width: 1400px) {
+.left-image,
+.right-image {
+filter: drop-shadow(0px 0px 20px var(--color-shadow));
+}
+}
+@keyframes live-pulse {
+0% {
+box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pulse) 75%, transparent);
+}
+70% {
+box-shadow: 0 0 0 0.5em transparent;
+}
+100% {
+box-shadow: 0 0 0 0 transparent;
+}
+}

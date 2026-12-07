@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Ｈｅｌｌｏ</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&amp;display=swap">
+		<link rel="stylesheet" href="style.css">
+		<!-- insert the file name of the theme here to use it -->
+		<!-- <link rel="stylesheet" href="themes/theme-xxx.css"> -->
+		<script src="scripts/view.js"></script>
+	</head>
+	<body>
+		<section>
+			<div class="dash">
+
+				<div class="dash-top">
+					<div class="ident">
+						<header>
+							<h1>Hello</h1>
+							<h2><span id="year"></span>-<span id="month"></span>-<span id="day"></span></h2>
+						</header>
+						<ul class="weather" id="weather" aria-label="weather">
+							<li data-name="new york" data-lat="40.7128" data-lon="-74.0060" data-unit="f" data-tz="America/New_York"></li>
+							<li data-name="tokyo" data-lat="35.6895" data-lon="139.6917" data-unit="c" data-tz="Asia/Tokyo"></li>
+						</ul>
+					</div>
+
+					<div class="nba">
+						<h5>nba</h5>
+						<ul id="nba-games" aria-label="nba games">
+							<!-- add nba teams here by their shortname to track -->
+							<li data-team="BOS"></li>
+							<li data-team="WSH"></li>
+							<li data-team="IND"></li>
+							<li data-team="SA"></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="dash-github">
+					<!-- scripts/github.js draws this account's contributions for the current month -->
+					<div class="popup github" data-user="GermanTacos" aria-label="github activity">
+						<div class="github-head">
+							<span class="github-title"><a href="https://github.com/GermanTacos">github</a></span>
+							<span class="github-total" id="github-total"></span>
+						</div>
+						<div class="github-grid" id="github-grid">
+							<span class="github-weekday" aria-hidden="true">s</span>
+							<span class="github-weekday" aria-hidden="true">m</span>
+							<span class="github-weekday" aria-hidden="true">t</span>
+							<span class="github-weekday" aria-hidden="true">w</span>
+							<span class="github-weekday" aria-hidden="true">t</span>
+							<span class="github-weekday" aria-hidden="true">f</span>
+							<span class="github-weekday" aria-hidden="true">s</span>
+						</div>
+						<div class="github-legend" aria-hidden="true">
+							<span>less</span>
+							<span class="github-swatch" data-level="0"></span>
+							<span class="github-swatch" data-level="1"></span>
+							<span class="github-swatch" data-level="2"></span>
+							<span class="github-swatch" data-level="3"></span>
+							<span class="github-swatch" data-level="4"></span>
+							<span>more</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="dash-nav">
+					<main>
+						<nav>
+							<h5>google</h5>
+							<ul>
+								<li data-key="g"><a href="https://mail.google.com">gmail</a></li>
+								<li data-key="y"><a href="https://youtube.com/feed/subscriptions">youtube</a></li>
+								<li data-key="d"><a href="https://drive.google.com/drive/u/0/">drive</a></li>
+							</ul>
+						</nav>
+						<nav>
+							<h5>social</h5>
+							<ul>
+								<li><a href="https://twitter.com">twitter</a></li>
+								<li><a href="https://reddit.com">reddit</a></li>
+								<li><a href="https://facebook.com">facebook</a></li>
+								<li><a href="https://discordapp.com/channels/@me">discord</a></li>
+							</ul>
+						</nav>
+						<nav>
+							<h5>sports</h5>
+							<ul>
+								<li><a href="https://tobographic.xyz/utils/nba/">nba</a></li>
+								<li><a href="https://tobographic.xyz/utils/b.league/">b.league</a></li>
+								<li><a href="https://tobographic.xyz/utils/unrivaled/">unrivaled</a></li>
+								<li><a href="https://tobographic.xyz/utils/mec/">mec</a></li>
+							</ul>
+						</nav>
+						<nav>
+							<h5>other</h5>
+							<ul>
+								<li><a href="https://tobographic.xyz">tobographic.xyz</a></li>
+							</ul>
+						</nav>
+					</main>
+					<footer>
+						<!-- this functionality was removed, but is here for reference... -->
+						<!-- <h3><span id="hour"></span>:<span id="minute"></span></h3> -->
+						<!-- 'minimal view' toggle (can also be toggled using - key -->
+						<button type="button" class="view-toggle" id="view-toggle" aria-pressed="false">minimal view</button>
+					</footer>
+				</div>
+
+				<aside class="dash-servers">
+					<!-- One <li> per server; scripts/server.js fills in the meters. A Proxmox node:
+							 data-name: label, data-ip: address shown, data-pve: proxy in front of the Proxmox API, data-node: node name.
+							 Replace the addresses with your own. -->
+					<ul class="servers" id="servers" aria-label="servers">
+						<li data-name="node1" data-ip="192.168.1.1" data-pve="http://192.168.1.1:8444" data-node="node1"></li>
+						<li data-name="node2" data-ip="192.168.1.1" data-pve="http://192.168.1.1:8444" data-node="node2"></li>
+					</ul>
+				</aside>
+
+			</div>
+		</section>
+		
+		<div class="popup live-card" id="live-card" hidden></div>
+		<div class="popup weather-card" id="weather-card" hidden></div>
+
+		<img class="left-image"  alt="" />
+		<img class="right-image" alt="" />
+
+		<div class="popup live-card" id="live-card" hidden></div>
+
+		<script src="scripts/dom.js" defer></script>
+		<script src="scripts/clock.js" defer></script>
+		<script src="scripts/weather.js" defer></script>
+		<script src="scripts/github.js" defer></script>
+		<script src="scripts/server.js" defer></script>
+		<script src="scripts/nba.js" defer></script>
+		<script src="scripts/shortcuts.js" defer></script>
+		<script src="scripts/status.js" defer></script>
+	</body>
+</html>

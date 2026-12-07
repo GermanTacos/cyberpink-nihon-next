@@ -1,0 +1,307 @@
+/****************************
+ *
+ * Theme: wake-light
+ * Overrides style.css with Fire Emblem Awakening (Ylissean Royal / Falchion) styling.
+ *
+ ****************************/
+@import url('https://googleapis.com');
+
+:root {
+	color-scheme: light; /* Crisp alabaster and cool slate UI panels pair naturally with light controls */
+
+	--color-bg: #eef2f7; /* Cool mist-alabaster page backdrop */
+	--color-line: #c5d1e0; /* Soft steel-silver divider and frame border */
+	--color-surface: #ffffff; /* Pure ivory-white card and popup background */
+	--color-surface-raised: #293e66; /* Deep Ylissean royal navy portrait backdrop */
+	--color-shadow: #1b2842; /* Cool midnight-slate drop shadow */
+	--color-pulse: #d9e6f7; /* Soft ethereal blue highlight pulse */
+
+	--color-text-strong: #1c2942; /* Deep navy-charcoal primary heading & title text */
+	--color-text: #3d4f6e; /* Muted steel-navy body & stat text */
+	--color-text-muted: #7a8ba8; /* Soft slate-blue navigation & watermark text */
+	--color-text-footer: #647591; /* Cool pewter-blue timestamp & footer text */
+
+	--color-accent: #3669b8; /* Chrom's Ylissean cobalt blue link & display text */
+	--color-accent-hover: #b88c3e; /* Falchion antique gold hover & focus highlight */
+	--color-gold: #d4af63; /* Falchion trim gold */
+	--color-gold-light: #f5dfa6; /* Shimmering Falchion highlight */
+
+	--color-win: #3c8c6e; /* Naga emerald / positive growth green */
+	--color-loss: #b83b48; /* Grima / Plegian crimson alert red */
+	--color-live: #4885e0; /* Glowing Brand of the Exalt blue live dot */
+
+	--color-usage-ok: #3c8c6e; /* Healthy HP / normal load emerald */
+	--color-usage-high: #b83b48; /* Critical HP / high load crimson */
+
+	--level-0: #e1e8f0; /* Empty pale steel grid slot */
+	--level-1: #bfd8f2; /* Soft sky-mist blue */
+	--level-2: #85b3e6; /* Mid Ylissean azure */
+	--level-3: #4b84cc; /* Rich Shepherd cobalt */
+	--level-4: #285596; /* Deep Exalt royal blue */
+}
+
+/****************************
+ *
+ * Page Backdrop & Subtle Watermark
+ *
+ ****************************/
+section {
+	position: relative;
+	background:
+		radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--color-pulse) 65%, transparent) 0%, transparent 48%),
+		radial-gradient(circle at 85% 88%, color-mix(in srgb, var(--color-gold) 14%, transparent) 0%, transparent 45%),
+		var(--color-bg);
+}
+
+/* Giant faded Ylissean crest watermark in the bottom-right corner */
+section::before {
+	content: "YLISSE";
+	position: fixed;
+	right: 1.5rem;
+	bottom: 0.75rem;
+	font-family: "Cinzel", Georgia, serif;
+	font-size: clamp(3.5rem, 8vw, 6.5rem);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.08em;
+	color: var(--color-text-muted);
+	opacity: 0.08;
+	pointer-events: none;
+	user-select: none;
+	z-index: 0;
+}
+
+/****************************
+ *
+ * 1. Frosted Glass Panels (Main Container & Floating Popups)
+ *
+ ****************************/
+.dash {
+	position: relative;
+	z-index: 1;
+	padding: 24px 28px;
+	max-width: calc(var(--content-width) + 56px); /* Keeps inner content at full 760px despite 28px horizontal padding */
+	background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+	backdrop-filter: blur(14px) saturate(135%);
+	-webkit-backdrop-filter: blur(14px) saturate(135%);
+	border: 1px solid color-mix(in srgb, var(--color-line) 75%, #ffffff);
+	border-radius: 16px;
+	box-shadow:
+		0 16px 36px -8px color-mix(in srgb, var(--color-shadow) 22%, transparent),
+		inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Keep the single-column breakpoint aligned with the padded container width */
+@media (max-width: 816px) {
+	.dash {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"top"
+			"github"
+			"nav"
+			"servers";
+	}
+}
+
+/* Elevated Floating Popups (.popup: weather-card, live-card, lyrics-card) */
+.popup:not(.github) {
+	background: linear-gradient(
+		145deg,
+		color-mix(in srgb, var(--color-surface) 94%, #ffffff) 0%,
+		color-mix(in srgb, var(--color-bg) 88%, var(--color-surface)) 100%
+	);
+	backdrop-filter: blur(14px) saturate(135%);
+	-webkit-backdrop-filter: blur(14px) saturate(135%);
+	border: 1.5px solid var(--color-line);
+	border-radius: 12px;
+	box-shadow:
+		0 12px 28px -6px color-mix(in srgb, var(--color-shadow) 28%, transparent),
+		inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 40%, transparent),
+		inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Top Gold Hairline Accent on Floating Cards */
+.popup:not(.github)::after {
+	content: "";
+	position: absolute;
+	top: -1.5px;
+	left: 16px;
+	right: 16px;
+	height: 2px;
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		var(--color-gold) 25%,
+		var(--color-gold-light) 50%,
+		var(--color-gold) 75%,
+		transparent 100%
+	);
+	border-radius: 999px;
+}
+
+/****************************
+ *
+ * 2. Display Typography & Epigraph Lyrics
+ *
+ ****************************/
+header h1 {
+	font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--color-accent);
+	text-shadow: 0 2px 12px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+header h2,
+footer h3 {
+	font-family: "Cormorant Garamond", Georgia, serif;
+	letter-spacing: 0.02em;
+}
+
+.lyrics p {
+	font-family: "Cormorant Garamond", Georgia, serif;
+	font-size: 1.15em;
+	line-height: 1.55;
+	color: color-mix(in srgb, var(--color-text-muted) 88%, transparent);
+}
+
+.lyrics-song {
+	font-family: "Cinzel", Georgia, serif;
+}
+
+/****************************
+ *
+ * 3. Silver-Gold Filigree Borders & Pill Badges
+ *
+ ****************************/
+/* GitHub Activity Card & Server List Framed Panels */
+.github,
+.servers {
+	position: relative;
+	padding: 10px 12px;
+	background: linear-gradient(
+		145deg,
+		color-mix(in srgb, var(--color-surface) 92%, #ffffff) 0%,
+		color-mix(in srgb, var(--color-bg) 85%, var(--color-surface)) 100%
+	);
+	border: 1.5px solid var(--color-line);
+	border-radius: 12px;
+	box-shadow:
+		0 4px 14px color-mix(in srgb, var(--color-shadow) 14%, transparent),
+		inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 40%, transparent);
+}
+
+/* Top Falchion Gold Hairline on GitHub & Servers */
+.github::after,
+.servers::after {
+	content: "";
+	position: absolute;
+	top: -1.5px;
+	left: 14px;
+	right: 14px;
+	height: 2px;
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		var(--color-gold) 25%,
+		var(--color-gold-light) 50%,
+		var(--color-gold) 75%,
+		transparent 100%
+	);
+	border-radius: 999px;
+	pointer-events: none;
+}
+
+/* Crisp Ylissean Pill-Badges for Navigation Headers & Links */
+main nav {
+	padding: 0.55em 0;
+	border-bottom-width: 1px;
+	border-bottom-color: color-mix(in srgb, var(--color-line) 70%, var(--color-gold));
+}
+
+main nav:first-child {
+	border-top-width: 1px;
+	border-top-color: color-mix(in srgb, var(--color-line) 70%, var(--color-gold));
+}
+
+main nav h5 {
+	display: inline-block;
+	margin: 0 5px 0 0;
+	padding: 0 0.45em;
+	font-size: var(--nav-font-size);
+	font-weight: 500;
+	line-height: 1.25;
+	color: var(--color-text-strong);
+	background: color-mix(in srgb, var(--color-bg) 80%, var(--color-surface));
+	border: 1px solid color-mix(in srgb, var(--color-line) 80%, var(--color-gold));
+	border-radius: 999px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+main nav ul li {
+	padding: 0 0.001em;
+}
+
+main nav ul li a {
+	display: inline;
+	padding: 0 0.15em;
+	border-radius: 999px;
+	transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+main nav ul li a:hover,
+main nav ul li a:focus {
+	background-color: color-mix(in srgb, var(--color-gold) 14%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 45%, transparent);
+}
+
+/* Weather Rows & NBA Dividers */
+.weather li {
+	padding: 2px 8px;
+	background: color-mix(in srgb, var(--color-bg) 75%, var(--color-surface));
+	border: 1px solid color-mix(in srgb, var(--color-line) 75%, var(--color-gold));
+	border-radius: 999px;
+	transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.weather li:hover,
+.weather li:focus-visible {
+	background: var(--color-surface);
+	border-color: var(--color-gold);
+}
+
+.nba ul,
+.nba .game,
+.server + .server {
+	border-color: color-mix(in srgb, var(--color-line) 75%, var(--color-gold));
+	border-width: 1px;
+}
+
+.github-cell,
+.github-swatch,
+.meter-track,
+.meter-fill {
+	border-radius: 3px;
+}
+
+.lyrics-art {
+	border-radius: 8px;
+	border: 1px solid color-mix(in srgb, var(--color-line) 70%, var(--color-gold));
+}
+
+/****************************
+ *
+ * Live Pulse Override (Uses --color-pulse instead of hardcoded grey)
+ *
+ ****************************/
+@keyframes live-pulse {
+	0% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-live) 55%, transparent);
+	}
+	70% {
+		box-shadow: 0 0 0 0.5em color-mix(in srgb, var(--color-pulse) 0%, transparent);
+	}
+	100% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pulse) 0%, transparent);
+	}
+}

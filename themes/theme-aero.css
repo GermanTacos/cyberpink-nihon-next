@@ -1,0 +1,751 @@
+/*************************************************************************
+ *
+ * FRUTIGER AERO / WINDOWS VISTA OVERRIDE THEME
+ * Layered on top of your base stylesheet.
+ * Features: Specular glossy glass, Aurora sky washes, 3D Aqua gel pills,
+ * caustic light reflections, and Aero window chrome.
+ *
+ *************************************************************************/
+
+@import url("https://googleapis.com");
+
+:root {
+	color-scheme: light;
+
+	/* Aero Color Palette: Sky Cyan, Vista Teal, Eco Lime, Gloss White */
+	--color-bg: #1b6ca8;
+	--color-line: rgba(255, 255, 255, 0.55);
+	--color-surface: rgba(220, 244, 255, 0.62);
+	--color-surface-raised: rgba(0, 48, 82, 0.75);
+	--color-shadow: rgba(0, 36, 68, 0.45);
+	--color-pulse: #56f000;
+
+	--color-text-strong: #062846;
+	--color-text: #0f3f66;
+	--color-text-muted: #1b5682;
+	--color-text-footer: #ffffff;
+
+	--color-accent: #0066cc;
+	--color-accent-hover: #0099ff;
+
+	--color-win: #10a828;
+	--color-loss: #e0243c;
+	--color-live: #48e500;
+
+	--color-usage-ok: #28d838;
+	--color-usage-high: #ff3b30;
+
+	/* Translucent Aero Gem GitHub Activity Levels */
+	--level-0: rgba(255, 255, 255, 0.45);
+	--level-1: #9be8ff;
+	--level-2: #4ad4ff;
+	--level-3: #18e068;
+	--level-4: #66ff00;
+
+	/* Reusable Aero Glass & Specular Gradients */
+	--aero-glass-bg: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.85) 0%,
+		rgba(232, 248, 255, 0.55) 48%,
+		rgba(182, 232, 255, 0.45) 51%,
+		rgba(215, 246, 255, 0.72) 100%
+	);
+	--aero-border-outer: 1px solid rgba(12, 74, 122, 0.48);
+	--aero-inner-bevel:
+		inset 0 1px 0 rgba(255, 255, 255, 0.95),
+		inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+		inset 1px 0 0 rgba(255, 255, 255, 0.65),
+		inset -1px 0 0 rgba(255, 255, 255, 0.65);
+	--aero-drop-shadow:
+		0 10px 28px rgba(0, 38, 72, 0.32),
+		0 2px 6px rgba(0, 58, 108, 0.22);
+}
+
+/****************************
+ * Base Typography & Selection
+ ****************************/
+body {
+	font-family: "Segoe UI", "Open Sans", "Cabin", sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: rgba(0, 174, 255, 0.38);
+	color: #002244;
+}
+
+/* Custom Webkit Aero Scrollbar */
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.25);
+	border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(
+		90deg,
+		rgba(255, 255, 255, 0.85) 0%,
+		rgba(155, 225, 255, 0.75) 50%,
+		rgba(110, 205, 255, 0.85) 100%
+	);
+	border: 1px solid rgba(14, 86, 142, 0.5);
+	border-radius: 99px;
+	box-shadow: inset 0 1px 0 #fff;
+}
+
+/****************************
+ * Aurora Borealis & Water-Droplet Wallpaper
+ ****************************/
+section {
+	position: relative;
+	background-color: #1668a8;
+	background-image:
+		/* Top-left atmospheric sun glare */
+		radial-gradient(ellipse 65% 50% at 12% 8%, rgba(255, 255, 255, 0.85) 0%, rgba(190, 245, 255, 0.35) 45%, transparent 75%),
+		/* Eco-lime Vista energy ribbon sweep */
+		radial-gradient(ellipse 80% 42% at 78% 22%, rgba(114, 245, 66, 0.58) 0%, rgba(36, 214, 152, 0.28) 50%, transparent 78%),
+		/* Deep cyan-aqua wave glow at bottom */
+		radial-gradient(ellipse 95% 55% at 35% 95%, rgba(0, 225, 255, 0.75) 0%, rgba(12, 132, 218, 0.45) 55%, transparent 82%),
+		/* Diagonal glossy light streak */
+		linear-gradient(125deg, transparent 28%, rgba(255, 255, 255, 0.22) 44%, rgba(255, 255, 255, 0.04) 45%, transparent 65%),
+		/* Core Vista sky-to-ocean gradient */
+		linear-gradient(180deg, #54c8ff 0%, #1d8fe1 38%, #0d63b8 74%, #0c4d96 100%);
+	background-attachment: fixed;
+}
+
+/* Floating Ambient Bokeh / Water Bubbles */
+/* section::before { */
+	/* content: ""; */
+	/* position: fixed; */
+	/* inset: 0; */
+	/* pointer-events: none; */
+	/* z-index: 0; */
+	/* background-image: */
+		/* radial-gradient(circle at 14% 24%, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.1) 18px, rgba(255, 255, 255, 0.4) 20px, transparent 22px), */
+		/* radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.38) 0, rgba(255, 255, 255, 0.08) 28px, rgba(255, 255, 255, 0.35) 30px, transparent 32px), */
+		/* radial-gradient(circle at 82% 76%, rgba(168, 255, 196, 0.35) 0, rgba(255, 255, 255, 0.06) 36px, rgba(255, 255, 255, 0.32) 38px, transparent 40px), */
+		/* radial-gradient(circle at 10% 82%, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0.05) 24px, rgba(255, 255, 255, 0.35) 26px, transparent 28px), */
+		/* radial-gradient(circle at 52% 12%, rgba(255, 255, 255, 0.28) 0, transparent 14px); */
+/* } */
+
+.dash {
+	position: relative;
+	z-index: 1;
+}
+
+/****************************
+ * Header & Greeting (Glowing Vista Glass Text)
+ ****************************/
+.ident {
+	padding: 12px 18px;
+	border-radius: 14px;
+	background: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.72) 0%,
+		rgba(220, 245, 255, 0.42) 50%,
+		rgba(185, 232, 255, 0.38) 51%,
+		rgba(225, 248, 255, 0.62) 100%
+	);
+	backdrop-filter: blur(14px) saturate(160%);
+	-webkit-backdrop-filter: blur(14px) saturate(160%);
+	border: var(--aero-border-outer);
+	box-shadow: var(--aero-inner-bevel), var(--aero-drop-shadow);
+}
+
+header h1 {
+	color: #042542;
+	letter-spacing: -0.02em;
+	/* Classic Vista white outer aura behind dark text on glass */
+	text-shadow:
+		0 0 12px rgba(255, 255, 255, 0.95),
+		0 0 22px rgba(255, 255, 255, 0.8),
+		0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+header h2 {
+	color: #0d4470;
+	font-weight: 600;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/****************************
+ * Weather Rows (Translucent Glass Strips)
+ ****************************/
+.weather {
+	margin-top: 10px;
+	gap: 4px 10px;
+}
+
+.weather li {
+	padding: 3px 8px;
+	border-radius: 8px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.25) 100%);
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.weather li:hover,
+.weather li:focus-visible {
+	background: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.92) 0%,
+		rgba(195, 238, 255, 0.72) 50%,
+		rgba(150, 220, 255, 0.68) 51%,
+		rgba(210, 245, 255, 0.88) 100%
+	);
+	border-color: rgba(0, 132, 224, 0.65);
+	box-shadow:
+		inset 0 1px 0 #ffffff,
+		0 0 12px rgba(84, 210, 255, 0.75);
+	transform: translateY(-1px);
+}
+
+.weather-icon {
+	filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.85));
+}
+
+/****************************
+ * Navigation Panel & 3D Aqua Gel Pills (Single-Line Fit)
+ ****************************/
+.dash-nav {
+	padding: 10px 14px;
+	border-radius: 14px;
+	background: var(--aero-glass-bg);
+	backdrop-filter: blur(16px) saturate(165%);
+	-webkit-backdrop-filter: blur(16px) saturate(165%);
+	border: var(--aero-border-outer);
+	box-shadow: var(--aero-inner-bevel), var(--aero-drop-shadow);
+}
+
+main nav {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 6px;
+	padding: 0.42em 0;
+	border-bottom: 1px solid rgba(16, 94, 152, 0.25);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+main nav:first-child {
+	border-top: none;
+	padding-top: 0.1em;
+}
+
+main nav:last-of-type {
+	border-bottom: none;
+	box-shadow: none;
+}
+
+main nav h5 {
+	flex: 0 0 auto;
+	color: #0b4675;
+	font-size: clamp(0.72em, 2.8vw, 1.05em);
+	font-weight: 700;
+	padding-right: 2px;
+	white-space: nowrap;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+main nav ul {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 4px;
+	min-width: 0;
+}
+
+main nav ul li {
+	display: flex;
+	flex: 0 0 auto;
+	padding: 0;
+}
+
+/* Compact Gel-Cap Links */
+main nav ul li a {
+	display: inline-block;
+	padding: 2px 8px 3px;
+	border-radius: 999px;
+	color: #05355e;
+	font-size: clamp(0.7em, 2.6vw, 0.98em);
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+	background: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.75) 0%,
+		rgba(224, 245, 255, 0.4) 49%,
+		rgba(182, 228, 255, 0.35) 51%,
+		rgba(220, 245, 255, 0.65) 100%
+	);
+	border: 1px solid rgba(18, 102, 168, 0.32);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.95),
+		0 1px 2px rgba(0, 45, 85, 0.12);
+	transition: all 0.18s ease;
+}
+
+/* Glowing Cyan/Lime Aero Hover Pill */
+main nav ul li a:hover,
+main nav ul li a:focus {
+	color: #002647;
+	background: linear-gradient(
+		180deg,
+		#ffffff 0%,
+		#b8ecff 48%,
+		#5ecbff 51%,
+		#a6f7ff 100%
+	);
+	border-color: #0077cc;
+	box-shadow:
+		inset 0 1px 0 #ffffff,
+		0 0 12px rgba(0, 195, 255, 0.8),
+		0 2px 5px rgba(0, 65, 120, 0.25);
+	transform: translateY(-1px);
+}
+
+main nav ul li a:active {
+	transform: translateY(0);
+	background: linear-gradient(180deg, #74d2ff 0%, #bceeff 100%);
+}
+
+main nav ul li a.is-down {
+	color: #8a0818;
+	background: linear-gradient(
+		180deg,
+		#fff0f2 0%,
+		#ffc2ca 49%,
+		#ff8f9e 51%,
+		#ffd1d7 100%
+	);
+	border-color: rgba(204, 24, 48, 0.55);
+}
+
+/****************************
+ * Footer & Clock (Vista Sidebar Gadget Readout)
+ ****************************/
+.dash-nav footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 8px;
+	padding: 6px 12px;
+	border-radius: 10px;
+	background: linear-gradient(
+		180deg,
+		rgba(24, 92, 148, 0.78) 0%,
+		rgba(10, 56, 98, 0.85) 50%,
+		rgba(6, 42, 78, 0.9) 51%,
+		rgba(18, 86, 142, 0.82) 100%
+	);
+	border: 1px solid rgba(120, 210, 255, 0.55);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.45),
+		0 2px 6px rgba(0, 32, 64, 0.28);
+}
+
+footer h3 {
+	margin-left: auto;
+	color: #ffffff;
+	text-shadow:
+		0 0 10px rgba(102, 224, 255, 0.85),
+		0 1px 2px rgba(0, 20, 45, 0.8);
+}
+
+.view-toggle {
+	padding: 2px 10px;
+	border-radius: 999px;
+	color: #dff6ff;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 100%);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.view-toggle:hover,
+.view-toggle:focus-visible,
+.view-toggle[aria-pressed="true"] {
+	color: #042542;
+	background: linear-gradient(180deg, #ffffff 0%, #9ee6ff 50%, #5cd4ff 51%, #b5f5ff 100%);
+	border-color: #ffffff;
+	box-shadow: 0 0 10px rgba(102, 224, 255, 0.9);
+}
+
+/****************************
+ * Aero Glass Widgets: GitHub, NBA, Servers
+ ****************************/
+.github,
+.nba,
+.servers {
+	border-radius: 14px;
+	background: var(--aero-glass-bg);
+	backdrop-filter: blur(16px) saturate(170%);
+	-webkit-backdrop-filter: blur(16px) saturate(170%);
+	border: var(--aero-border-outer);
+box-shadow: var(--aero-inner-bevel), var(--aero-drop-shadow);
+}
+/* GitHub Activity Cube */
+.github {
+padding: 9px 11px;
+}
+.github-title {
+color: #042542;
+text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.github-cell,
+.github-swatch {
+border-radius: 3px;
+border: 1px solid rgba(14, 82, 136, 0.28);
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.85),
+0 1px 1px rgba(0, 40, 80, 0.12);
+}
+.github-cell[data-level="3"],
+.github-cell[data-level="4"],
+.github-swatch[data-level="3"],
+.github-swatch[data-level="4"] {
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.95),
+0 0 6px rgba(72, 245, 66, 0.75);
+}
+.github-cell.is-pad,
+.github-cell.is-future {
+border: none;
+box-shadow: none;
+}
+.github-cell:not(.is-pad):not(.is-future):hover {
+outline: none;
+border-color: #0066cc;
+transform: scale(1.18);
+box-shadow: 0 0 8px rgba(0, 195, 255, 0.95);
+}
+/* NBA Scores Widget */
+.nba {
+padding: 10px 14px;
+}
+.nba h5 {
+color: #073863;
+font-weight: 700;
+text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.nba h5:empty {
+	display: none;
+}
+.nba ul {
+	border-top: none;
+}
+.nba .game {
+padding: 5px 4px;
+border-bottom: 1px solid rgba(16, 94, 152, 0.22);
+box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.nba .game:last-child {
+border-bottom: none;
+box-shadow: none;
+}
+.nba .team img {
+filter: drop-shadow(0 1px 2px rgba(0, 35, 70, 0.28));
+}
+.nba .win {
+color: #098a1e;
+text-shadow: 0 0 8px rgba(102, 255, 128, 0.85), 0 1px 0 #fff;
+}
+.nba .loss {
+color: #c9182e;
+text-shadow: 0 1px 0 #fff;
+}
+/* Glowing Emerald Live Orbs */
+.live {
+width: 0.7em;
+height: 0.7em;
+background: radial-gradient(circle at 35% 30%, #d8ffba 0%, #52f200 45%, #168f00 100%);
+border: 1px solid rgba(255, 255, 255, 0.85);
+box-shadow: 0 0 8px rgba(82, 242, 0, 0.9);
+animation: aero-live-pulse 1.6s ease-out infinite;
+}
+@keyframes aero-live-pulse {
+0% {
+box-shadow: 0 0 4px rgba(82, 242, 0, 0.9), 0 0 0 0 rgba(102, 255, 51, 0.85);
+}
+70% {
+box-shadow: 0 0 8px rgba(82, 242, 0, 0.9), 0 0 0 0.55em rgba(102, 255, 51, 0);
+}
+100% {
+box-shadow: 0 0 4px rgba(82, 242, 0, 0.9), 0 0 0 0 rgba(102, 255, 51, 0);
+}
+}
+/* Servers List & 3D Vista Aqua Progress Bars */
+.servers {
+padding: 10px 12px;
+overflow: hidden;
+background-clip: padding-box;
+transform: translateZ(0);
+}
+.server {
+padding: 8px 0;
+}
+.server:first-child {
+padding-top: 0;
+}
+.server:last-child {
+padding-bottom: 0;
+}
+.server + .server {
+border-top: 1px solid rgba(16, 94, 152, 0.28);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.server-name {
+color: #042542;
+text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.meter-track {
+height: 9px;
+border-radius: 999px;
+background: linear-gradient(
+180deg,
+rgba(10, 48, 82, 0.35) 0%,
+rgba(255, 255, 255, 0.55) 100%
+);
+border: 1px solid rgba(12, 74, 122, 0.45);
+box-shadow:
+inset 0 1px 2px rgba(0, 30, 60, 0.35),
+0 1px 0 rgba(255, 255, 255, 0.75);
+}
+/* Classic Windows Vista Glossy Green Progress Bar */
+.meter-fill {
+border-radius: 999px;
+background: linear-gradient(
+180deg,
+#baff9e 0%,
+#4ce622 48%,
+#18b800 51%,
+#5ef536 100%
+);
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.9),
+0 0 8px rgba(48, 224, 24, 0.65);
+}
+/* Glossy Ruby High-Usage Progress Bar */
+.meter-fill.is-high {
+background: linear-gradient(
+180deg,
+#ffb8c0 0%,
+#ff3b52 48%,
+#d6001c 51%,
+#ff6678 100%
+);
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.9),
+0 0 8px rgba(255, 48, 72, 0.7);
+}
+/****************************
+• Floating Aero Popups (Weather Card, Live Score Card, Lyrics Card)
+****************************/
+.popup {
+border-radius: 14px;
+background: linear-gradient(
+180deg,
+rgba(255, 255, 255, 0.94) 0%,
+rgba(230, 248, 255, 0.86) 46%,
+rgba(196, 236, 255, 0.82) 50%,
+rgba(232, 250, 255, 0.92) 100%
+);
+backdrop-filter: blur(20px) saturate(180%);
+-webkit-backdrop-filter: blur(20px) saturate(180%);
+border: 1px solid rgba(10, 78, 132, 0.58);
+box-shadow:
+inset 0 1px 0 #ffffff,
+inset 0 -1px 0 rgba(255, 255, 255, 0.7),
+0 14px 36px rgba(0, 32, 68, 0.45),
+0 0 0 3px rgba(255, 255, 255, 0.28);
+}
+.weather-hours,
+.weather-facts,
+.weather-fx,
+.live-card .play {
+border-top: 1px solid rgba(16, 94, 152, 0.25);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.weather-rain,
+.weather-fx-track {
+height: 5px;
+border-radius: 999px;
+background: rgba(12, 74, 122, 0.22);
+box-shadow: inset 0 1px 1px rgba(0, 30, 60, 0.25);
+}
+.weather-rain i {
+border-radius: 999px;
+background: linear-gradient(180deg, #8ce6ff 0%, #0088ee 100%);
+}
+.weather-fx-track i {
+width: 5px;
+height: 11px;
+border-radius: 999px;
+background: linear-gradient(180deg, #ffffff 0%, #0099ff 100%);
+border: 1px solid #004c8c;
+box-shadow: 0 0 6px rgba(0, 174, 255, 0.9);
+}
+.lyrics-art {
+border-radius: 10px;
+border: 1px solid rgba(255, 255, 255, 0.9);
+box-shadow: 0 4px 12px rgba(0, 35, 70, 0.35);
+}
+.live-card .shot {
+border: 2px solid #ffffff;
+box-shadow: 0 2px 8px rgba(0, 35, 70, 0.35);
+}
+/****************************
+• Floating Bottom Lyrics Capsule
+****************************/
+.lyrics {
+bottom: 12px;
+padding: 6px 18px;
+border-radius: 999px;
+color: #052c4d;
+background: linear-gradient(
+180deg,
+rgba(255, 255, 255, 0.82) 0%,
+rgba(218, 245, 255, 0.58) 50%,
+rgba(182, 232, 255, 0.52) 51%,
+rgba(225, 248, 255, 0.78) 100%
+);
+backdrop-filter: blur(14px) saturate(165%);
+-webkit-backdrop-filter: blur(14px) saturate(165%);
+border: 1px solid rgba(14, 86, 142, 0.45);
+box-shadow:
+inset 0 1px 0 #ffffff,
+0 6px 20px rgba(0, 32, 68, 0.32);
+text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.lyrics:hover,
+.lyrics:focus {
+color: #001f3d;
+border-radius: 18px;
+background: linear-gradient(
+180deg,
+rgba(255, 255, 255, 0.95) 0%,
+rgba(214, 245, 255, 0.85) 100%
+);
+}
+/****************************
+ * Locked 160px Top Row & Equal-Height Bottom Row
+ ****************************/
+
+/* Keep top row strictly 160px tall; let bottom row stretch evenly */
+.dash {
+	grid-template-rows: var(--widget-width) auto;
+	align-items: stretch;
+}
+
+.dash-top {
+	height: var(--widget-width);
+	align-items: stretch;
+	gap: 16px;
+}
+
+/* Compact .ident so Hello + Date + Weather fit cleanly inside 160px */
+.ident {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: var(--widget-width);
+	padding: 8px 14px;
+	align-self: stretch;
+	overflow: hidden;
+}
+
+.ident header h1 {
+	font-size: clamp(1.3em, 6vw, 2.75em);
+	line-height: 1.05;
+	margin-bottom: 2px;
+}
+
+.ident header h2 {
+	font-size: clamp(0.85em, 3.5vw, 1.25em);
+	line-height: 1.1;
+}
+
+.ident .weather {
+	margin-top: 4px;
+	gap: 3px 8px;
+	font-size: clamp(0.72em, 2.6vw, 0.82em);
+}
+
+.ident .weather li {
+	padding: 1px 7px;
+	border-radius: 6px;
+}
+
+/* Stretch NBA to match the exact 160px height */
+.nba {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: var(--widget-width);
+	padding: 8px 12px;
+	overflow: hidden;
+}
+
+.nba h5 {
+	padding-bottom: 2px;
+	font-size: 1em;
+}
+
+.nba ul {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.nba .game {
+	padding: 2px 4px;
+}
+
+/* Keep GitHub strictly 160x160 */
+.github {
+	width: var(--widget-width);
+	height: var(--widget-width);
+	flex: none;
+}
+
+/* Bottom Row: Stretch nav and servers to equal height & prevent IP clipping */
+.dash-nav,
+.dash-servers {
+	display: flex;
+	flex-direction: column;
+}
+
+.dash-nav main {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.servers {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.server-name,
+.server-ip {
+	font-size: clamp(0.75em, 3vw, 0.95em);
+}
+
+/* Restore natural height on narrow mobile screens */
+@media (max-width: 760px) {
+	.dash {
+		grid-template-rows: auto;
+	}
+	.dash-top,
+	.ident,
+	.nba {
+		height: auto;
+	}
+}

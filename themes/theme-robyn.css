@@ -1,0 +1,42 @@
+/****************************
+ *
+ * Theme: robyn
+ * The default colors live in style.css, so this file changes nothing. Copy it to start a new theme:
+ * save the copy as themes/<name>.css, uncomment the values you want to change, and load it from
+ * index.html in place of this one. Anything left commented keeps the default.
+ *
+ ****************************/
+:root {
+	color-scheme: dark;
+
+	--color-bg: #181818;
+	--color-line: #383838;
+	--color-surface: #202020;
+	--color-surface-raised: #2a2a2a;
+	--color-shadow: #000000;
+	--color-pulse: #ededed;
+
+	--color-text-strong: #989898;
+	--color-text: #888888;
+	--color-text-muted: #686868;
+	--color-text-footer: #787878;
+
+	--color-accent: #e5b75b;
+	--color-accent-hover: #e0cca8;
+
+	--color-win: #8db48d;
+	--color-loss: #c27a7a;
+	--color-live: #d45b5b;
+
+	--color-usage-ok: #3fb950;
+	--color-usage-high: #f85149;
+
+	--level-0: #2c2c2c;
+	--level-1: #0e4429;
+	--level-2: #006d32;
+	--level-3: #26a641;
+	--level-4: #39d353;
+	
+	--left-image-url: url("https://i.imgur.com/YgO8GkC.png"); /* Side border images */
+	--right-image-url: url("https://i.imgur.com/Sfzv5uT.png");
+}

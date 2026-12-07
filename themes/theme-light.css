@@ -1,0 +1,42 @@
+/****************************
+ *
+ * Theme: light
+ * The default colors live in style.css, so this file changes nothing. Copy it to start a new theme:
+ * save the copy as themes/<name>.css, uncomment the values you want to change, and load it from
+ * index.html in place of this one. Anything left commented keeps the default.
+ *
+ ****************************/
+:root {
+	color-scheme: light; /* dark scrollbars and form controls; a light theme sets this to light */
+
+	--color-bg: #ffffff; /* Change the page background color */
+	--color-line: #a0a0a0; /* Change the border color */
+	--color-surface: #ffffff; /* Change the popup background color */
+	--color-surface-raised: #000000; /* Change the headshot backdrop color */
+	--color-shadow: #000000; /* Change the shadow color under popups and the side images */
+	--color-pulse: #ededed; /* Change the live dot's pulse color */
+
+	--color-text-strong: #000000; /* Change the greeting text color */
+	--color-text: #404040; /* Change the date text color */
+	--color-text-muted: #404040; /* Change the navigation header text color */
+	--color-text-footer: #404040; /* Change the time color */
+
+	--color-accent: #0000ee; /* Change the navigation link text color */
+	--color-accent-hover: #551a8b; /* Change the navigation link text color on hover and focus */
+
+	--color-win: #00ff00; /* Change the win color */
+	--color-loss: #ff0000; /* Change the loss color */
+	--color-live: #d45b5b; /* Change the live dot color */
+
+	--color-usage-ok: #00ff00; /* Change the server meter color below the high mark */
+	--color-usage-high: #ff0000; /* Change the server meter color at or above the high mark */
+
+	--level-0: #cccccc; /* Change the github activity colors: none, then four greens */
+	--level-1: #a2d8a2;
+	--level-2: #72e572;
+	--level-3: #3cf23c;
+	--level-4: #00ff00;
+	
+	--left-image-url: url(""); /* Side border images */
+	--right-image-url: url("");
+}

@@ -1,0 +1,426 @@
+/****************************
+ *
+ * Theme: fate-light
+ * Overrides style.css tokens and applies Fire Emblem Fates 3DS UI textures,
+ * metallic gold-bronze bevels, parchment gradients, and watercolor washes.
+ *
+ ****************************/
+:root {
+	color-scheme: light; /* Parchment-dominant UI panels keep light scrollbars and controls natural */
+
+	--color-bg: #f3e4c3; /* Light parchment backdrop (status screen & weapon panels) */
+	--color-line: #b88446; /* Warm gold-bronze filigree border */
+	--color-surface: #e6c690; /* Mid-tone parchment card/popup background */
+	--color-surface-raised: #6b241d; /* Deep crimson-mahogany portrait & banner backdrop */
+	--color-shadow: #38180d; /* Dark espresso-brown drop shadow */
+	--color-pulse: #f7eed6; /* Soft cream-gold highlight pulse */
+
+	--color-text-strong: #3c1e0e; /* Dark roasted brown primary text */
+	--color-text: #59321b; /* Warm mahogany body & date text */
+	--color-text-muted: #8a5a32; /* Muted bronze header text */
+	--color-text-footer: #734824; /* Aged leather footer & timestamp text */
+
+	--color-accent: #274878; /* Hoshidan/player royal navy blue link color */
+	--color-accent-hover: #8f2d24; /* Nohrian/enemy crimson hover state */
+
+	--color-win: #589c3b; /* Map turf & weapon advantage green */
+	--color-loss: #b83227; /* Enemy banner & weapon disadvantage red */
+	--color-live: #d64538; /* Active combat/turn crimson indicator */
+
+	--color-usage-ok: #589c3b; /* Healthy HP / normal load green */
+	--color-usage-high: #b83227; /* Critical HP / high load crimson */
+
+	--level-0: #dfd0b2; /* Empty inventory slot beige */
+	--level-1: #c5d496; /* Soft sage green */
+	--level-2: #94bd68; /* Mid meadow green */
+	--level-3: #66a344; /* Rich tactical map green */
+	--level-4: #3f7d26; /* Deep forest green */
+}
+
+/****************************
+ *
+ * Aged Parchment & Watercolor Wash Backdrop
+ * Combines large-scale SVG watercolor marbling, pigment blooms, paper grain, and corner filigree
+ *
+ ****************************/
+section {
+	position: relative;
+	background-color: var(--color-bg);
+	background-image:
+		/* Fine paper grain */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22 0 0 0 0 0.09 0 0 0 0 0.05 0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23grain)'/%3E%3C/svg%3E"),
+		/* Splotchy watercolor cloud marbling */
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='640' height='640' viewBox='0 0 640 640'%3E%3Cfilter id='wash'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.56  0 0 0 0 0.34  0 0 0 0 0.14  0 0 0 0.45 -0.14'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23wash)'/%3E%3C/svg%3E"),
+		/* Organic watercolor pigment blooms */
+		radial-gradient(circle at 18% 24%, color-mix(in srgb, var(--color-surface) 58%, transparent) 0%, transparent 46%),
+		radial-gradient(circle at 82% 20%, rgba(168, 112, 56, 0.14) 0%, transparent 42%),
+		radial-gradient(circle at 74% 78%, color-mix(in srgb, var(--color-surface) 64%, transparent) 0%, transparent 50%),
+		radial-gradient(circle at 26% 80%, rgba(39, 72, 120, 0.06) 0%, transparent 44%),
+		radial-gradient(circle at 52% 48%, rgba(255, 251, 240, 0.55) 0%, transparent 52%),
+		/* Cross-fiber paper weave */
+		repeating-linear-gradient(
+			45deg,
+			color-mix(in srgb, var(--color-line) 6%, transparent) 0px,
+			color-mix(in srgb, var(--color-line) 6%, transparent) 1px,
+			transparent 1px,
+			transparent 6px
+		),
+		repeating-linear-gradient(
+			-45deg,
+			color-mix(in srgb, var(--color-shadow) 4%, transparent) 0px,
+			color-mix(in srgb, var(--color-shadow) 4%, transparent) 1px,
+			transparent 1px,
+			transparent 6px
+		),
+		/* Deeper aged parchment edge vignette */
+		radial-gradient(
+			ellipse at 50% 42%,
+			color-mix(in srgb, var(--color-bg) 88%, #fffdf7) 0%,
+			var(--color-bg) 52%,
+			color-mix(in srgb, var(--color-bg) 55%, var(--color-surface)) 82%,
+			color-mix(in srgb, var(--color-surface) 88%, var(--color-shadow)) 100%
+		);
+	background-size:
+		180px 180px,
+		640px 640px,
+		100% 100%,
+		100% 100%,
+		100% 100%,
+		100% 100%,
+		100% 100%,
+		auto,
+		auto,
+		100% 100%;
+	box-shadow: inset 0 0 110px color-mix(in srgb, var(--color-shadow) 28%, transparent);
+}
+
+/* Viewport corner filigree ornaments */
+section::before,
+section::after {
+	content: "";
+	position: fixed;
+	inset: 12px;
+	pointer-events: none;
+	z-index: 10;
+	opacity: 0.72;
+	background-repeat: no-repeat;
+	background-size: 96px 96px;
+}
+
+section::before {
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23b88446' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88446' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88446' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(96,0) scale(-1,1)' fill='none' stroke='%23b88446' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88446' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88446' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+	background-position: top left, top right;
+}
+
+section::after {
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(0,96) scale(1,-1)' fill='none' stroke='%23b88446' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88446' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88446' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(96,96) scale(-1,-1)' fill='none' stroke='%23b88446' stroke-linecap='round'%3E%3Cpath d='M4 76 V18 Q4 4 18 4 H76' stroke-width='2'/%3E%3Cpath d='M10 62 V20 Q10 10 20 10 H62' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M16 42 C16 24 24 16 42 16' stroke-width='1.5'/%3E%3Cpath d='M18 18 L30 30' stroke-width='1.2'/%3E%3Cpolygon points='12,12 17,9 20,14 15,17' fill='%23b88446' stroke='none'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23b88446' stroke='none'/%3E%3Cpath d='M68 4 C64 9 58 9 54 4' stroke-width='1.3'/%3E%3Cpath d='M4 68 C9 64 9 58 4 54' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+	background-position: bottom left, bottom right;
+}
+
+@media (max-width: 640px) {
+	section::before,
+	section::after {
+		inset: 6px;
+		background-size: 56px 56px;
+		opacity: 0.55;
+	}
+}
+
+/****************************
+ *
+ * Dashboard Crest Divider
+ *
+ ****************************/
+.dash {
+	position: relative;
+}
+
+.dash::before {
+	content: "";
+	display: block;
+	grid-column: 1 / -1;
+	height: 14px;
+	margin-bottom: -8px;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 220px 14px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='220' height='14' viewBox='0 0 220 14'%3E%3Cg fill='none' stroke='%23b88446' stroke-linecap='round'%3E%3Cline x1='8' y1='7' x2='92' y2='7' stroke-width='1.2' opacity='0.75'/%3E%3Cline x1='128' y1='7' x2='212' y2='7' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M86 7 C92 2 98 2 103 7' stroke-width='1.3'/%3E%3Cpath d='M134 7 C128 2 122 2 117 7' stroke-width='1.3'/%3E%3Cpolygon points='110,2 116,7 110,12 104,7' fill='%23b88446' stroke='none'/%3E%3Ccircle cx='98' cy='7' r='1.5' fill='%23b88446' stroke='none'/%3E%3Ccircle cx='122' cy='7' r='1.5' fill='%23b88446' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/****************************
+ *
+ * Parchment Cards & Metallic Gold-Bronze Frames
+ * Layered watercolor wash + metallic bevels on .popup and .github
+ *
+ ****************************/
+.popup {
+	border-radius: 6px;
+	background-color: var(--color-surface);
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='cardwash'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.025' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.10  0 0 0 0.35 -0.11'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23cardwash)'/%3E%3C/svg%3E"),
+		radial-gradient(circle at 22% 28%, rgba(255, 248, 231, 0.55) 0%, transparent 55%),
+		radial-gradient(circle at 80% 75%, color-mix(in srgb, var(--color-shadow) 14%, transparent) 0%, transparent 55%),
+		linear-gradient(
+			180deg,
+color-mix(in srgb, var(--color-surface) 92%, #fff8e7) 0%,
+var(--color-surface) 55%,
+color-mix(in srgb, var(--color-surface) 88%, var(--color-shadow)) 100%
+);
+box-shadow:
+0 4px 12px -2px color-mix(in srgb, var(--color-shadow) 65%, transparent),
+inset 0 1px 0 0 rgba(255, 244, 214, 0.55),
+inset 0 -1px 0 0 rgba(56, 24, 13, 0.65),
+inset 0 0 0 2px color-mix(in srgb, var(--color-line) 35%, transparent);
+}
+.popup::before,
+.github::before {
+content: "";
+position: absolute;
+inset: 3px;
+border-radius: 3px;
+pointer-events: none;
+background-repeat: no-repeat;
+background-size: 16px 16px;
+background-position: top left, top right, bottom left, bottom right;
+background-image:
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88446' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg transform='translate(16,0) scale(-1,1)'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88446' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg transform='translate(0,16) scale(1,-1)'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88446' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='w3.org' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg transform='translate(16,16) scale(-1,-1)'%3E%3Cpath d='M1 12 V3 Q1 1 3 1 H12 M4 4 L7 7' fill='none' stroke='%23b88446' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+}
+.github {
+position: relative;
+box-shadow:
+0 2px 6px -1px color-mix(in srgb, var(--color-shadow) 35%, transparent),
+inset 0 1px 0 0 rgba(255, 244, 214, 0.55),
+inset 0 -1px 0 0 rgba(56, 24, 13, 0.45),
+inset 0 0 0 2px color-mix(in srgb, var(--color-line) 30%, transparent);
+}
+.github-cell,
+.github-swatch {
+border-radius: 2px;
+box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 25%, transparent);
+}
+/****************************
+*
+• NBA Tactical Matchup Rows
+• Watercolor-washed parchment strips with faction win/loss badges
+****************************/
+.nba h5 {
+display: flex;
+align-items: center;
+gap: 6px;
+font-weight: 600;
+letter-spacing: 0.03em;
+}
+.nba h5::before {
+content: "❖";
+color: var(--color-line);
+font-size: 0.85em;
+}
+.nba ul {
+display: flex;
+flex-direction: column;
+gap: 5px;
+border-top: none;
+}
+.nba .game {
+padding: 5px 8px;
+border: 1.5px solid var(--color-line);
+border-radius: 5px;
+background-color: var(--color-surface);
+background-image:
+radial-gradient(circle at 15% 40%, rgba(255, 248, 231, 0.45) 0%, transparent 50%),
+radial-gradient(circle at 85% 65%, color-mix(in srgb, var(--color-shadow) 12%, transparent) 0%, transparent 55%),
+linear-gradient(
+180deg,
+color-mix(in srgb, var(--color-surface) 92%, #fff8e7) 0%,
+var(--color-surface) 55%,
+color-mix(in srgb, var(--color-surface) 90%, var(--color-shadow)) 100%
+);
+box-shadow:
+0 2px 5px -1px color-mix(in srgb, var(--color-shadow) 35%, transparent),
+inset 0 1px 0 0 rgba(255, 244, 214, 0.55),
+inset 0 -1px 0 0 rgba(56, 24, 13, 0.45);
+transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nba .game:hover {
+border-color: #e6b465;
+box-shadow:
+0 0 6px rgba(242, 184, 102, 0.35),
+inset 0 1px 0 0 rgba(255, 244, 214, 0.75),
+inset 0 -1px 0 0 rgba(56, 24, 13, 0.45);
+}
+.nba .game.idle {
+border-color: color-mix(in srgb, var(--color-line) 65%, transparent);
+background-image:
+radial-gradient(circle at 75% 30%, rgba(255, 248, 231, 0.35) 0%, transparent 55%),
+linear-gradient(
+180deg,
+color-mix(in srgb, var(--level-0) 90%, #fff8e7) 0%,
+var(--level-0) 100%
+);
+box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.35);
+}
+.nba .win,
+.nba .loss {
+display: inline-block;
+padding: 1px 6px;
+border: 1px solid #c99a5b;
+border-radius: 3px;
+color: #f7eed6;
+font-size: 0.9em;
+line-height: 1.25;
+text-shadow: 0 1px 2px rgba(13, 6, 5, 0.85);
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.22),
+0 1px 2px color-mix(in srgb, var(--color-shadow) 40%, transparent);
+}
+.nba .win {
+background: linear-gradient(180deg, #385c94 0%, #243e6b 50%, #182a4a 100%);
+}
+.nba .loss {
+background: linear-gradient(180deg, #8f3229 0%, #69211b 50%, #471410 100%);
+}
+/****************************
+*
+• Faction Nameplate Banners
+****************************/
+.weather-card-head {
+padding: 4px 8px;
+margin: -2px -4px 6px;
+background: linear-gradient(180deg, #385c94 0%, #243e6b 50%, #182a4a 100%);
+border: 1.5px solid #c99a5b;
+border-radius: 4px;
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.25),
+0 2px 4px color-mix(in srgb, var(--color-shadow) 45%, transparent);
+}
+.weather-card-city {
+color: #f7eed6;
+text-shadow: 0 1px 2px rgba(13, 6, 5, 0.85);
+}
+.weather-card-offset {
+color: #e6c690;
+text-shadow: 0 1px 2px rgba(13, 6, 5, 0.85);
+}
+/****************************
+*
+• Tactile 3DS Buttons & Compact Navigation Capsules
+****************************/
+main nav ul li {
+padding: 0 0.08em;
+}
+main nav ul li a {
+display: inline-block;
+padding: 0 0.15em;
+border: 1px solid transparent;
+border-radius: 999px;
+transition:
+color 0.2s ease,
+background 0.2s ease,
+border-color 0.2s ease,
+box-shadow 0.2s ease;
+}
+main nav ul li a:hover,
+main nav ul li a:focus-visible {
+outline: none;
+border-color: #e6b465;
+background: linear-gradient(
+180deg,
+color-mix(in srgb, var(--color-bg) 85%, #ffffff) 0%,
+var(--color-bg) 50%,
+var(--color-surface) 100%
+);
+box-shadow:
+0 0 8px rgba(242, 184, 102, 0.45),
+inset 0 1px 0 rgba(255, 250, 235, 0.9),
+inset 0 -1px 0 color-mix(in srgb, var(--color-line) 45%, transparent);
+}
+.view-toggle {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 0.2em 0.75em;
+font-weight: 600;
+color: var(--color-text-strong);
+border: 1.5px solid var(--color-line);
+border-radius: 999px;
+background: linear-gradient(
+180deg,
+color-mix(in srgb, var(--color-bg) 85%, #ffffff) 0%,
+var(--color-bg) 50%,
+var(--color-surface) 100%
+);
+box-shadow:
+0 2px 4px color-mix(in srgb, var(--color-shadow) 40%, transparent),
+inset 0 1px 0 rgba(255, 250, 235, 0.75),
+inset 0 -2px 0 color-mix(in srgb, var(--color-line) 45%, transparent);
+transition:
+transform 0.08s ease,
+filter 0.15s ease,
+box-shadow 0.15s ease;
+}
+.view-toggle:hover,
+.view-toggle:focus-visible,
+.view-toggle[aria-pressed="true"] {
+outline: none;
+border-color: #e6b465;
+filter: brightness(1.06);
+box-shadow:
+0 0 8px rgba(242, 184, 102, 0.45),
+inset 0 1px 0 rgba(255, 250, 235, 0.9),
+inset 0 -2px 0 color-mix(in srgb, var(--color-line) 45%, transparent);
+}
+.view-toggle:active {
+transform: translateY(1px);
+filter: brightness(0.95);
+box-shadow:
+0 1px 2px color-mix(in srgb, var(--color-shadow) 50%, transparent),
+inset 0 2px 4px rgba(56, 24, 13, 0.4);
+}
+/****************************
+*
+• HP / Server Gauges & Portraits
+****************************/
+.meter-track,
+.weather-rain,
+.weather-fx-track {
+border-radius: 999px;
+background-color: var(--level-0);
+box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 40%, transparent);
+}
+.meter-fill {
+border-radius: 999px;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.live-card .shot,
+.lyrics-art {
+border: 1.5px solid var(--color-line);
+box-shadow: 0 2px 4px color-mix(in srgb, var(--color-shadow) 50%, transparent);
+}
+/****************************
+*
+• Tokenized Shadows & Live Pulse
+****************************/
+@media (min-width: 1400px) {
+.left-image,
+.right-image {
+filter: drop-shadow(0px 0px 20px var(--color-shadow));
+}
+}
+@keyframes live-pulse {
+0% {
+box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pulse) 75%, transparent);
+}
+70% {
+box-shadow: 0 0 0 0.5em transparent;
+}
+100% {
+box-shadow: 0 0 0 0 transparent;
+}
+}

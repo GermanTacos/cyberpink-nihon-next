@@ -1,0 +1,39 @@
+/****************************
+ *
+ * Theme: cyberpink
+ * Deep violet background, hot pink links, mint wins. Loaded after style.css, so these values
+ * replace the defaults; anything not listed here keeps its default.
+ *
+ ****************************/
+:root {
+	--color-bg: #130f1c;
+	--color-line: #35254a;
+	--color-surface: #1b1426;
+	--color-surface-raised: #271b38;
+	--color-shadow: #05020a;
+	--color-pulse: #f5d9ff;
+
+	--color-text-strong: #c9a8e0;
+	--color-text: #9c87b5;
+	--color-text-muted: #6f5d8a;
+	--color-text-footer: #8a73a6;
+
+	--color-accent: #ff4fa3;
+	--color-accent-hover: #ff9ccd;
+
+	--color-win: #4ee0c1;
+	--color-loss: #ff5c7a;
+	--color-live: #ff3d81;
+
+	--color-usage-ok: #2ee6c8;
+	--color-usage-high: #ff4f6d;
+
+	--level-0: #2a1f3a;
+	--level-1: #3a1f5c;
+	--level-2: #6b2a8f;
+	--level-3: #b53ab0;
+	--level-4: #ff4fa3;
+	
+	--left-image-url: url("https://i.imgur.com/RAZgip0.png");  /* Side border images */
+	--right-image-url: url("https://i.imgur.com/dsfSM2F.png");
+}
