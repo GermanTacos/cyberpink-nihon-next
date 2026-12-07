@@ -38,37 +38,37 @@ several themes are pre-made and shipped, and more will exist in their own reposi
 <table>
     <tr>
         <td width="50%">
-            <br/><img title="cyberpink" width="250px" src="theme-preview/theme-cyberpink.jpg"/><br/>
+            <br/><img title="cyberpink" src="theme-preview/theme-cyberpink.jpg"/><br/>
             cyberpink</td>
-            <td><br/><img title="robyn" width="250px" src="theme-preview/theme-robyn.jpg"/><br/>
+            <td><br/><img title="robyn" src="theme-preview/theme-robyn.jpg"/><br/>
             robyn</td>
     </tr>
     <tr>
         <td width="50%">
-            <br/><img title="fate-light" width="250px" src="theme-preview/theme-fate-light.jpg"/><br/>
+            <br/><img title="fate-light" src="theme-preview/theme-fate-light.jpg"/><br/>
             fate (light)</td>
-            <td><br/><img title="fate-dark" width="250px" src="theme-preview/theme-fate-dark.jpg"/><br/>
+            <td><br/><img title="fate-dark" src="theme-preview/theme-fate-dark.jpg"/><br/>
             fate (dark)</td>
     </tr>
     <tr>
         <td width="50%">
-            <br/><img title="wake-light" width="250px" src="theme-preview/theme-wake-light.jpg"/><br/>
+            <br/><img title="wake-light" src="theme-preview/theme-wake-light.jpg"/><br/>
             wake (light)</td>
-            <td><br/><img title="wake-dark" width="250px" src="theme-preview/theme-wake-dark.jpg"/><br/>
+            <td><br/><img title="wake-dark" src="theme-preview/theme-wake-dark.jpg"/><br/>
             wake (dark)</td>
     </tr>
     <tr>
         <td width="50%">
-            <br/><img title="fluent-light" width="250px" src="theme-preview/theme-fluent-light.jpg"/><br/>
+            <br/><img title="fluent-light" src="theme-preview/theme-fluent-light.jpg"/><br/>
             fluent (light)</td>
-            <td><br/><img title="fluent-dark" width="250px" src="theme-preview/theme-fluent-dark.jpg"/><br/>
+            <td><br/><img title="fluent-dark" src="theme-preview/theme-fluent-dark.jpg"/><br/>
             fluent (dark)</td>
     </tr>
     <tr>
         <td width="50%">
-            <br/><img title="aero" width="250px" src="theme-preview/theme-aero.jpg"/><br/>
+            <br/><img title="aero" src="theme-preview/theme-aero.jpg"/><br/>
             aero</td>
-            <td><br/><img title="bis" width="250px" src="theme-preview/theme-bis.jpg"/><br/>
+            <td><br/><img title="bis" src="theme-preview/theme-bis.jpg"/><br/>
             bis</td>
     </tr>
 </table>
