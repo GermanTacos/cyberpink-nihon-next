@@ -224,21 +224,21 @@ footer {
 		top: 0;
 		bottom: 0;
 		z-index: 1;
-		width: auto;
-		height: 100dvh;
-		max-width: calc((100vw - var(--content-width)) / 2); /* never wider than the gutter */
-		object-fit: contain;
-		object-position: bottom;
+		width: calc((100vw - var(--content-width)) / 2); /* exactly the gutter */
+		background-repeat: no-repeat;
+		background-size: contain;
 		pointer-events: none;
 		filter: drop-shadow(0 0 20px color-mix(in srgb, var(--color-shadow) 50%, transparent));
 	}
 	.left-image {
 		left: 0;
-		content: var(--left-image-url);
+		background-image: var(--left-image-url);
+		background-position: left bottom;
 	}
 	.right-image {
 		right: 0;
-		content: var(--right-image-url);
+		background-image: var(--right-image-url);
+		background-position: right bottom;
 	}
 }
 
