@@ -36,6 +36,7 @@
 	--color-text-strong: #000000; /* greeting, names, values */
 	--color-text: #333333; /* body text, the date */
 	--color-text-muted: #595959; /* labels and secondary text */
+	--color-text-footer: #333333; /* the time in the footer */
 
 	--color-accent: #0000ee; /* links, rain bars, weather icon accents */
 	--color-accent-hover: #551a8b; /* links on hover and focus, big numbers in cards */
@@ -131,6 +132,7 @@ header {
 header h1 {
 	display: inline-block;
 	margin: 0 0 5px;
+	line-height: 1; /* no extra leading above the text, so the title sits at the top edge */
 	color: var(--color-text-strong);
 	font-size: var(--title-font-size);
 	font-weight: bold;
@@ -181,6 +183,13 @@ main nav ul li a {
 footer {
 	margin: 5px 0 0;
 }
+footer h3 {
+	margin: 0;
+	color: var(--color-text-footer);
+	font-size: var(--time-font-size);
+	font-weight: bold;
+	text-align: right;
+}
 
 /****************************
  *
@@ -204,6 +213,73 @@ footer {
 	max-width: min(340px, calc(100vw - 20px));
 	box-shadow: 0 4px 16px color-mix(in srgb, var(--color-shadow) 35%, transparent);
 	pointer-events: none;
+}
+
+/****************************
+ *
+ * Lyrics
+ * Two lyric lines at the bottom; the popup card (see .popup) holds the song details.
+ *
+ ****************************/
+.lyrics {
+	position: fixed;
+	bottom: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 50;
+	max-width: min(var(--content-width), calc(100vw - 20px));
+	color: var(--color-text-muted);
+	font-size: clamp(0.75rem, 3.6vw, 1rem);
+}
+.lyrics:hover,
+.lyrics:focus {
+	color: var(--color-text);
+	transition: 0.5s color ease; /* only on hover and focus, so the color fades in and snaps back */
+}
+.lyrics p {
+	margin: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-transform: lowercase;
+	font-style: italic;
+	text-align: center;
+}
+.lyrics:hover p,
+.lyrics:focus p {
+	overflow: visible;
+	white-space: normal; /* long lines expand and wrap on hover */
+}
+.popup.lyrics-card {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-transform: none;
+}
+.lyrics-art {
+	flex: none;
+	width: 6em;
+	height: 6em;
+	object-fit: cover;
+}
+.lyrics-text {
+	min-width: 0;
+}
+.lyrics-text div + div {
+	margin-top: 0.25em;
+}
+.lyrics-song {
+	color: var(--color-text-strong);
+	font-size: 1.25em;
+	font-weight: bold;
+}
+.lyrics-artist {
+	color: var(--color-accent);
+	font-size: 1em;
+}
+.lyrics-meta {
+	color: var(--color-text-muted);
+	font-size: 1em;
 }
 
 /****************************
@@ -241,6 +317,13 @@ footer {
 		background-position: right bottom;
 	}
 }
+.map-token {
+	position: sticky;
+	bottom: 0;
+	right: 0;
+	max-width: 100%;
+	z-index: 69;
+}
 
 /****************************
  *
@@ -248,6 +331,9 @@ footer {
  *
  *   header + date + weather | nba (fills the gap) | github, 160 x 160
  *   nav links + view toggle                       | servers
+ *
+ * The top row is top-aligned, and each of its three parts is limited to the height of the github
+ * square (--widget-width), so they match and never overflow into the row below.
  *
  * On a narrow screen it is one column, with the nav links straight after the greeting
  * because they are what the page is for.
@@ -270,7 +356,7 @@ footer {
 	align-self: stretch;
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
+	align-items: flex-start;
 	gap: 10px 30px;
 	min-width: 0;
 }
@@ -286,7 +372,9 @@ footer {
 }
 .ident {
 	flex: 0 0 auto;
-	align-self: flex-start;
+	max-height: var(--widget-width);
+	overflow: clip;
+	overflow-clip-margin: 4px; /* leaves room for the focus outline on a weather row */
 }
 @media (max-width: 760px) {
 	.dash {
@@ -705,6 +793,10 @@ footer {
 .nba {
 	flex: 1 1 240px;
 	min-width: 0;
+	max-height: var(--widget-width);
+	overflow-x: hidden;
+	overflow-y: auto; /* more teams than fit scroll instead of spilling out */
+	scrollbar-width: thin;
 	container-type: inline-size;
 	font-size: var(--widget-font-size);
 	text-transform: lowercase;
@@ -923,7 +1015,7 @@ html[data-view="minimal"] .dash {
 		"top"
 		"nav";
 }
-html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .popup) {
+html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyrics, .popup, .map-token) {
 	display: none;
 }
 
@@ -934,6 +1026,7 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .popu
  ****************************/
 @media (prefers-reduced-motion: reduce) {
 	a,
+	.lyrics,
 	.view-toggle,
 	.meter-fill {
 		transition: none;
