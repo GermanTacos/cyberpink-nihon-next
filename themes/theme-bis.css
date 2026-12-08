@@ -604,136 +604,10 @@ flex-direction: row;
 }
 
 /********************************************************************
- * True Size-Stepped DS Halftone + Solid 25% Darker Base
- * Bottom 25% is solid darker tone; stepped pixel dots rise above 75%.
- ********************************************************************/
-
-.nba::before,
-.github::before,
-.dash-nav::before,
-.servers::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-
-	background-repeat: repeat-x;
-	background-size:
-		/* 5 staggered dot rows (10 layers) */
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		/* Bottom 25% solid darker fill */
-		100% 100%;
-
-	background-image:
-		/* Row 1 (just above the 75% solid line): Large interlocking dots */
-		radial-gradient(circle, var(--card-dot-color) 4.4px, transparent 4.6px),
-		radial-gradient(circle, var(--card-dot-color) 4.4px, transparent 4.6px),
-		/* Row 2 */
-		radial-gradient(circle, var(--card-dot-color) 3.4px, transparent 3.6px),
-		radial-gradient(circle, var(--card-dot-color) 3.4px, transparent 3.6px),
-		/* Row 3 */
-		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.7px),
-		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.7px),
-		/* Row 4 */
-		radial-gradient(circle, var(--card-dot-color) 1.7px, transparent 1.9px),
-		radial-gradient(circle, var(--card-dot-color) 1.7px, transparent 1.9px),
-		/* Row 5 (highest): Tiny pixel pinpoints */
-		radial-gradient(circle, var(--card-dot-color) 1.0px, transparent 1.2px),
-		radial-gradient(circle, var(--card-dot-color) 1.0px, transparent 1.2px),
-		/* Solid darker bottom 25% */
-		linear-gradient(180deg, transparent 75%, var(--card-dot-color) 75%);
-
-	background-position:
-		/* Row 1 sits immediately above the 75% boundary */
-		0 calc(75% - 2px),
-		5px calc(75% - 7px),
-		/* Row 2 */
-		0 calc(75% - 12px),
-		5px calc(75% - 17px),
-		/* Row 3 */
-		0 calc(75% - 22px),
-		5px calc(75% - 27px),
-		/* Row 4 */
-		0 calc(75% - 32px),
-		5px calc(75% - 37px),
-		/* Row 5 */
-		0 calc(75% - 42px),
-		5px calc(75% - 47px),
-		/* Solid bottom fill */
-		0 0;
-}
-
-/* Solid DS Card Base Colors (no smooth linear-gradient wash) */
-.nba {
-	background-color: #d82818;
-	background-image: none;
-	--card-dot-color: #a81408;
-}
-
-.github {
-	background-color: #24b464;
-	background-image: none;
-	--card-dot-color: #148444;
-}
-
-.dash-nav {
-	background-color: #8454f0;
-	background-image: none;
-	--card-dot-color: #6030c8;
-}
-
-.servers {
-	background-color: #e87c14;
-	background-image: none;
-	--card-dot-color: #bc5404;
-}
-
-/* Golden Bottom Banner: Top-down size-stepped halftone rows */
-.lyrics {
-	position: fixed;
-	background-color: #f8d018;
-	background-image: none;
-	--card-dot-color: #d8a804;
-}
-
-.lyrics::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-
-	background-repeat: repeat-x;
-	background-size: 10px 10px;
-
-	background-image:
-		/* Row 1 (top-most): Large dots */
-		radial-gradient(circle, var(--card-dot-color) 4.0px, transparent 4.2px),
-		radial-gradient(circle, var(--card-dot-color) 4.0px, transparent 4.2px),
-		/* Row 2: Medium dots */
-		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.7px),
-		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.7px),
-		/* Row 3: Tiny dots */
-		radial-gradient(circle, var(--card-dot-color) 1.2px, transparent 1.4px),
-		radial-gradient(circle, var(--card-dot-color) 1.2px, transparent 1.4px);
-
-	background-position:
-		0 0px,
-		5px 5px,
-		0 10px,
-		5px 15px,
-		0 20px,
-		5px 25px;
-}
-/********************************************************************
- * Seamless DS Halftone (Dark-on-Light -> 50% Checker -> Light-on-Dark)
- * Eliminates the flat seam at 75% by continuing the dot progression
- * as tiny light pinholes inside the darker bottom 25%.
+ * Pure Dark-Dot DS Halftone (Negative-Space Pinching, Zero Light Dots)
+ * Only dark dots are drawn; as their radius grows past 3.54px to 4.7px,
+ * they overlap and naturally pinch the lighter background into tiny
+ * negative-space dots before meeting the solid 75% darker base.
  ********************************************************************/
 
 .nba {
@@ -776,67 +650,93 @@ flex-direction: row;
 
 	background-repeat: repeat-x;
 	background-size:
-		/* 7 staggered dot rows (14 layers) */
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		10px 10px, 10px 10px,
-		/* Solid darker bottom 25% */
+		/* 9 dark-only rows on a 10px x 10px tile */
+		10px 10px,
+		10px 10px,
+		10px 10px,
+		10px 10px,
+		10px 10px,
+		10px 10px,
+		10px 10px,
+		10px 10px,
+		10px 10px,
+		/* Bottom 25% solid darker fill */
 		100% 100%;
 
 	background-image:
-		/* Row 7 (deepest inside dark zone): Tiny light pinholes */
-		radial-gradient(circle, var(--card-base-color) 1.1px, transparent 1.3px),
-		radial-gradient(circle, var(--card-base-color) 1.1px, transparent 1.3px),
-		/* Row 6 (just below 75% seam): Medium light pinholes */
-		radial-gradient(circle, var(--card-base-color) 2.2px, transparent 2.4px),
-		radial-gradient(circle, var(--card-base-color) 2.2px, transparent 2.4px),
-		/* Row 5 (right on the 75% boundary): 50% interlocking bridge */
-		radial-gradient(circle, var(--card-dot-color) 3.7px, transparent 3.9px),
-		radial-gradient(circle, var(--card-dot-color) 3.7px, transparent 3.9px),
-		/* Row 4: Medium-large dark dots */
-		radial-gradient(circle, var(--card-dot-color) 2.9px, transparent 3.1px),
-		radial-gradient(circle, var(--card-dot-color) 2.9px, transparent 3.1px),
-		/* Row 3: Medium dark dots */
-		radial-gradient(circle, var(--card-dot-color) 2.2px, transparent 2.4px),
-		radial-gradient(circle, var(--card-dot-color) 2.2px, transparent 2.4px),
-		/* Row 2: Small dark dots */
-		radial-gradient(circle, var(--card-dot-color) 1.5px, transparent 1.7px),
-		radial-gradient(circle, var(--card-dot-color) 1.5px, transparent 1.7px),
-		/* Row 1 (highest): Tiny dark pinpoints */
-		radial-gradient(circle, var(--card-dot-color) 0.9px, transparent 1.1px),
-		radial-gradient(circle, var(--card-dot-color) 0.9px, transparent 1.1px),
+		/* Row 9 (at 75% seam): r = 4.7px overlaps neighbors, pinching tiny light pinholes */
+		radial-gradient(circle, var(--card-dot-color) 4.7px, transparent 4.85px),
+		/* Row 8 (-5px): r = 4.1px pinches background into small negative-space dots */
+		radial-gradient(circle, var(--card-dot-color) 4.1px, transparent 4.25px),
+		/* Row 7 (-10px): r = 3.55px 50/50 diagonal touch point */
+		radial-gradient(circle, var(--card-dot-color) 3.55px, transparent 3.7px),
+		/* Row 6 (-15px): r = 3.1px */
+		radial-gradient(circle, var(--card-dot-color) 3.1px, transparent 3.25px),
+		/* Row 5 (-20px): r = 2.5px */
+		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.65px),
+		/* Row 4 (-25px): r = 1.8px */
+		radial-gradient(circle, var(--card-dot-color) 1.8px, transparent 1.95px),
+		/* Row 3 (-30px): r = 1.2px */
+		radial-gradient(circle, var(--card-dot-color) 1.2px, transparent 1.35px),
+		/* Row 2 (-35px): r = 0.9px */
+		radial-gradient(circle, var(--card-dot-color) 0.9px, transparent 1.05px),
+		/* Row 1 (-40px, highest): r = 0.65px micro-pinpoint */
+		radial-gradient(circle, var(--card-dot-color) 0.65px, transparent 0.8px),
 		/* Solid darker bottom 25% */
 		linear-gradient(180deg, transparent 75%, var(--card-dot-color) 75%);
 
 	background-position:
-		/* Row 7: 15px below the 75% line (offset by 5px to sit in the gaps) */
-		5px calc(75% + 15px),
-		0px calc(75% + 20px),
-		/* Row 6: 5px below the 75% line */
-		5px calc(75% + 5px),
-		0px calc(75% + 10px),
-		/* Row 5: Right at the 75% line */
-		0px calc(75% - 3px),
-		5px calc(75% + 2px),
-		/* Row 4: 13px above */
-		0px calc(75% - 13px),
-		5px calc(75% - 8px),
-		/* Row 3: 23px above */
-		0px calc(75% - 23px),
-		5px calc(75% - 18px),
-		/* Row 2: 33px above */
-		0px calc(75% - 33px),
-		5px calc(75% - 28px),
-		/* Row 1: 43px above */
-		0px calc(75% - 43px),
-		5px calc(75% - 38px),
-		/* Solid bottom 25% */
+		/* Exact 5px diagonal lattice aligned to 75% */
+		0px calc(75% + 2.5px),
+		5px calc(75% - 2.5px),
+		0px calc(75% - 7.5px),
+		5px calc(75% - 12.5px),
+		0px calc(75% - 17.5px),
+		5px calc(75% - 22.5px),
+		0px calc(75% - 27.5px),
+		5px calc(75% - 32.5px),
+		0px calc(75% - 37.5px),
 		0 0;
 }
+/* Golden Bottom Banner: Top-down negative-space 5px diagonal lattice */
+.lyrics {
+	position: fixed;
+	background-color: #f8d018;
+	background-image: none;
+	--card-dot-color: #d8a804;
+}
+
+.lyrics::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+
+	background-repeat: repeat-x;
+	background-size: 10px 10px;
+	background-image:
+		/* Row 1 (top edge): r = 4.6px overlaps neighbors to pinch tiny light dots */
+		radial-gradient(circle, var(--card-dot-color) 4.6px, transparent 4.75px),
+		/* Row 2 (+5px): r = 3.9px negative-space pinch */
+		radial-gradient(circle, var(--card-dot-color) 3.9px, transparent 4.05px),
+		/* Row 3 (+10px): r = 3.3px near 50/50 touch point */
+		radial-gradient(circle, var(--card-dot-color) 3.3px, transparent 3.45px),
+		/* Row 4 (+15px): r = 2.5px */
+		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.65px),
+		/* Row 5 (+20px): r = 1.6px */
+		radial-gradient(circle, var(--card-dot-color) 1.6px, transparent 1.75px),
+		/* Row 6 (+25px): r = 0.85px micro-pinpoint */
+		radial-gradient(circle, var(--card-dot-color) 0.85px, transparent 1.0px);
+	background-position:
+		0px -2px,
+		5px 3px,
+		0px 8px,
+		5px 13px,
+		0px 18px,
+		5px 23px;
+}
+
 /********************************************************************
  * Single-Row Navigation Adjustment
  * Keeps category badges and all link pills on a single line.
