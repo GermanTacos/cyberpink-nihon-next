@@ -24,7 +24,7 @@
  * directly; put a small reverse proxy in front that adds them and holds the API token, so no token
  * lives in this page. A failed server shows "–" and dims.
  *
- * Checks every 30 seconds while the tab is visible. Needs dom.js.
+ * Checks every 30 seconds while the tab is visible and the full view is showing. Needs dom.js (el and poll).
  *
  ****************************/
 (() => {
@@ -91,7 +91,7 @@
 				parse = parsePve;
 			}
 			if (!url) return null;
-			return { li: li, name: d.name || d.node || "", ip: d.ip ?? hostOf(url), url: url, parse: parse, meters: {} };
+			return { li: li, name: d.name || d.node || "", ip: d.ip ?? hostOf(url), url: url, parse: parse, meters: {}, failed: false };
 		})
 		.filter(Boolean);
 	if (!servers.length) return;
@@ -147,23 +147,13 @@
 			const response = await fetch(server.url, { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
 			if (!response.ok) throw new Error(response.status + " " + response.statusText);
 			setValues(server, server.parse(await response.json()));
+			server.failed = false;
 		} catch (error) {
-			console.error("server " + server.name + ":", error);
+			if (!server.failed) console.error("server " + server.name + ":", error); // once per outage, not every check
+			server.failed = true;
 			setValues(server, null);
 		}
 	}
 
-	let lastRefresh = 0;
-
-	async function refresh() {
-		if (document.hidden) return;
-		lastRefresh = Date.now();
-		await Promise.all(servers.map(update));
-	}
-
-	refresh();
-	setInterval(refresh, REFRESH_MS);
-	document.addEventListener("visibilitychange", () => {
-		if (!document.hidden && Date.now() - lastRefresh >= REFRESH_MS) refresh(); // catch up after a background tab
-	});
+	poll(() => Promise.all(servers.map(update)), REFRESH_MS);
 })();

@@ -13,7 +13,7 @@
  * day of the last year with GitHub's own 0-4 shade level, and caches for an hour, so this checks
  * hourly. Private contributions only count if the profile's "include private contributions" setting
  * is on. The last answer is kept in localStorage, so the card paints straight away and still shows
- * something without a connection. Needs dom.js.
+ * something without a connection. Needs dom.js (el and poll).
  *
  ****************************/
 (() => {
@@ -120,10 +120,7 @@
 		}
 	}
 
-	let lastFetch = 0;
-
 	async function refresh() {
-		if (document.hidden) return;
 		try {
 			const response = await fetch(API);
 			if (!response.ok) throw new Error(response.status + " " + response.statusText);
@@ -131,20 +128,15 @@
 			const now = new Date();
 			render(monthDays(data, now), now);
 			writeCache(data);
-			lastFetch = Date.now();
 		} catch (error) {
 			console.error("github:", error); // keep whatever is showing
+			return false; // didn't count, so the next wake-up tries again
 		}
 	}
 
 	const cached = readCache();
 	const now = new Date();
 	render(cached ? monthDays(cached.data, now) : null, now);
-	if (cached) lastFetch = cached.time;
 
-	if (Date.now() - lastFetch >= REFRESH_MS) refresh();
-	setInterval(refresh, REFRESH_MS);
-	document.addEventListener("visibilitychange", () => {
-		if (!document.hidden && Date.now() - lastFetch >= REFRESH_MS) refresh(); // catch up after a background tab
-	});
+	poll(refresh, REFRESH_MS, { last: cached ? cached.time : 0 });
 })();

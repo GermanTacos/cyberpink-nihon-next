@@ -17,7 +17,7 @@
  * A server whose https certificate the browser doesn't trust looks down until you accept it once.
  *
  * Checks every minute while the tab is visible, including in the minimal view. A down link also gets a
- * tooltip. Run this after shortcuts.js, which sets the link tooltips.
+ * tooltip. Run this after shortcuts.js, which sets the link tooltips. Needs dom.js (poll).
  *
  ****************************/
 (() => {
@@ -74,17 +74,5 @@
 		item.link.title = down ? (item.baseTitle ? item.baseTitle + " \u00b7 " : "") + "unreachable" : item.baseTitle;
 	}
 
-	let lastCheck = 0;
-
-	async function refresh() {
-		if (document.hidden) return;
-		lastCheck = Date.now();
-		await Promise.all(items.map(check));
-	}
-
-	refresh();
-	setInterval(refresh, REFRESH_MS);
-	document.addEventListener("visibilitychange", () => {
-		if (!document.hidden && Date.now() - lastCheck >= REFRESH_MS) refresh(); // catch up after a background tab
-	});
+	poll(() => Promise.all(items.map(check)), REFRESH_MS, { whileMinimal: true });
 })();

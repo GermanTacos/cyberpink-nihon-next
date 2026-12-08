@@ -18,13 +18,15 @@
  * Weather comes from Open-Meteo (open-meteo.com), rates from Frankfurter (frankfurter.dev): free, no
  * keys, worldwide. All places go out in one weather request every 15 minutes while the tab is visible;
  * rates refresh every few hours. Both answers are kept in localStorage, so the rows paint straight away
- * and still show something without a connection. Needs dom.js.
+ * and still show something without a connection. Needs dom.js (el, poll and placeCard).
  *
  ****************************/
 (() => {
 	const list = document.getElementById("weather");
 	const card = document.getElementById("weather-card");
 	if (!list || !card) return;
+
+	card.setAttribute("role", "tooltip");
 
 	const WEATHER_API = "https://api.open-meteo.com/v1/forecast";
 	const RATES_API = "https://api.frankfurter.dev/v2/rates";
@@ -306,27 +308,23 @@
 		}
 	}
 
-	let weatherFetched = 0;
-	let ratesFetched = 0;
-
 	async function refreshWeather() {
-		if (document.hidden) return;
 		try {
 			const response = await fetch(weatherUrl);
 			if (!response.ok) throw new Error(response.status + " " + response.statusText);
 			const data = await response.json();
 			renderWeather(data);
 			writeCache(WEATHER_CACHE, { url: weatherUrl, time: Date.now(), data: data });
-			weatherFetched = Date.now();
 		} catch (error) {
 			console.error("weather:", error); // keep whatever is showing
+			return false; // didn't count, so the next wake-up tries again
 		}
 	}
 
 	const pairs = [...new Set(places.map((p) => p.currency).filter(Boolean))];
 
 	async function refreshRates() {
-		if (document.hidden || !pairs.length) return;
+		if (!pairs.length) return;
 		const cache = readCache(RATES_CACHE) || {};
 		let changed = false;
 		for (const pair of pairs) {
@@ -339,11 +337,9 @@
 				console.error("rates " + pair + ":", error);
 			}
 		}
-		if (changed) {
-			writeCache(RATES_CACHE, cache);
-			applyRates(cache);
-			ratesFetched = Date.now();
-		}
+		if (!changed) return false;
+		writeCache(RATES_CACHE, cache);
+		applyRates(cache);
 	}
 
 	/****************************
@@ -415,34 +411,34 @@
 		const place = places.find((p) => p.li === li);
 		if (!place || !place.data) return;
 
+		if (openPlace && openPlace.li !== li) hideCard();
 		openPlace = place;
+		li.setAttribute("aria-describedby", card.id);
 		renderCard(place);
 		card.hidden = false;
-
-		// Below the row, or above it when there is no room, and inside the window
-		const rect = li.getBoundingClientRect();
-		const width = card.offsetWidth;
-		const height = card.offsetHeight;
-		const below = rect.bottom + 10;
-		card.style.left = Math.max(10, Math.min(rect.left, window.innerWidth - width - 10)) + "px";
-		card.style.top = (below + height < window.innerHeight - 10 ? below : Math.max(10, rect.top - height - 10)) + "px";
+		placeCard(card, li);
 	}
 
 	function hideCard() {
+		if (openPlace) openPlace.li.removeAttribute("aria-describedby");
 		openPlace = null;
 		card.hidden = true;
 	}
 
 	const touch = () => window.matchMedia("(hover: none)").matches;
 
+	// Moving between the parts of one row doesn't close or redraw its card; only entering or leaving the row does
 	list.addEventListener("mouseover", (event) => {
 		const li = event.target.closest("li");
-		if (li && !touch()) showCard(li);
+		if (li && !touch() && openPlace?.li !== li) showCard(li);
 	});
-	list.addEventListener("mouseout", hideCard);
+	list.addEventListener("mouseout", (event) => {
+		const li = event.target.closest("li");
+		if (li && !li.contains(event.relatedTarget)) hideCard();
+	});
 	list.addEventListener("focusin", (event) => {
 		const li = event.target.closest("li");
-		if (li && !touch()) showCard(li);
+		if (li && !touch() && openPlace?.li !== li) showCard(li);
 	});
 	list.addEventListener("focusout", hideCard);
 	list.addEventListener("click", (event) => {
@@ -455,10 +451,16 @@
 		if (touch() && !event.target.closest("#weather")) hideCard();
 	});
 	document.addEventListener("scroll", hideCard, true);
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") hideCard();
+	});
 
 	/****************************
 	 * Start
 	 ****************************/
+	let weatherFetched = 0;
+	let ratesFetched = 0;
+
 	const weatherCache = readCache(WEATHER_CACHE);
 	if (weatherCache && weatherCache.url === weatherUrl) {
 		renderWeather(weatherCache.data);
@@ -472,14 +474,6 @@
 	}
 
 	clockLoop();
-	if (Date.now() - weatherFetched >= REFRESH_MS) refreshWeather();
-	if (Date.now() - ratesFetched >= RATES_REFRESH_MS) refreshRates();
-	setInterval(refreshWeather, REFRESH_MS);
-	setInterval(refreshRates, RATES_REFRESH_MS);
-	document.addEventListener("visibilitychange", () => {
-		if (document.hidden) return;
-		// catch up after a background tab
-		if (Date.now() - weatherFetched >= REFRESH_MS) refreshWeather();
-		if (Date.now() - ratesFetched >= RATES_REFRESH_MS) refreshRates();
-	});
+	poll(refreshWeather, REFRESH_MS, { last: weatherFetched });
+	if (pairs.length) poll(refreshRates, RATES_REFRESH_MS, { last: ratesFetched });
 })();
