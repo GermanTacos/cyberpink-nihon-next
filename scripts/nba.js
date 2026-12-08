@@ -322,23 +322,30 @@
 		card.hidden = true;
 	}
 
+	// On a touch screen a tap also fires mouseover and focusin, which would open the card just before
+	// the click closes it again. So touch opens the card from the click handler only.
+	const touch = () => window.matchMedia("(hover: none)").matches;
+
 	list.addEventListener("mouseover", (event) => {
 		const dot = event.target.closest(".live");
-		if (dot) openCard(dot);
+		if (dot && !touch()) openCard(dot);
 	});
 	list.addEventListener("mouseout", (event) => {
 		if (event.target.closest(".live")) closeCard();
 	});
 	list.addEventListener("focusin", (event) => {
 		const dot = event.target.closest(".live");
-		if (dot) openCard(dot);
+		if (dot && !touch()) openCard(dot);
 	});
 	list.addEventListener("focusout", closeCard);
 	list.addEventListener("click", (event) => {
 		const dot = event.target.closest(".live");
-		if (!dot || !window.matchMedia("(hover: none)").matches) return; // taps only; a mouse already has hover
+		if (!dot || !touch()) return; // taps only; a mouse already has hover
 		if (open?.dot === dot) closeCard();
 		else openCard(dot);
+	});
+	document.addEventListener("click", (event) => {
+		if (touch() && open && !event.target.closest(".live")) closeCard(); // a tap anywhere else dismisses it
 	});
 	document.addEventListener("scroll", closeCard, true);
 
