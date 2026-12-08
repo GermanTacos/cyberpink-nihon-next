@@ -1,79 +1,90 @@
 /****************************
  *
  * Tokens
- * Colors and the content width live here, so a retheme is a one-file edit.
- * The dashboard colors match utils/dashboard.css on the site.
+ * Everything a theme is likely to change lives here, so a retheme is a one-file edit
+ * (a theme file only has to redefine the tokens it wants to change).
+ *
+ * These defaults are deliberately plain: a light page with colors that stay readable
+ * (text 4.5:1 or better, meters and borders 3:1 or better). Nothing else in this file
+ * hard-codes a color; shadows and the live pulse are derived from the tokens below.
+ *
+ * Sizes use rem, not em, so a size never compounds with its parent's size.
  *
  ****************************/
 :root {
-	color-scheme: light; /* dark scrollbars and form controls; a light theme sets this to light */
+	color-scheme: light; /* a dark theme sets this to dark for scrollbars and form controls */
 
-	--content-width: 760px; /* the widest the home dashboard grows; the nav rows fill the left column */
+	--content-width: 760px; /* the widest the dashboard grows */
 	--widget-width: 160px; /* github square and server list width */
-	--widget-font-size: clamp(0.75em, 3.6vw, 0.85em); /* same clamp as .popup and .lyrics, a step smaller */
-	--weather-font-size: clamp(0.8em, 3.6vw, 0.95em);
-	
-	--title-font-size: clamp(1.5em, 12vw, 3em);
-	--time-font-size: clamp(1em, 12vw, 1.85em);
-	--device-font-size: clamp(0.85em, 3.6vw, 1.125em);
-	--nav-font-size: clamp(0.75em, 4.2vw, 1.35em);
+	--font-sans: "Cabin", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-	--color-bg: #ffffff; /* Change the page background color */
-	--color-line: #a0a0a0; /* Change the border color */
-	--color-surface: #ffffff; /* Change the popup background color */
-	--color-surface-raised: #000000; /* Change the headshot backdrop color */
-	--color-shadow: #000000; /* Change the shadow color under popups and the side images */
-	--color-pulse: #ededed; /* Change the live dot's pulse color */
+	--text-xs: 0.6875rem; /* 11px: the smallest text used anywhere */
+	--widget-font-size: clamp(0.75rem, 3.6vw, 0.85rem);
+	--weather-font-size: clamp(0.8rem, 3.6vw, 0.95rem);
+	--title-font-size: clamp(1.5rem, 12vw, 3rem);
+	--time-font-size: clamp(1rem, 12vw, 1.85rem);
+	--device-font-size: clamp(0.85rem, 3.6vw, 1.125rem);
+	--nav-font-size: clamp(0.75rem, 4.2vw, 1.35rem);
 
-	--color-text-strong: #000000; /* Change the greeting text color */
-	--color-text: #404040; /* Change the date text color */
-	--color-text-muted: #404040; /* Change the navigation header text color */
-	--color-text-footer: #404040; /* Change the time color */
+	--color-bg: #ffffff; /* page background */
+	--color-surface: #ffffff; /* popup and card background */
+	--color-surface-raised: #000000; /* headshot backdrop in the score card */
+	--color-line: #767676; /* borders and dividers */
+	--color-track: #e0e0e0; /* empty part of a meter or bar */
+	--color-shadow: #000000; /* shadow under popups and the side images */
 
-	--color-accent: #0000ee; /* Change the navigation link text color */
-	--color-accent-hover: #551a8b; /* Change the navigation link text color on hover and focus */
+	--color-text-strong: #000000; /* greeting, names, values */
+	--color-text: #333333; /* body text, the date */
+	--color-text-muted: #595959; /* labels and secondary text */
 
-	--color-win: #00ff00; /* Change the win color */
-	--color-loss: #ff0000; /* Change the loss color */
-	--color-live: #d45b5b; /* Change the live dot color */
+	--color-accent: #0000ee; /* links, rain bars, weather icon accents */
+	--color-accent-hover: #551a8b; /* links on hover and focus, big numbers in cards */
 
-	--color-usage-ok: #00ff00; /* Change the server meter color below the high mark */
-	--color-usage-high: #ff0000; /* Change the server meter color at or above the high mark */
+	--color-win: #006400; /* win, and points scored */
+	--color-loss: #b00000; /* loss, and a link whose service is down */
+	--color-live: #c62828; /* the live dot */
+	--color-pulse: var(--color-live); /* the ring that pulses around the live dot */
 
-	--level-0: #cccccc; /* Change the github activity colors: none, then four greens */
-	--level-1: #a2d8a2;
-	--level-2: #72e572;
-	--level-3: #3cf23c;
-	--level-4: #00ff00;
-	
-	--left-image-url: url(""); /* Side border images */
+	--color-usage-ok: #2e7d32; /* server meter below the high mark */
+	--color-usage-high: #b00000; /* server meter at or above the high mark */
+
+	--level-0: #ebedf0; /* github activity: none, then four greens */
+	--level-1: #9be9a8;
+	--level-2: #40c463;
+	--level-3: #30a14e;
+	--level-4: #216e39;
+
+	--left-image-url: url(""); /* side border images, shown on wide screens */
 	--right-image-url: url("");
 }
 
 /****************************
  *
- * Default Styling
+ * Base
  *
  ****************************/
 *,
 *::before,
 *::after {
-	box-sizing: inherit;
-}
-html {
 	box-sizing: border-box;
 }
-html,
 body {
-	height: 100%;
 	margin: 0;
-}
-body {
-	position: relative;
-	font-family: "Cabin", sans-serif;
+	min-height: 100dvh;
+	background-color: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-sans);
 }
 [hidden] {
 	display: none !important; /* the hidden attribute always wins, even over an element's own display rule */
+}
+
+/* The page wrapper. .dash centers itself with auto margins, which stays scrollable when tall. */
+body > section {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	padding: 25px;
 }
 
 /****************************
@@ -91,28 +102,22 @@ a:focus {
 	color: var(--color-accent-hover);
 	transition: 0.5s color ease; /* only on hover and focus, so the color fades in and snaps back */
 }
-a.is-down { /* set by scripts/status.js while the service behind the link can't be reached */
-	color: var(--color-loss);
+a:hover,
+a:focus-visible {
+	text-decoration: underline;
 }
+a:focus-visible,
+.view-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+/* Set by scripts/status.js while the service behind the link can't be reached.
+   Struck through as well as red, so the state doesn't rely on color alone. */
+a.is-down,
 a.is-down:hover,
-a.is-down:focus {
-	color: color-mix(in srgb, var(--color-loss), var(--color-text-strong) 35%);
-}
-
-/****************************
- *
- * Section
- *
- ****************************/
-section {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	height: 100%;
-	width: 100%;
-	padding: 25px;
-	overflow: auto;
-	background-color: var(--color-bg);
+a.is-down:focus-visible {
+	color: var(--color-loss);
+	text-decoration: line-through;
 }
 
 /****************************
@@ -121,10 +126,7 @@ section {
  *
  ****************************/
 header {
-	position: relative;
-	margin: 25px auto 10px;
-	width: 100%;
-	max-width: var(--content-width);
+	margin: 0;
 }
 header h1 {
 	display: inline-block;
@@ -142,15 +144,13 @@ header h2 {
 
 /****************************
  *
- * Main
+ * Nav links
+ * One row per group: a label, then its links.
  *
  ****************************/
 main nav {
-	margin: 0 auto;
 	padding: 0.55em 0;
 	border-bottom: 2px solid var(--color-line);
-	width: 100%;
-	max-width: var(--content-width);
 }
 main nav:first-child {
 	border-top: 2px solid var(--color-line);
@@ -172,154 +172,74 @@ main nav ul {
 }
 main nav ul li {
 	display: inline-block;
-	padding: 0 0.3em; /* scales with the text instead of a fixed 5px */
+	padding: 0 0.3em;
 }
 main nav ul li a {
 	font-size: var(--nav-font-size);
 }
 
-/****************************
- *
- * Footer
- *
- ****************************/
 footer {
-	position: relative;
-	margin: 5px auto 25px;
-	width: 100%;
-	max-width: var(--content-width);
-}
-footer h3 {
-	margin: 0;
-	color: var(--color-text-footer);
-	font-size: var(--time-font-size);
-	font-weight: bold;
-	text-align: right;
+	margin: 5px 0 0;
 }
 
 /****************************
  *
- * Popup
- * A floating card for hover, focus and tap overlays: the live score card and the lyrics card.
- * Add class="popup", position it with inline left/top (it is fixed to the viewport), and toggle the
- * hidden attribute. Add your own class for its contents, and for a size if the content needs one.
+ * Cards and popups
+ * .card is a box with a border. .popup is a card that floats over the page for hover, focus and
+ * tap overlays (the live score card and the weather card): position it with inline left/top, and
+ * toggle the hidden attribute. It ignores the pointer so it never steals the hover that opened it.
  *
  ****************************/
+.card,
+.popup {
+	padding: 10px 14px;
+	background-color: var(--color-surface);
+	border: 2px solid var(--color-line);
+	font-size: clamp(0.75rem, 3.6vw, 1rem);
+	text-transform: lowercase;
+}
 .popup {
 	position: fixed;
 	z-index: 100;
 	max-width: min(340px, calc(100vw - 20px));
-	padding: 10px 14px;
-	background-color: var(--color-surface);
-	border: 2px solid var(--color-line);
-	box-shadow: 0 0 20px #000;
-	font-size: clamp(0.75em, 3.6vw, 1em);
-	text-transform: lowercase;
-	pointer-events: none; /* the card never steals the hover that opened it */
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+	pointer-events: none;
 }
 
 /****************************
  *
- * Lyrics
- * Two lyric lines in the bottom left; the popup card (see .popup) holds the song details.
- *
- ****************************/
-.lyrics {
-	position: fixed;
-	bottom: 10px;
-	left: 50%;
-	transform: translateX(-50%);
-	z-index: 50;
-	max-width: min(var(--content-width), calc(100vw - 20px));
-	color: var(--color-text-muted);
-	font-size: clamp(0.75em, 3.6vw, 1em);
-}
-.lyrics:hover,
-.lyrics:focus {
-	color: var(--color-text);
-	transition: 0.5s color ease; /* only on hover and focus, so the color fades in and snaps back */
-}
-.lyrics p {
-	margin: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	text-transform: lowercase;
-	font-style: italic;
-	text-align: center;
-}
-.lyrics:hover p,
-.lyrics:focus p {
-	overflow: visible;
-	white-space: normal; /* long lines expand and wrap on hover */
-}
-.popup.lyrics-card {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	text-transform: none;
-}
-.lyrics-art {
-	flex: none;
-	width: 6em;
-	height: 6em;
-	object-fit: cover;
-}
-.lyrics-text {
-	min-width: 0;
-}
-.lyrics-text div + div {
-	margin-top: 0.25em;
-}
-.lyrics-song {
-	color: var(--color-text-strong);
-	font-size: 1.25em;
-	font-weight: bold;
-}
-.lyrics-artist {
-	color: var(--color-accent);
-	font-size: 1em;
-}
-.lyrics-meta {
-	color: var(--color-text-muted);
-	font-size: 1em;
-}
-
-/****************************
- *
- * Images
+ * Side images
+ * Shown only where there is room beside the content. They never take clicks.
  *
  ****************************/
 .left-image,
-.right-image { 
+.right-image {
 	display: none;
 }
 @media (min-width: 1400px) {
 	.left-image,
 	.right-image {
 		display: block;
-		position: absolute;
-		bottom: 0px;
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		z-index: 1;
 		width: auto;
-		height: 100%;
-		filter: drop-shadow(0px 0px 20px #000000);
-		z-index: 1337;
+		height: 100dvh;
+		max-width: calc((100vw - var(--content-width)) / 2); /* never wider than the gutter */
+		object-fit: contain;
+		object-position: bottom;
+		pointer-events: none;
+		filter: drop-shadow(0 0 20px color-mix(in srgb, var(--color-shadow) 50%, transparent));
 	}
 	.left-image {
-		left: 0px;
-		content: var(--left-image-url)
+		left: 0;
+		content: var(--left-image-url);
 	}
 	.right-image {
-		right: 0px;
-		content: var(--right-image-url)
+		right: 0;
+		content: var(--right-image-url);
 	}
-}
-.map-token {
-	position: sticky;
-	bottom: 0px;
-	right: 0px;
-	max-width: 100%;
-	z-index: 69;
 }
 
 /****************************
@@ -327,10 +247,10 @@ footer h3 {
  * Home layout
  *
  *   header + date + weather | nba (fills the gap) | github, 160 x 160
- *   nav links + time                              | servers
+ *   nav links + view toggle                       | servers
  *
- * The top row is as tall as the github square. The nba widget is centered on that square,
- * the title block stays at the top.
+ * On a narrow screen it is one column, with the nav links straight after the greeting
+ * because they are what the page is for.
  *
  ****************************/
 .dash {
@@ -339,11 +259,11 @@ footer h3 {
 	grid-template-areas:
 		"top github"
 		"nav servers";
-	gap: 20px 20px;
+	gap: 20px;
 	align-items: start;
 	width: 100%;
 	max-width: var(--content-width);
-	margin: auto; /* centers inside the flex-column section, and stays scrollable when tall */
+	margin: auto;
 }
 .dash-top {
 	grid-area: top;
@@ -364,43 +284,26 @@ footer h3 {
 .dash-servers {
 	grid-area: servers;
 }
-
-/* Narrow screens: one column */
+.ident {
+	flex: 0 0 auto;
+	align-self: flex-start;
+}
 @media (max-width: 760px) {
 	.dash {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas:
 			"top"
-			"github"
 			"nav"
+			"github"
 			"servers";
 	}
-}
-
-/* The header, nav and footer keep their look above, but fill the left column
-   instead of the full content width */
-.ident {
-	flex: 0 0 auto;
-	align-self: flex-start;
-}
-.ident header {
-	margin: 0;
-	max-width: none;
-}
-.dash-nav nav {
-	margin: 0;
-	max-width: none;
-}
-.dash-nav footer {
-	margin: 5px 0 0;
-	max-width: none;
 }
 
 /****************************
  *
  * Weather
- * Rows under the date: city, local time, icon, temperature. Each row is a subgrid so it has a box to
- * hover and focus; scripts/weather.js fills it in. Hovering or focusing a row opens the forecast card.
+ * Rows under the date: city, local time, icon, temperature. Each row is a subgrid so it has a box
+ * to hover and focus; scripts/weather.js fills it in. Hovering or focusing a row opens the card.
  *
  ****************************/
 .weather {
@@ -423,7 +326,7 @@ footer h3 {
 	cursor: default;
 }
 .weather li:focus-visible {
-	outline: 1px solid var(--color-text-muted);
+	outline: 2px solid var(--color-text-muted);
 	outline-offset: 3px;
 }
 .weather-city {
@@ -455,7 +358,7 @@ footer h3 {
 	stroke: var(--color-accent);
 }
 
-/* Hover card: a .popup (see above), opened by hovering or focusing a row */
+/* The forecast card: a .popup opened by hovering or focusing a row */
 .weather-card {
 	width: 380px;
 	max-width: min(380px, calc(100vw - 20px));
@@ -515,7 +418,7 @@ footer h3 {
 }
 .weather-hour-label {
 	color: var(--color-text-muted);
-	font-size: 0.75em;
+	font-size: var(--text-xs);
 }
 .weather-hour .weather-icon {
 	width: 1.3em;
@@ -530,7 +433,7 @@ footer h3 {
 .weather-rain {
 	width: 100%;
 	height: 3px;
-	background-color: var(--color-line);
+	background-color: var(--color-track);
 }
 .weather-rain i {
 	display: block;
@@ -541,7 +444,7 @@ footer h3 {
 .weather-caption {
 	margin-top: 4px;
 	color: var(--color-text-muted);
-	font-size: 0.75em;
+	font-size: var(--text-xs);
 }
 
 /* High and low, rain, wind, humidity and daylight: one row, wrapping on a narrow screen */
@@ -557,7 +460,7 @@ footer h3 {
 .weather-fact-label {
 	display: block;
 	color: var(--color-text-muted);
-	font-size: 0.8em;
+	font-size: var(--text-xs);
 }
 .weather-fact-value {
 	color: var(--color-text-strong);
@@ -565,7 +468,7 @@ footer h3 {
 	white-space: nowrap;
 }
 
-/* Exchange rate, only for a city with data-currency: today's rate against its 30 day range, on one line */
+/* Exchange rate, only for a city with data-currency: today's rate against its 30 day range */
 .weather-fx {
 	display: flex;
 	align-items: center;
@@ -590,13 +493,13 @@ footer h3 {
 	gap: 6px;
 	margin-left: 6px;
 	color: var(--color-text-muted);
-	font-size: 0.8em;
+	font-size: var(--text-xs);
 	font-variant-numeric: tabular-nums;
 }
 .weather-fx-track {
 	position: relative;
 	height: 3px;
-	background-color: var(--color-line);
+	background-color: var(--color-track);
 }
 .weather-fx-track i {
 	position: absolute;
@@ -610,56 +513,19 @@ footer h3 {
 
 /****************************
  *
- * Minimal view
- * A toggle in the footer under the nav links (see scripts/view.js) sets data-view="minimal" on <html>.
- * Everything but the greeting and the nav links is hidden and the grid drops to one column.
- *
- ****************************/
-.view-toggle {
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--color-text-muted);
-	font: inherit;
-	font-size: var(--widget-font-size);
-	text-transform: lowercase;
-	cursor: pointer;
-}
-.view-toggle:hover,
-.view-toggle:focus-visible,
-.view-toggle[aria-pressed="true"] {
-	color: var(--color-text-strong);
-	transition: 0.5s color ease; /* only on hover and focus, so the color fades in and snaps back */
-}
-html[data-view="minimal"] .dash {
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-areas:
-		"top"
-		"nav";
-}
-html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyrics, .popup, .map-token) {
-	display: none;
-}
-
-/****************************
- *
  * GitHub activity
- * A .popup card (see above) made static and fixed at 160 x 160. The week rows share the
- * height left under the weekday labels, so a 5 or 6 week month both fit.
+ * A fixed 160 x 160 card. The week rows share the height left under the weekday labels, so a
+ * 5 or 6 week month both fit.
  *
  ****************************/
 .github {
-	position: static;
-	z-index: auto;
 	display: flex;
 	flex-direction: column;
 	width: var(--widget-width);
 	height: var(--widget-width);
 	padding: 8px 10px;
 	overflow: hidden;
-	box-shadow: none;
 	font-size: var(--widget-font-size);
-	pointer-events: auto; /* .popup turns this off; the days need to be hoverable */
 }
 .github-head {
 	display: flex;
@@ -688,12 +554,11 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 .github-weekday {
 	padding-bottom: 1px;
 	color: var(--color-text-muted);
-	font-size: 0.7em;
+	font-size: var(--text-xs);
 	text-align: center;
 }
 .github-cell {
 	min-height: 0;
-	/* aspect-ratio: 1 / 1; */
 	background-color: var(--level-0);
 }
 .github-cell.is-pad,
@@ -710,7 +575,7 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 	gap: 2px;
 	margin-top: 6px;
 	color: var(--color-text-muted);
-	font-size: 0.85em;
+	font-size: var(--text-xs);
 }
 .github-legend span:first-child,
 .github-legend span:last-child {
@@ -779,16 +644,16 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 	margin-bottom: 4px;
 }
 .server-name {
-	font-weight: bold;
 	font-size: var(--device-font-size);
+	font-weight: bold;
 }
 .server.is-offline .server-name {
-	color: var(--color-text-muted); /* a server that did not answer */
+	color: var(--color-text-muted); /* a server that did not answer; its meters show "–" */
 }
 .server-ip {
 	color: var(--color-text-muted);
+	font-size: var(--widget-font-size); /* quieter than the name */
 	white-space: nowrap;
-	font-size: var(--device-font-size);
 }
 .meter {
 	display: grid;
@@ -815,7 +680,7 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 .meter-track {
 	grid-area: track;
 	height: 6px;
-	background-color: var(--color-line);
+	background-color: var(--color-track);
 	overflow: hidden;
 }
 .meter-fill {
@@ -831,8 +696,8 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 /****************************
  *
  * NBA widget
- * Fills the space between the title and the github square. Team markup and classes follow the
- * dashboards (.team with img, .name and .abbr).
+ * Fills the space between the title and the github square. Team markup follows the dashboards
+ * (.team with img, .name and .abbr).
  * Narrow: short names (lal @ mia). Wide enough: logos and nicknames (lakers @ heat).
  * The switch is a container query on the widget's own width.
  *
@@ -925,8 +790,7 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 /****************************
  *
  * Live games
- * Same dot and score card as the dashboards (utils/dashboard.css). The dot sits by a live game's
- * score; hovering, focusing or tapping it opens the card.
+ * The dot sits by a live game's score; hovering, focusing or tapping it opens the score card.
  *
  ****************************/
 .live {
@@ -951,26 +815,17 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 }
 @keyframes live-pulse {
 	0% {
-		box-shadow: 0 0 0 0 rgba(237, 237, 237, 0.75); /* Change the pulse color */
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pulse) 70%, transparent);
 	}
 	70% {
-		box-shadow: 0 0 0 0.5em rgba(237, 237, 237, 0);
+		box-shadow: 0 0 0 0.5em color-mix(in srgb, var(--color-pulse) 0%, transparent);
 	}
 	100% {
-		box-shadow: 0 0 0 0 rgba(237, 237, 237, 0);
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.live {
-		animation: none;
-		box-shadow: 0 0 0 2px rgba(237, 237, 237, 0.5);
-	}
-	.meter-fill {
-		transition: none;
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pulse) 0%, transparent);
 	}
 }
 
-/* Score overlay: the box itself is .popup; this only sets its width */
+/* Score card: the box itself is .popup; this only sets its width */
 .live-card {
 	min-width: 270px;
 }
@@ -992,7 +847,7 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 	justify-content: flex-end;
 }
 .live-card .side b {
-	color: var(--color-accent-hover); /* Change the score color */
+	color: var(--color-accent-hover);
 	font-size: 1.3em;
 }
 .live-card .logo {
@@ -1038,4 +893,53 @@ html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .lyri
 	margin-left: 6px;
 	color: var(--color-win);
 	font-weight: bold;
+}
+
+/****************************
+ *
+ * Minimal view
+ * The toggle in the footer (and the - key, see scripts/view.js) sets data-view="minimal" on <html>.
+ * Everything but the greeting and the nav links is hidden and the grid drops to one column.
+ *
+ ****************************/
+.view-toggle {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--color-text-muted);
+	font: inherit;
+	font-size: var(--widget-font-size);
+	text-transform: lowercase;
+	cursor: pointer;
+}
+.view-toggle:hover,
+.view-toggle[aria-pressed="true"] {
+	color: var(--color-text-strong);
+	transition: 0.5s color ease; /* only on hover, so the color fades in and snaps back */
+}
+html[data-view="minimal"] .dash {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas:
+		"top"
+		"nav";
+}
+html[data-view="minimal"] :is(.nba, .weather, .dash-github, .dash-servers, .popup) {
+	display: none;
+}
+
+/****************************
+ *
+ * Reduced motion
+ *
+ ****************************/
+@media (prefers-reduced-motion: reduce) {
+	a,
+	.view-toggle,
+	.meter-fill {
+		transition: none;
+	}
+	.live {
+		animation: none;
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-pulse) 50%, transparent);
+	}
 }
