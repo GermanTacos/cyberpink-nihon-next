@@ -2,7 +2,7 @@
  *
  * Theme Override: Mario & Luigi: Bowser's Inside Story (2009 DS)
  * Subtle, branding-free DS RPG UI adaptation using pure CSS effects,
- * halftone dot patterns, speech-bubble cards, and tactile motion.
+ * negative-space pixel halftones, speech-bubble cards, and tactile motion.
  *
  ********************************************************************/
 
@@ -47,28 +47,52 @@
 	--level-4: #ffffff;
 
 	/* Character & Menu Card Tokens */
-	--ds-mario-bg: #d82818;
-	--ds-mario-dot: #b4180c;
-	--ds-luigi-bg: #24b464;
-	--ds-luigi-dot: #18904c;
-	--ds-bowser-bg: #e87c14;
-	--ds-bowser-dot: #c45c08;
-	--ds-menu-bg: #7c48d8;
-	--ds-menu-dot: #6434b8;
-	--ds-bubble-bg: #fff8e0;
-	--ds-bubble-border: #483018;
-	--ds-banner-bg: #f8d018;
-	--ds-banner-dot: #e4b80c;
+	--ds-mario-bg: #ff5a10;
+	--ds-mario-dot: #e72110;
+	--ds-luigi-bg: #5aef9c;
+	--ds-luigi-dot: #29ad84;
+	--ds-bowser-bg: #ffad18;
+	--ds-bowser-dot: #ef7b00;
+	--ds-menu-bg: #8c5af7;
+	--ds-menu-dot: #7339f7;
+	--ds-bubble-bg: #fff3d6;
+	--ds-bubble-border: #52413a;
+	--ds-banner-bg: #f8d800;
+	--ds-banner-mid: #f8b800;
+	--ds-banner-dark: #d08000;
 
 	--ds-outline: 3px solid #141020;
 	--ds-hard-shadow: 4px 4px 0px #090c3a;
 	--ds-inner-bevel: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
 	--ds-text-outline:
-		-1px -1px 0 #141020,
-		 1px -1px 0 #141020,
-		-1px  1px 0 #141020,
-		 1px  1px 0 #141020,
-		 0px  2px 0 #141020;
+		-1px -1px 0.4px #141020,
+		 0px -1px 0.4px #141020,
+		 1px -1px 0.4px #141020,
+		-1px  0px 0.4px #141020,
+		 1px  0px 0.4px #141020,
+		-1px  1px 0.4px #141020,
+		 0px  1px 0.4px #141020,
+		 1px  1px 0.4px #141020,
+		 0px  2px 0.5px #141020;
+}
+
+/* Smooth DS ink outline rendered behind glyph fills */
+a,
+.nba .game,
+.github-title,
+.github-total,
+.github-weekday,
+.github-legend,
+.dash-nav nav ul li a,
+.dash-nav footer h3,
+.view-toggle,
+.server-name,
+.server-ip,
+.meter-label,
+.meter-value,
+.lyrics > p {
+	paint-order: stroke fill;
+	-webkit-text-stroke: 1.5px #141020;
 }
 
 /****************************
@@ -89,7 +113,7 @@ section {
 		linear-gradient(-45deg, transparent 75%, #0d1a74 75%);
 	background-size: 28px 28px;
 	background-position: 0 0, 0 14px, 14px -14px, -14px 0;
-	padding: 24px 24px 56px; /* Extra bottom room for the DS bottom status banner */
+	padding: 24px 24px 56px;
 }
 
 /****************************
@@ -120,7 +144,71 @@ a:focus {
 }
 
 /****************************
- * Header Identity Card (Cream Dialogue Bubble Style)
+ * Shared Card Halftone Stacking & 9-Step Negative-Space Lattice
+ ****************************/
+.nba,
+.github,
+.dash-nav,
+.servers {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	background-color: var(--card-base-color);
+	background-image: none;
+	border: var(--ds-outline);
+	border-radius: 14px;
+	box-shadow: var(--ds-inner-bevel), var(--ds-hard-shadow);
+}
+
+.nba > *,
+.github > *,
+.dash-nav > *,
+.servers > * {
+	position: relative;
+	z-index: 1;
+}
+
+.nba::before,
+.github::before,
+.dash-nav::before,
+.servers::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-repeat: repeat-x;
+	background-size:
+		10px 10px, 10px 10px, 10px 10px,
+		10px 10px, 10px 10px, 10px 10px,
+		10px 10px, 10px 10px, 10px 10px,
+		100% 100%;
+	background-image:
+		radial-gradient(circle, var(--card-dot-color) 4.7px, transparent 4.85px),
+		radial-gradient(circle, var(--card-dot-color) 4.1px, transparent 4.25px),
+		radial-gradient(circle, var(--card-dot-color) 3.55px, transparent 3.7px),
+		radial-gradient(circle, var(--card-dot-color) 3.1px, transparent 3.25px),
+		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.65px),
+		radial-gradient(circle, var(--card-dot-color) 1.8px, transparent 1.95px),
+		radial-gradient(circle, var(--card-dot-color) 1.2px, transparent 1.35px),
+		radial-gradient(circle, var(--card-dot-color) 0.9px, transparent 1.05px),
+		radial-gradient(circle, var(--card-dot-color) 0.65px, transparent 0.8px),
+		linear-gradient(180deg, transparent 75%, var(--card-dot-color) 75%);
+	background-position:
+		0px calc(75% + 2.5px),
+		5px calc(75% - 2.5px),
+		0px calc(75% - 7.5px),
+		5px calc(75% - 12.5px),
+		0px calc(75% - 17.5px),
+		5px calc(75% - 22.5px),
+		0px calc(75% - 27.5px),
+		5px calc(75% - 32.5px),
+		0px calc(75% - 37.5px),
+		0 0;
+}
+
+/****************************
+ * Header Identity Card (Cream Dialogue Bubble)
  ****************************/
 .ident {
 	position: relative;
@@ -135,7 +223,6 @@ a:focus {
 		var(--ds-hard-shadow);
 }
 
-/* Subtle DS dialogue corner pip */
 .ident::after {
 	content: "";
 	position: absolute;
@@ -161,7 +248,6 @@ a:focus {
 	margin-top: 2px;
 }
 
-/* Weather rows inside the dialogue bubble */
 .weather {
 	margin-top: 10px;
 	padding-top: 8px;
@@ -208,27 +294,24 @@ a:focus {
 }
 
 /****************************
- * NBA Widget (Mario Red Halftone Status Card)
+ * NBA Widget (Mario Red Card)
  ****************************/
 .nba {
+	--card-base-color: var(--ds-mario-bg);
+	--card-dot-color: var(--ds-mario-dot);
 	flex: 1 1 240px;
+	height: var(--widget-width);
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	padding: 12px 14px;
-	background-color: var(--ds-mario-bg);
-	background-image: radial-gradient(var(--ds-mario-dot) 28%, transparent 29%);
-	background-size: 10px 10px;
-	border: var(--ds-outline);
-	border-radius: 14px;
-	box-shadow: var(--ds-inner-bevel), var(--ds-hard-shadow);
+	padding: 10px 14px;
 }
 
 .nba h5 {
 	display: inline-block;
 	align-self: flex-start;
-	margin-bottom: 6px;
-	padding: 2px 10px;
+	margin: 0 0 4px;
+	padding: 1px 10px;
 	background-color: #141020;
 	color: #ffe848;
 	font-weight: bold;
@@ -237,14 +320,16 @@ a:focus {
 }
 
 .nba ul {
+	flex: 1 1 auto;
 	border-top: none;
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	justify-content: space-around;
+	gap: 3px;
 }
 
 .nba .game {
-	padding: 5px 8px;
+	padding: 3px 8px;
 	background-color: rgba(20, 16, 32, 0.28);
 	border: 2px solid rgba(20, 16, 32, 0.55);
 	border-radius: 8px;
@@ -270,18 +355,15 @@ a:focus {
 }
 
 /****************************
- * GitHub Square (Luigi Green Halftone Card)
+ * GitHub Square (Luigi Green Card)
  ****************************/
 .github {
+	--card-base-color: var(--ds-luigi-bg);
+	--card-dot-color: var(--ds-luigi-dot);
+	background: var(--ds-luigi-bg) !important;
 	width: var(--widget-width);
 	height: var(--widget-width);
 	padding: 10px 12px;
-	background-color: var(--ds-luigi-bg);
-	background-image: radial-gradient(var(--ds-luigi-dot) 28%, transparent 29%);
-	background-size: 10px 10px;
-	border: var(--ds-outline);
-	border-radius: 14px;
-	box-shadow: var(--ds-inner-bevel), var(--ds-hard-shadow);
 }
 
 .github-title,
@@ -315,23 +397,22 @@ a:focus {
 }
 
 /****************************
- * Main Navigation (Menu Violet Halftone Panel)
+ * Main Navigation (Menu Violet Card — Single-Row Pills)
  ****************************/
 .dash-nav {
+	--card-base-color: var(--ds-menu-bg);
+	--card-dot-color: var(--ds-menu-dot);
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	padding: 14px 16px;
-	background-color: var(--ds-menu-bg);
-	background-image: radial-gradient(var(--ds-menu-dot) 28%, transparent 29%);
-	background-size: 10px 10px;
-	border: var(--ds-outline);
-	border-radius: 14px;
-	box-shadow: var(--ds-inner-bevel), var(--ds-hard-shadow);
+	padding: 12px 14px;
 }
 
 .dash-nav nav {
-	padding: 0.55em 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0.42em 0;
 	border-bottom: 2px solid rgba(20, 16, 32, 0.45);
 }
 
@@ -346,28 +427,42 @@ a:focus {
 }
 
 .dash-nav nav h5 {
+	flex: 0 0 auto;
 	display: inline-block;
-	margin-right: 8px;
-	padding: 2px 9px;
+	margin-right: 2px;
+	padding: 2px 7px;
 	background-color: #141020;
 	color: #ffe848;
+	font-size: clamp(0.75em, 2.2vw, 0.92em);
 	font-weight: bold;
 	border-radius: 8px;
-	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.dash-nav nav ul {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
 }
 
 .dash-nav nav ul li {
-	padding: 2px 3px;
+	padding: 0;
+	flex: 0 1 auto;
 }
 
 .dash-nav nav ul li a {
 	display: inline-block;
-	padding: 2px 9px;
+	padding: 2px 6px;
 	background-color: rgba(20, 16, 32, 0.32);
 	border: 2px solid transparent;
 	border-radius: 8px;
 	color: #ffffff;
+	font-size: clamp(0.75em, 2.2vw, 0.95em);
 	font-weight: bold;
+	letter-spacing: 0;
+	white-space: nowrap;
 	text-shadow: var(--ds-text-outline);
 }
 
@@ -376,6 +471,8 @@ a:focus {
 	background-color: #f8d018;
 	border-color: #141020;
 	color: #281808;
+	paint-order: normal;
+	-webkit-text-stroke: 0;
 	text-shadow: none;
 	transform: translateX(4px);
 	box-shadow: 2px 2px 0 #141020;
@@ -423,22 +520,20 @@ a:focus {
 .view-toggle[aria-pressed="true"] {
 	background-color: #f8d018;
 	color: #281808;
+	paint-order: normal;
+	-webkit-text-stroke: 0;
 	text-shadow: none;
 }
 
 /****************************
- * Server List (Bowser Amber Halftone Card)
+ * Server List (Bowser Amber Card)
  ****************************/
 .servers {
+	--card-base-color: var(--ds-bowser-bg);
+	--card-dot-color: var(--ds-bowser-dot);
 	width: var(--widget-width);
 	height: 100%;
 	padding: 12px;
-	background-color: var(--ds-bowser-bg);
-	background-image: radial-gradient(var(--ds-bowser-dot) 28%, transparent 29%);
-	background-size: 10px 10px;
-	border: var(--ds-outline);
-	border-radius: 14px;
-	box-shadow: var(--ds-inner-bevel), var(--ds-hard-shadow);
 	color: #ffffff;
 }
 
@@ -473,29 +568,32 @@ a:focus {
 }
 
 .meter-track {
-height: 9px;
-background-color: #141020;
-border: 2px solid #141020;
-border-radius: 999px;
-padding: 1px;
+	height: 9px;
+	background-color: #141020;
+	border: 2px solid #141020;
+	border-radius: 999px;
+	padding: 1px;
 }
+
 .meter-fill {
-border-radius: 999px;
-background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 55%);
+	border-radius: 999px;
+	background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 55%);
 }
+
 /****************************
-• Popups (Cream Speech Bubble Overlays)
-****************************/
+ * Popups (Cream Speech Bubble Overlays)
+ ****************************/
 .popup {
-background-color: var(--ds-bubble-bg);
-border: 3px solid var(--ds-bubble-border);
-border-radius: 14px;
-box-shadow:
-inset 0 2px 0 #ffffff,
-inset 0 -3px 0 #e6d8b4,
-5px 5px 0 #090c3a;
-color: #281808;
+	background-color: var(--ds-bubble-bg);
+	border: 3px solid var(--ds-bubble-border);
+	border-radius: 14px;
+	box-shadow:
+		inset 0 2px 0 #ffffff,
+		inset 0 -3px 0 #e6d8b4,
+		5px 5px 0 #090c3a;
+	color: #281808;
 }
+
 .weather-card-city,
 .weather-hour-temp,
 .weather-fact-value,
@@ -503,8 +601,9 @@ color: #281808;
 .lyrics-song,
 .live-card .matchup,
 .live-card .play {
-color: #281808;
+	color: #281808;
 }
+
 .weather-card-offset,
 .weather-now-sub,
 .weather-hour-label,
@@ -516,279 +615,182 @@ color: #281808;
 .live-card .status,
 .live-card .sep,
 .live-card .when {
-color: #6c4c2c;
+	color: #6c4c2c;
 }
+
 .weather-now-temp,
 .live-card .side b,
 .lyrics-artist {
-color: #d82818;
+	color: #d82818;
 }
+
 .weather-hours,
 .weather-facts,
 .weather-fx,
 .live-card .play {
-border-top: 2px dashed rgba(72, 48, 24, 0.3);
+	border-top: 2px dashed rgba(72, 48, 24, 0.3);
 }
+
 .weather-rain,
 .weather-fx-track {
-background-color: #dfd0a8;
+	background-color: #dfd0a8;
 }
+
 .weather-rain i,
 .weather-fx-track i {
-background-color: #24b464;
+	background-color: #24b464;
 }
-/****************************
-• Bottom Lyrics Banner (Golden DS Description Bar)
-****************************/
-.lyrics {
-bottom: 0;
-left: 0;
-right: 0;
-transform: none;
-width: 100%;
-max-width: none;
-padding: 7px 18px;
-background-color: var(--ds-banner-bg);
-background-image: radial-gradient(var(--ds-banner-dot) 26%, transparent 27%);
-background-size: 10px 10px;
-border-top: 3px solid #141020;
-box-shadow: inset 0 2px 0 #fff078;
-color: #281808;
-font-weight: bold;
-}
-.lyrics:hover,
-.lyrics:focus {
-color: #000000;
-background-color: #ffe038;
-}
-.lyrics p {
-font-style: normal;
-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
-}
-/****************************
-• Responsive Adjustments
-****************************/
-@media (max-width: 760px) {
-.github,
-.servers {
-width: 100%;
-height: auto;
-}
-.server-head {
-flex-direction: row;
-}
-}
-/********************************************************************
- * True Size-Stepped DS Pixel Halftone (Zero Opacity Fading)
- * Each horizontal row renders solid, hard-edged dots that shrink in
- * physical radius from bottom to top, matching 2009 DS pixel art.
- ********************************************************************/
 
-.nba,
-.github,
-.dash-nav,
-.servers,
+/****************************
+ * Bottom Lyrics Banner (Content-Width 3-Tone DS Capsule + Uniform Top Bevel)
+ ****************************/
 .lyrics {
-	position: relative;
+	position: fixed;
+	bottom: 0;
+	left: 50%;
+	right: auto;
+	transform: translateX(-50%);
+	width: min(var(--content-width), calc(100% - 48px));
+	max-width: var(--content-width);
+	display: grid;
+	grid-template-columns: minmax(80px, 1fr) minmax(0, auto) minmax(80px, 1fr);
+	align-items: center;
+	padding: 0;
+	background-color: var(--ds-banner-bg);
+	--card-dot-color: var(--ds-banner-mid);
+	--card-oval-color: var(--ds-banner-dark);
+	border: var(--ds-outline);
+	border-bottom: none;
+	border-radius: 14px 14px 0 0;
+	box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.58), var(--ds-hard-shadow);
+	color: #ffffff;
+	font-weight: bold;
 	overflow: hidden;
 	isolation: isolate;
 }
 
-.nba > *,
-.github > *,
-.dash-nav > *,
-.servers > *,
-.lyrics > * {
+.lyrics:hover,
+.lyrics:focus {
+	color: #ffe848;
+	background-color: #ffe038;
+}
+
+.lyrics > p {
+	grid-column: 2;
 	position: relative;
 	z-index: 1;
+	width: 100%;
+	padding: 1px 20px;
+	background-color: var(--card-oval-color);
+	color: inherit;
+	font-style: normal;
+	text-shadow: var(--ds-text-outline);
 }
 
-/********************************************************************
- * Pure Dark-Dot DS Halftone (Negative-Space Pinching, Zero Light Dots)
- * Only dark dots are drawn; as their radius grows past 3.54px to 4.7px,
- * they overlap and naturally pinch the lighter background into tiny
- * negative-space dots before meeting the solid 75% darker base.
- ********************************************************************/
-
-.nba {
-	--card-base-color: #d82818;
-	--card-dot-color: #a81408;
-	background-color: var(--card-base-color);
-	background-image: none;
+.lyrics > p:only-child {
+	border-top: 5px solid var(--card-dot-color);
+	border-bottom: 5px solid var(--card-dot-color);
+	padding-top: 3px;
+	padding-bottom: 3px;
+	border-radius: 999px;
+	box-shadow: -20px 0 0 0 var(--card-dot-color), 20px 0 0 0 var(--card-dot-color);
 }
 
-.github {
-	--card-base-color: #24b464;
-	--card-dot-color: #148444;
-	background-color: var(--card-base-color);
-	background-image: none;
+.lyrics > p:first-child:not(:only-child) {
+	border-top: 5px solid var(--card-dot-color);
+	padding-top: 3px;
+	border-radius: 999px 999px 0 0;
+	box-shadow: -20px 0 0 0 var(--card-dot-color), 20px 0 0 0 var(--card-dot-color);
 }
 
-.dash-nav {
-	--card-base-color: #8454f0;
-	--card-dot-color: #6030c8;
-	background-color: var(--card-base-color);
-	background-image: none;
+.lyrics > p:last-child:not(:only-child) {
+	border-bottom: 5px solid var(--card-dot-color);
+	padding-bottom: 3px;
+	border-radius: 0 0 999px 999px;
+	box-shadow: -20px 0 0 0 var(--card-dot-color), 20px 0 0 0 var(--card-dot-color);
 }
 
-.servers {
-	--card-base-color: #e87c14;
-	--card-dot-color: #bc5404;
-	background-color: var(--card-base-color);
-	background-image: none;
-}
-
-.nba::before,
-.github::before,
-.dash-nav::before,
-.servers::before {
+.lyrics::before,
+.lyrics::after {
 	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 0;
+	grid-row: 1 / 10;
+	align-self: stretch;
+	z-index: -5;
 	pointer-events: none;
-
-	background-repeat: repeat-x;
+	background-repeat:
+		repeat-y, repeat-y, repeat-y, repeat-y, repeat-y,
+		repeat-y, repeat-y, repeat-y, repeat-y,
+		no-repeat;
 	background-size:
-		/* 9 dark-only rows on a 10px x 10px tile */
-		10px 10px,
-		10px 10px,
-		10px 10px,
-		10px 10px,
-		10px 10px,
-		10px 10px,
-		10px 10px,
-		10px 10px,
-		10px 10px,
-		/* Bottom 25% solid darker fill */
+		10px 10px, 10px 10px, 10px 10px, 10px 10px, 10px 10px,
+		10px 10px, 10px 10px, 10px 10px, 10px 10px,
 		100% 100%;
-
 	background-image:
-		/* Row 9 (at 75% seam): r = 4.7px overlaps neighbors, pinching tiny light pinholes */
 		radial-gradient(circle, var(--card-dot-color) 4.7px, transparent 4.85px),
-		/* Row 8 (-5px): r = 4.1px pinches background into small negative-space dots */
 		radial-gradient(circle, var(--card-dot-color) 4.1px, transparent 4.25px),
-		/* Row 7 (-10px): r = 3.55px 50/50 diagonal touch point */
 		radial-gradient(circle, var(--card-dot-color) 3.55px, transparent 3.7px),
-		/* Row 6 (-15px): r = 3.1px */
 		radial-gradient(circle, var(--card-dot-color) 3.1px, transparent 3.25px),
-		/* Row 5 (-20px): r = 2.5px */
 		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.65px),
-		/* Row 4 (-25px): r = 1.8px */
 		radial-gradient(circle, var(--card-dot-color) 1.8px, transparent 1.95px),
-		/* Row 3 (-30px): r = 1.2px */
 		radial-gradient(circle, var(--card-dot-color) 1.2px, transparent 1.35px),
-		/* Row 2 (-35px): r = 0.9px */
 		radial-gradient(circle, var(--card-dot-color) 0.9px, transparent 1.05px),
-		/* Row 1 (-40px, highest): r = 0.65px micro-pinpoint */
 		radial-gradient(circle, var(--card-dot-color) 0.65px, transparent 0.8px),
-		/* Solid darker bottom 25% */
-		linear-gradient(180deg, transparent 75%, var(--card-dot-color) 75%);
-
-	background-position:
-		/* Exact 5px diagonal lattice aligned to 75% */
-		0px calc(75% + 2.5px),
-		5px calc(75% - 2.5px),
-		0px calc(75% - 7.5px),
-		5px calc(75% - 12.5px),
-		0px calc(75% - 17.5px),
-		5px calc(75% - 22.5px),
-		0px calc(75% - 27.5px),
-		5px calc(75% - 32.5px),
-		0px calc(75% - 37.5px),
-		0 0;
-}
-/* Golden Bottom Banner: Top-down negative-space 5px diagonal lattice */
-.lyrics {
-	position: fixed;
-	background-color: #f8d018;
-	background-image: none;
-	--card-dot-color: #d8a804;
+		var(--side-solid-band);
 }
 
 .lyrics::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-
-	background-repeat: repeat-x;
-	background-size: 10px 10px;
-	background-image:
-		/* Row 1 (top edge): r = 4.6px overlaps neighbors to pinch tiny light dots */
-		radial-gradient(circle, var(--card-dot-color) 4.6px, transparent 4.75px),
-		/* Row 2 (+5px): r = 3.9px negative-space pinch */
-		radial-gradient(circle, var(--card-dot-color) 3.9px, transparent 4.05px),
-		/* Row 3 (+10px): r = 3.3px near 50/50 touch point */
-		radial-gradient(circle, var(--card-dot-color) 3.3px, transparent 3.45px),
-		/* Row 4 (+15px): r = 2.5px */
-		radial-gradient(circle, var(--card-dot-color) 2.5px, transparent 2.65px),
-		/* Row 5 (+20px): r = 1.6px */
-		radial-gradient(circle, var(--card-dot-color) 1.6px, transparent 1.75px),
-		/* Row 6 (+25px): r = 0.85px micro-pinpoint */
-		radial-gradient(circle, var(--card-dot-color) 0.85px, transparent 1.0px);
+	grid-column: 1;
+	margin-right: -16px;
+	--side-solid-band: linear-gradient(90deg, transparent calc(100% - 36px), var(--card-dot-color) calc(100% - 36px));
 	background-position:
-		0px -2px,
-		5px 3px,
-		0px 8px,
-		5px 13px,
-		0px 18px,
-		5px 23px;
+		calc(100% - 31px) 0px,
+		calc(100% - 36px) 5px,
+		calc(100% - 41px) 0px,
+		calc(100% - 46px) 5px,
+		calc(100% - 51px) 0px,
+		calc(100% - 56px) 5px,
+		calc(100% - 61px) 0px,
+		calc(100% - 66px) 5px,
+		calc(100% - 71px) 0px,
+		0 0;
 }
 
-/********************************************************************
- * Single-Row Navigation Adjustment
- * Keeps category badges and all link pills on a single line.
- ********************************************************************/
-
-.dash-nav {
-	padding: 12px 14px;
+.lyrics::after {
+	grid-column: 3;
+	margin-left: -16px;
+	--side-solid-band: linear-gradient(270deg, transparent calc(100% - 36px), var(--card-dot-color) calc(100% - 36px));
+	background-position:
+		31px 0px,
+		36px 5px,
+		41px 0px,
+		46px 5px,
+		51px 0px,
+		56px 5px,
+		61px 0px,
+		66px 5px,
+		71px 0px,
+		0 0;
 }
 
-.dash-nav nav {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	padding: 0.42em 0;
-}
 
-.dash-nav nav h5 {
-	flex: 0 0 auto;
-	margin-right: 2px;
-	padding: 2px 7px;
-	font-size: clamp(0.75em, 2.2vw, 0.92em);
-	white-space: nowrap;
-}
-
-.dash-nav nav ul {
-	display: flex;
-	flex-wrap: nowrap;
-	align-items: center;
-	gap: 4px;
-	min-width: 0;
-}
-
-.dash-nav nav ul li {
-	padding: 0;
-	flex: 0 1 auto;
-}
-
-.dash-nav nav ul li a {
-	display: inline-block;
-	padding: 2px 6px;
-	font-size: clamp(0.75em, 2.2vw, 0.95em);
-	white-space: nowrap;
-	letter-spacing: 0;
-}
-
-/* Allow clean wrapping again on narrow mobile screens */
-@media (max-width: 600px) {
-	.dash-nav nav {
-		flex-wrap: wrap;
+/****************************
+ * Responsive Adjustments
+ ****************************/
+@media (max-width: 760px) {
+	.nba,
+	.github,
+	.servers {
+		width: 100%;
+		height: auto;
 	}
+	.server-head {
+		flex-direction: row;
+	}
+}
+
+@media (max-width: 600px) {
+	.dash-nav nav,
 	.dash-nav nav ul {
 		flex-wrap: wrap;
 	}
 }
-
