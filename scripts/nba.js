@@ -17,13 +17,15 @@
  * A live game gets the dashboards' pulsing dot; hovering, focusing or tapping it opens the score
  * card (#live-card): score, clock and the latest play, refreshed while it stays open.
  *
- * The scoreboard is checked once a minute while the tab is visible. Needs dom.js.
+ * The scoreboard is checked once a minute while the tab is visible. Needs dom.js (el, poll and placeCard).
  *
  ****************************/
 (() => {
 	const list = document.getElementById("nba-games");
 	const card = document.getElementById("live-card");
 	if (!list || !card) return;
+
+	card.setAttribute("role", "tooltip");
 
 	const SCOREBOARD_URLS = [
 		"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
@@ -168,9 +170,8 @@
 	}
 
 	async function refresh() {
-		if (document.hidden) return;
 		const board = await getJSON(SCOREBOARD_URLS);
-		if (!board) return; // keep what's showing if the request failed
+		if (!board) return false; // keep what's showing if the request failed; the run doesn't count
 
 		const events = board.events ?? [];
 		for (const place of places) {
@@ -279,13 +280,7 @@
 
 	// Below the dot, or above it when there is no room, and inside the window
 	function positionCard() {
-		if (!open) return;
-		const rect = open.dot.getBoundingClientRect();
-		const width = card.offsetWidth;
-		const height = card.offsetHeight;
-		const below = rect.bottom + 12;
-		card.style.left = Math.max(10, Math.min(rect.left - 20, window.innerWidth - width - 10)) + "px";
-		card.style.top = (below + height < window.innerHeight - 10 ? below : Math.max(10, rect.top - height - 12)) + "px";
+		if (open) placeCard(card, open.dot, { gap: 12, shift: -20 });
 	}
 
 	async function refreshCard() {
@@ -310,6 +305,7 @@
 
 		closeCard();
 		open = { abbr: abbr, dot: dot, timer: setInterval(refreshCard, CARD_REFRESH_MS) };
+		dot.setAttribute("aria-describedby", card.id);
 		renderCard(abbr, game.event.competitions[0], game.event.status);
 		card.hidden = false;
 		positionCard();
@@ -317,7 +313,10 @@
 	}
 
 	function closeCard() {
-		if (open) clearInterval(open.timer);
+		if (open) {
+			clearInterval(open.timer);
+			open.dot.removeAttribute("aria-describedby");
+		}
 		open = null;
 		card.hidden = true;
 	}
@@ -348,11 +347,9 @@
 		if (touch() && open && !event.target.closest(".live")) closeCard(); // a tap anywhere else dismisses it
 	});
 	document.addEventListener("scroll", closeCard, true);
-
-	document.addEventListener("visibilitychange", () => {
-		if (!document.hidden) refresh(); // catch up straight away after the tab was in the background
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") closeCard();
 	});
 
-	refresh();
-	setInterval(refresh, SCOREBOARD_REFRESH_MS);
+	poll(refresh, SCOREBOARD_REFRESH_MS);
 })();

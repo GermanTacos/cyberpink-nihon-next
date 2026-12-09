@@ -30,7 +30,7 @@
 	--color-surface: #ffffff; /* popup and card background */
 	--color-surface-raised: #000000; /* headshot backdrop in the score card */
 	--color-line: #767676; /* borders and dividers */
-	--color-track: var(--color-line); /* empty part of a meter or bar */
+	--color-track: var(--color-line); /* empty part of a meter or bar; follows the border color unless a theme sets it */
 	--color-shadow: #000000; /* shadow under popups and the side images */
 
 	--color-text-strong: #000000; /* greeting, names, values */
@@ -675,20 +675,16 @@ footer h3 {
 	height: 8px;
 	background-color: var(--level-0);
 }
-.github-cell[data-level="1"],
-.github-swatch[data-level="1"] {
+.github [data-level="1"] {
 	background-color: var(--level-1);
 }
-.github-cell[data-level="2"],
-.github-swatch[data-level="2"] {
+.github [data-level="2"] {
 	background-color: var(--level-2);
 }
-.github-cell[data-level="3"],
-.github-swatch[data-level="3"] {
+.github [data-level="3"] {
 	background-color: var(--level-3);
 }
-.github-cell[data-level="4"],
-.github-swatch[data-level="4"] {
+.github [data-level="4"] {
 	background-color: var(--level-4);
 }
 
