@@ -675,16 +675,20 @@ footer h3 {
 	height: 8px;
 	background-color: var(--level-0);
 }
-.github [data-level="1"] {
+.github-cell[data-level="1"],
+.github-swatch[data-level="1"] {
 	background-color: var(--level-1);
 }
-.github [data-level="2"] {
+.github-cell[data-level="2"],
+.github-swatch[data-level="2"] {
 	background-color: var(--level-2);
 }
-.github [data-level="3"] {
+.github-cell[data-level="3"],
+.github-swatch[data-level="3"] {
 	background-color: var(--level-3);
 }
-.github [data-level="4"] {
+.github-cell[data-level="4"],
+.github-swatch[data-level="4"] {
 	background-color: var(--level-4);
 }
 
