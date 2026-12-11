@@ -322,6 +322,7 @@ footer h3 {
 	bottom: 0;
 	right: 0;
 	max-width: 100%;
+	image-rendering: pixelated;
 	z-index: 69;
 }
 
