@@ -30,7 +30,7 @@
 	--color-surface: #ffffff; /* popup and card background */
 	--color-surface-raised: #000000; /* headshot backdrop in the score card */
 	--color-line: #767676; /* borders and dividers */
-	--color-track: var(--color-line); /* empty part of a meter or bar; follows the border color unless a theme sets it */
+	--color-track: var(--color-line); /* empty part of a meter or bar */
 	--color-shadow: #000000; /* shadow under popups and the side images */
 
 	--color-text-strong: #000000; /* greeting, names, values */
