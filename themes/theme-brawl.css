@@ -1,0 +1,1188 @@
+/*
+  THEME: brawl
+  A Super Smash Bros. Brawl "Select Mode" menu: pale tiled backdrop, olive striped bumpers
+  top and bottom, chunky black-outlined menu buttons in between.
+
+  - The hello / date / weather block sits in the TOP bumper's title slot.
+  - The lyrics line sits in the BOTTOM bumper's caption slot.
+  - Everything else floats in the middle as menu tiles.
+
+  Bumper geometry (see the long note above --brawl-top-shape) is measured from a 3507x2019
+  capture and idealised into lines + circular arcs. Everything scales from --ux / --uy
+  (one reference pixel). The two bumpers are drawn by html::before/::after (top) and
+  body::before/::after (bottom), so this theme needs no extra markup.
+*/
+
+/************************************************************
+ * Variables
+ ************************************************************/
+:root {
+	/* One reference pixel of the 3507x2019 capture.
+	   --ux (horizontal) follows the window width and floors at 0.36px so the slots stay readable.
+	   --uy (vertical) never exceeds the height the original gave its bumpers (100vh / 2019), so
+	   short or very wide windows stretch the bumpers sideways instead of letting them eat the screen. */
+	--ux: max(calc(100vw / 3507), 0.36px);
+	--uy: min(var(--ux), calc(100vh / 2019));
+	--brawl-x: 0px; /* shifts the bumpers sideways (used on phones to keep the slots in view) */
+
+	--brawl-top-h: calc(318 * var(--uy));
+	--brawl-bottom-h: calc(421 * var(--uy));
+
+	--brawl-olive: #767664;
+	--brawl-stripe-light: #e7e7e7;
+	--brawl-stripe-dark: #cecfc6;
+
+	--slot-font: clamp(10px, calc(30 * var(--uy)), 22px);
+
+	/* page variables the scripts and base styles rely on */
+	--color-bg: #d8e8e5;
+	--color-line: #15150f;
+	--color-surface: #fffff0;
+	--color-surface-raised: #ffffff;
+	--color-shadow: rgba(21, 21, 15, 0.35);
+	--color-pulse: rgba(230, 46, 46, 0.55);
+	--color-text: #1a1a14;
+	--color-text-strong: #000000;
+	--color-text-muted: #55554a;
+	--color-accent: #ffd23a;
+	--color-accent-hover: #fff27a;
+	--color-win: #3fcf2e;
+	--color-loss: #e62e2e;
+	--color-live: #e62e2e;
+	--color-usage-ok: #3fcf2e;
+	--color-usage-high: #e62e2e;
+	--level-0: #fffff0;
+	--level-1: #b9f27c;
+	--level-2: #5fd84a;
+	--level-3: #ffd23a;
+	--level-4: #ff4a3d;
+
+	--ink: #15150f;
+	--cream: #fffff0;
+	--cream-edge: #d9d9c4;
+	--menu-font: "Cabin", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+
+	/* BUMPER SHAPES: straight lines + circular arcs, integer reference pixels.
+	   M x,y start  L x,y line  A r r 0 0 s x,y arc (s=1 clockwise).  Heights: top 318, bottom 421. */
+	--brawl-top-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3507 318' preserveAspectRatio='none'%3E%3Cpath d='M-10,-10L-10,35L146,291A57 57 0 0 0 195,318L1927,318A53 53 0 0 0 1972,292L2057,153A53 53 0 0 1 2102,127L3319,127A57 57 0 0 0 3368,100L3434,-10Z'/%3E%3C/svg%3E");
+	--brawl-top-stripes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3507 318' preserveAspectRatio='none'%3E%3Cpath d='M-10,-10L-10,-7L158,268A39 39 0 0 0 192,287L606,287L606,252A64 64 0 0 1 670,188L1993,188A39 39 0 0 0 2026,169L2063,108A56 56 0 0 1 2111,81L3336,81A39 39 0 0 0 3369,62L3413,-10Z'/%3E%3C/svg%3E");
+	--brawl-bottom-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3507 421' preserveAspectRatio='none'%3E%3Cpath d='M3524,300L3524,445L34,445L144,265A39 39 0 0 1 178,246L590,246A43 43 0 0 0 626,225L684,131A46 46 0 0 1 723,109L2840,109A39 39 0 0 0 2873,90L2912,26A53 53 0 0 1 2957,0L3312,0A57 57 0 0 1 3360,27Z'/%3E%3C/svg%3E");
+	--brawl-bottom-stripes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3507 421' preserveAspectRatio='none'%3E%3Cpath d='M3524,330L3524,445L52,445L152,281A25 25 0 0 1 173,269L2760,269A45 45 0 0 0 2799,247L2905,67A38 38 0 0 1 2938,48L3330,48A44 44 0 0 1 3368,69Z'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 820px) {
+	:root {
+		--ux: 0.3px;
+		--brawl-x: calc(12px - 740 * var(--ux)); /* top slot's left edge lands 12px from the screen edge */
+	}
+}
+
+/************************************************************
+ * Page backdrop: pale teal-to-mint, drifting rings
+ ************************************************************/
+html {
+	background: #d8e8e5;
+	/* the tiles scale up with the bumpers on big screens (16px at 1440 wide) */
+	font-size: clamp(12px, min(calc(39 * var(--ux)), calc((100vh - 739 * var(--uy) - 44px) / 23)), 24px);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	color: var(--color-text);
+	font-family: var(--menu-font);
+	font-weight: 600;
+	background:
+		radial-gradient(ellipse 60% 45% at 78% 22%, rgba(255, 255, 255, 0.55), transparent 70%),
+		linear-gradient(165deg, #d6e7e6 0%, #dce9e1 45%, #d3e6c9 100%);
+	background-attachment: fixed;
+	overflow-x: hidden;
+}
+
+/* the two decorative divs become big faint ring clusters, like the menu's wallpaper */
+.left-image,
+.right-image {
+	display: block;
+	filter: none;
+	position: fixed;
+	inset: auto;
+	top: 0;
+	bottom: 0;
+	width: 55vw;
+	height: auto;
+	z-index: -1;
+	pointer-events: none;
+	opacity: 1;
+	background-repeat: no-repeat;
+	background-size: auto;
+	background-position: 0 0;
+	animation: brawl-drift 60s ease-in-out infinite alternate;
+}
+
+.left-image {
+	left: -8vw;
+	right: auto;
+	background-image:
+		repeating-radial-gradient(circle at 30% 70%, transparent 0 46px, rgba(110, 165, 175, 0.16) 46px 56px),
+		repeating-radial-gradient(circle at 70% 30%, transparent 0 20px, rgba(150, 185, 150, 0.14) 20px 26px);
+	-webkit-mask-image: radial-gradient(circle at 40% 55%, #000 0%, transparent 70%);
+	mask-image: radial-gradient(circle at 40% 55%, #000 0%, transparent 70%);
+}
+
+.right-image {
+	right: -8vw;
+	left: auto;
+	animation-direction: alternate-reverse;
+	background-image:
+		repeating-radial-gradient(circle at 60% 30%, transparent 0 56px, rgba(110, 165, 175, 0.18) 56px 66px),
+		repeating-radial-gradient(circle at 25% 75%, transparent 0 34px, rgba(120, 175, 160, 0.14) 34px 40px);
+	-webkit-mask-image: radial-gradient(circle at 60% 40%, #000 0%, transparent 72%);
+	mask-image: radial-gradient(circle at 60% 40%, #000 0%, transparent 72%);
+}
+
+@keyframes brawl-drift {
+	from { transform: translate3d(0, -1.5vh, 0) scale(1); }
+	to { transform: translate3d(2vw, 2vh, 0) scale(1.06); }
+}
+
+/************************************************************
+ * Bumpers (top: html::before/::after, bottom: body::before/::after)
+ ************************************************************/
+html::before,
+html::after,
+body::before,
+body::after {
+	content: "";
+	position: fixed;
+	left: var(--brawl-x);
+	width: calc(3507 * var(--ux));
+	pointer-events: none;
+	z-index: 30;
+	-webkit-mask-size: 100% 100%;
+	mask-size: 100% 100%;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+
+html::before,
+html::after {
+	top: 0;
+	height: var(--brawl-top-h);
+}
+
+body::before,
+body::after {
+	bottom: 0;
+	height: var(--brawl-bottom-h);
+}
+
+html::before,
+body::before {
+	background: var(--brawl-olive);
+	filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.18));
+}
+
+html::before { -webkit-mask-image: var(--brawl-top-shape); mask-image: var(--brawl-top-shape); }
+body::before { -webkit-mask-image: var(--brawl-bottom-shape); mask-image: var(--brawl-bottom-shape); }
+
+/* stripes: 29.6px period = light core, soft ramp, dark core, soft ramp */
+html::after {
+	background: repeating-linear-gradient(
+		to bottom,
+		var(--brawl-stripe-light) calc(2.05 * var(--uy)),
+		var(--brawl-stripe-light) calc(8.05 * var(--uy)),
+		var(--brawl-stripe-dark) calc(15.05 * var(--uy)),
+		var(--brawl-stripe-dark) calc(26.05 * var(--uy)),
+		var(--brawl-stripe-light) calc(31.65 * var(--uy))
+	);
+	-webkit-mask-image: var(--brawl-top-stripes);
+	mask-image: var(--brawl-top-stripes);
+}
+
+body::after {
+	background: repeating-linear-gradient(
+		to top,
+		var(--brawl-stripe-light) calc(18 * var(--uy)),
+		var(--brawl-stripe-light) calc(24 * var(--uy)),
+		var(--brawl-stripe-dark) calc(31 * var(--uy)),
+		var(--brawl-stripe-dark) calc(42 * var(--uy)),
+		var(--brawl-stripe-light) calc(47.6 * var(--uy))
+	);
+	-webkit-mask-image: var(--brawl-bottom-stripes);
+	mask-image: var(--brawl-bottom-stripes);
+}
+
+/************************************************************
+ * Frame: content floats between the bumpers
+ ************************************************************/
+body > section {
+	position: relative; /* no z-index: that would trap the fixed slots underneath the bumpers */
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	padding:
+		calc(var(--brawl-top-h) + 14px)
+		clamp(12px, 3vw, 48px)
+		calc(var(--brawl-bottom-h) + 14px);
+}
+
+/* margin:auto (not justify-content:center) so a tall page can still scroll to its top */
+.dash {
+	margin: auto;
+	width: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 28rem) minmax(0, 22rem) minmax(0, 14rem);
+	grid-template-areas:
+		"nav nba github"
+		"nav servers github";
+	grid-template-rows: auto 1fr; /* spare height goes below the servers, not between them and the NBA card */
+	gap: 1rem 1.4rem;
+	align-items: start;
+	justify-content: center;
+	max-width: 78rem;
+}
+
+/* five or more nav groups: the nav area doubles up into two columns */
+.dash:has(main > nav:nth-child(5)) {
+	grid-template-columns: minmax(0, 39rem) minmax(0, 21rem) minmax(0, 14rem);
+}
+
+.dash-top { display: contents; }
+.dash-top .nba { grid-area: nba; }
+.dash-github { grid-area: github; align-self: start; }
+.dash-nav { grid-area: nav; display: flex; flex-direction: column; gap: 0.6rem; }
+.dash-servers { grid-area: servers; align-self: start; }
+
+@media (max-width: 980px) {
+	.dash,
+	.dash:has(main > nav:nth-child(5)) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-areas:
+			"nav nav"
+			"nba github"
+			"servers servers";
+	}
+	.dash-nav { max-width: 42rem; justify-self: center; width: 100%; }
+}
+
+@media (max-width: 640px) {
+	.dash,
+	.dash:has(main > nav:nth-child(5)) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "nav" "nba" "github" "servers";
+	}
+	main { columns: 1 !important; }
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, h5 { margin: 0; font-weight: 800; }
+
+/* small-caps menu lettering: a big first letter, small capitals after it */
+.menu-caps,
+main nav h5,
+.nba h5,
+.github-title,
+.server-name {
+	font-variant-caps: small-caps;
+	text-transform: lowercase;
+	letter-spacing: 0.02em;
+}
+
+main nav h5::first-letter,
+.github-title::first-letter,
+.server-name::first-letter {
+	text-transform: uppercase;
+	font-size: 1.3em;
+}
+
+/************************************************************
+ * TOP SLOT: hello, date and weather in the title bar
+ ************************************************************/
+.ident {
+	position: fixed;
+	z-index: 50;
+	box-sizing: border-box;
+	left: calc(var(--brawl-x) + 740 * var(--ux));
+	top: calc(196 * var(--uy));
+	width: calc(1230 * var(--ux));
+	height: calc(118 * var(--uy));
+	overflow: visible; /* the red X hangs off the left end */
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	align-content: center;
+	gap: 0 calc(20 * var(--ux));
+	font-size: var(--slot-font);
+	line-height: 1.15;
+	color: #e4e4d6;
+}
+
+/* the red "X" button that sits on the bar's left end */
+.ident::before {
+	content: "\2715";
+	position: absolute;
+	left: calc(-134 * var(--ux));
+	top: 50%;
+	width: calc(122 * var(--uy));
+	height: calc(122 * var(--uy));
+	transform: translateY(-50%);
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	border: calc(6 * var(--uy)) solid #5c5c4d;
+	border-radius: 50%;
+	background: radial-gradient(circle at 40% 32%, #ff8a80 0%, #ff4a3d 62%, #d92a22 100%);
+	color: #000;
+	font-size: calc(78 * var(--uy));
+	font-weight: 900;
+	line-height: 1;
+	-webkit-text-stroke: calc(4 * var(--uy)) #000;
+}
+
+.ident header {
+	display: flex;
+	align-items: center;
+	gap: calc(18 * var(--ux));
+}
+
+/* "Hello" is the SELECT MODE title */
+.ident h1 {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.3em;
+	font-size: 1.45em;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #cfcfc2;
+	text-shadow: 0 1px 0 #4d4d40, 0 -1px 0 #4d4d40, 1px 0 0 #4d4d40, -1px 0 0 #4d4d40, 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.map-token {
+	position: static; /* the base makes it sticky */
+	height: 1.55em;
+	width: auto;
+	image-rendering: pixelated;
+	filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+
+/* the date chip: a dark slanted tab with a red slash, like the badge on the bar's right end */
+.ident h2 {
+	padding: 0.16em 0.75em 0.16em 1.25em;
+	font-size: 0.74em;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	color: #fff;
+	background: linear-gradient(100deg, #ff4a3d 0 0.55em, #2e2e25 0.55em);
+	clip-path: polygon(0.5em 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+	text-shadow: none;
+}
+
+.ident h2 span { font-variant-numeric: tabular-nums; }
+
+.weather {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	font-size: 1em; /* the base sizes it separately; the slot's own size is what fits the bar */
+	gap: calc(10 * var(--ux));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.weather li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.32em;
+	padding: 0.12em 0.5em;
+	background: linear-gradient(180deg, #ffffff 0%, var(--cream) 60%, #f0f0d8 100%);
+	color: #1a1a14;
+	font-size: 0.82em;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+	border: 2px solid #3e3e32;
+	border-radius: 0.7em;
+	box-shadow: inset 0 1px 0 #fff, 0 2px 0 #3e3e32;
+	cursor: help;
+	transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.weather li:hover,
+.weather li:focus-visible {
+	background: linear-gradient(180deg, #fff9b0 0%, #ffd23a 100%);
+	transform: translateY(-1px);
+	outline: none;
+}
+
+.weather-city { text-transform: uppercase; font-weight: 800; letter-spacing: 0.02em; }
+.weather-time { font-variant-numeric: tabular-nums; color: #55554a; font-weight: 700; }
+
+.weather-temp {
+	text-transform: none;
+	padding: 0 0.45em;
+	background: #1a1a14;
+	color: #fff;
+	border-radius: 999px;
+	font-weight: 800;
+	font-size: 0.92em;
+}
+
+.weather-icon {
+	width: 1.2em;
+	height: 1.2em;
+	flex: none;
+	fill: none;
+	stroke: #1a1a14;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.weather-icon path:not(.accent):not(.accent-fill) { fill: #ffffff; }
+.weather-icon .accent { stroke: #e8352a; }
+.weather-icon circle.accent,
+.weather-icon path.accent { fill: #ffd23a; stroke: #1a1a14; }
+.weather-icon .accent-fill { fill: #ffd23a; stroke: #1a1a14; }
+.weather-icon:has(path[d^="M18 36"]) g.accent { stroke: #2d8ae8; }
+
+/************************************************************
+ * BOTTOM SLOT: lyrics in the caption box
+ ************************************************************/
+.lyrics {
+	/* Geometry is forced: the base stylesheet positions .lyrics itself, and these numbers
+	   have to line up with the bumper's caption bar. */
+	position: fixed !important;
+	z-index: 50;
+	box-sizing: border-box;
+	inset: auto auto calc(177 * var(--uy)) calc(var(--brawl-x) + 787 * var(--ux)) !important;
+	width: min(calc(1946 * var(--ux)), calc(100vw - 32px)) !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	height: calc(120 * var(--uy)) !important;
+	margin: 0 !important;
+	transform: none !important;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 0 calc(30 * var(--ux));
+	background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
+	color: #1a1a14;
+	font-size: clamp(10px, calc(36 * var(--uy)), 24px);
+	font-weight: 700;
+	line-height: 1.22;
+	text-align: left;
+	border: 2px solid #e1e1c8;
+	border-radius: calc(16 * var(--uy));
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+	outline: none;
+	cursor: help;
+}
+
+.lyrics p {
+	margin: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-style: normal;
+}
+
+.lyrics:hover p,
+.lyrics:focus p { overflow: hidden; white-space: nowrap; }
+
+.lyrics:hover,
+.lyrics:focus-visible {
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 0 0 3px #ffd23a, 0 0 14px 2px rgba(255, 210, 58, 0.8);
+}
+
+/************************************************************
+ * Menu buttons: NAV (the "Group / Solo" pills)
+ ************************************************************/
+main {
+	display: block;
+	columns: 1;
+	column-gap: 0.8rem;
+	counter-reset: menu;
+}
+
+/* many groups: two balanced columns */
+main:has(> nav:nth-child(5)) { columns: 2; }
+
+main nav {
+	--tone-a: #ffffff;
+	--tone-b: #e9e9e9;
+	--tone-c: #ff8f84;
+	--tone-ink: #000;
+	position: relative;
+	box-sizing: border-box;
+	display: grid;
+	grid-template: "icon title" auto "icon links" auto / auto minmax(0, 1fr);
+	align-items: center;
+	column-gap: 0.6rem;
+	row-gap: 0.15rem;
+	min-width: 0;
+	margin: 0 0 0.55rem;
+	padding: 0.35rem 0.9rem 0.4rem 0.35rem;
+	break-inside: avoid;
+	background:
+		linear-gradient(115deg, transparent 0 62%, var(--tone-c) 62% 80%, transparent 80%),
+		linear-gradient(180deg, var(--tone-a) 0%, var(--tone-b) 100%);
+	border: 3px solid var(--ink);
+	border-radius: 999px 20px 20px 999px;
+	box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), 0 3px 0 rgba(0, 0, 0, 0.85), 0 8px 14px -6px rgba(0, 0, 0, 0.35);
+	transition: transform 0.16s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.16s ease;
+	counter-increment: menu;
+}
+
+/* few groups: a gentle stagger, like the menu's floating buttons */
+main:not(:has(> nav:nth-child(5))) nav:nth-child(even) { margin-left: clamp(0px, 3vw, 1.8rem); }
+
+/* the round icon on the pill's left end, numbered */
+main nav::before {
+	content: counter(menu);
+	grid-area: icon;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 2.3rem;
+	height: 2.3rem;
+	background: radial-gradient(circle at 38% 30%, #ffffff 0%, var(--tone-a) 40%, var(--tone-b) 100%);
+	color: #000;
+	font-size: 1.4rem;
+	font-weight: 900;
+	font-style: italic;
+	line-height: 1;
+	border: 3px solid var(--ink);
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+main nav h5 {
+	grid-area: title;
+	min-width: 0;
+	font-size: 1rem;
+	font-weight: 900;
+	line-height: 1.1;
+	color: var(--tone-ink);
+	text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff;
+}
+
+main nav ul {
+	grid-area: links;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+main nav ul li { margin: 0; padding: 0; min-width: 0; }
+
+main nav ul li a {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	padding: 0 0.6rem;
+	background: linear-gradient(180deg, #ffffff 0%, #e3e8d8 100%);
+	color: #111;
+	font-size: 0.68rem;
+	font-weight: 800;
+	line-height: 1.5;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	border: 2px solid var(--ink);
+	border-radius: 999px;
+	box-shadow: 0 2px 0 var(--ink);
+	transition: transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.12s ease, color 0.12s ease;
+}
+
+main nav ul li a::after {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 45%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+	transform: translateX(-170%) skewX(-24deg);
+	pointer-events: none;
+}
+
+main nav:hover,
+main nav:focus-within {
+	transform: translateX(4px) scale(1.012);
+	box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), 0 3px 0 rgba(0, 0, 0, 0.85), 0 0 0 3px #ffd23a, 0 0 18px 3px rgba(255, 210, 58, 0.65);
+}
+
+main nav:first-child { border-top: 3px solid var(--ink); } /* beats the base's thinner first-child rule */
+
+main nav ul li a:hover,
+main nav ul li a:focus-visible {
+	text-decoration: none;
+	background: linear-gradient(180deg, #2a2a22 0%, #0b0b08 100%);
+	color: #ffe45a;
+	transform: translateY(-1px) scale(1.06);
+	outline: none;
+	z-index: 2;
+}
+main nav ul li a:hover::after,
+main nav ul li a:focus-visible::after { animation: brawl-sheen 0.55s ease forwards; }
+
+main nav ul li a.is-down {
+	background: linear-gradient(180deg, #ff6a60 0%, #c41a12 100%);
+	color: #fff;
+	border-color: var(--ink);
+}
+
+/* colour per button, in the menu's own order: Group, Solo, Vault, Options, Data, Wi-Fi (then repeats) */
+main nav:nth-child(6n+2) { --tone-a: #fff7a8; --tone-b: #ffd23a; --tone-c: #ffab00; }
+main nav:nth-child(6n+3) { --tone-a: #b6ffb0; --tone-b: #46d83c; --tone-c: #1fb21a; --tone-ink: #0d5a0d; }
+main nav:nth-child(6n+4) { --tone-a: #e8c8ff; --tone-b: #b27bf0; --tone-c: #8a52e0; --tone-ink: #3d1a78; }
+main nav:nth-child(6n+5) { --tone-a: #c4fbff; --tone-b: #36d3f5; --tone-c: #12a8e0; --tone-ink: #0a4d6b; }
+main nav:nth-child(6n+6) { --tone-a: #ffd0ea; --tone-b: #f09ad0; --tone-c: #c78bec; --tone-ink: #6b1a55; }
+
+/************************************************************
+ * Footer + view toggle: the little button prompt
+ ************************************************************/
+.dash-nav footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 0 6px;
+}
+
+.view-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 3px 12px 3px 4px;
+	background: linear-gradient(180deg, #3a3a30 0%, #15150f 100%);
+	color: #e8e8d8;
+	font: inherit;
+	font-size: 0.68rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	border: 3px solid #0a0a07;
+	border-radius: 999px;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+	cursor: pointer;
+	transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.view-toggle::before {
+	content: "\2212";
+	display: grid;
+	place-items: center;
+	width: 1.7em;
+	height: 1.7em;
+	background: radial-gradient(circle at 38% 30%, #ff8a80, #e62e2e 70%);
+	color: #000;
+	font-size: 1em;
+	font-weight: 900;
+	border: 2px solid #5c5c4d;
+	border-radius: 50%;
+}
+
+.view-toggle:hover,
+.view-toggle:focus-visible,
+.view-toggle[aria-pressed="true"] {
+	background: linear-gradient(180deg, #fff27a 0%, #ffd23a 100%);
+	color: #15150f;
+	transform: scale(1.04);
+	outline: none;
+}
+
+/************************************************************
+ * NBA: the yellow "Solo" slab
+ ************************************************************/
+/* NBA: the yellow "Solo" slab */
+.nba {
+	container-type: inline-size;
+	position: relative;
+	box-sizing: border-box;
+	max-height: none;
+	overflow: visible; /* the round NBA badge hangs off the corner */
+	padding: 1.5rem 0.9rem 0.8rem 1rem;
+	background:
+		radial-gradient(ellipse 70% 60% at 30% 100%, rgba(255, 140, 0, 0.55), transparent 70%),
+		linear-gradient(180deg, #fff58f 0%, #ffe14d 55%, #ffc21c 100%);
+	border: 3px solid var(--ink);
+	border-radius: 20px 44px 20px 44px;
+	box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.75), 0 3px 0 rgba(0, 0, 0, 0.85), 0 10px 18px -8px rgba(0, 0, 0, 0.4);
+}
+
+/* the round "person" badge on the Solo button becomes the section label */
+.nba h5 {
+	position: absolute;
+	top: -1rem;
+	right: -0.9rem;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 2.6rem;
+	height: 2.6rem;
+	background: radial-gradient(circle at 38% 30%, #fffbc2, #ffe14d 70%);
+	color: #000;
+	font-size: 0.9rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	font-variant-caps: normal;
+	letter-spacing: 0;
+	border: 3px solid var(--ink);
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6), 0 2px 0 rgba(0, 0, 0, 0.6);
+	transform: rotate(8deg);
+}
+.nba h5::first-letter { font-size: 1em; }
+
+.nba ul { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0; border: 0; }
+
+.nba .game {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0.1rem 0.6rem;
+	background: linear-gradient(180deg, #ffffff 0%, #f4f4e6 100%);
+	color: #111;
+	font-size: 0.74rem;
+	font-weight: 800;
+	line-height: 1.3;
+	border: 2px solid var(--ink);
+	border-radius: 999px 12px 12px 999px;
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.8);
+	transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.nba .game:hover { background: linear-gradient(180deg, #ffffff 0%, #fff7b0 100%); transform: translateX(3px); }
+.nba .game.idle { opacity: 0.6; }
+
+.nba .matchup { display: flex; align-items: center; gap: 0.35rem; min-width: 0; }
+.nba .team { display: inline-flex; align-items: center; gap: 0.3rem; text-transform: uppercase; font-weight: 900; white-space: nowrap; }
+.nba .team img { display: block; width: 1.5em; height: 1.5em; object-fit: contain; }
+.nba .team .name { display: none; }
+.nba .team .abbr { display: inline; }
+.nba .sep { color: #e62e2e; font-weight: 900; font-size: 0.8em; text-transform: lowercase; }
+
+@container (min-width: 17rem) {
+	.nba .team .name { display: inline; }
+	.nba .team .abbr { display: none; }
+}
+
+.nba .state {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	flex: none;
+	font-variant-numeric: tabular-nums;
+	text-transform: lowercase;
+	font-weight: 900;
+}
+
+.nba .win,
+.nba .loss {
+	display: inline-grid;
+	place-items: center;
+	min-width: 1.3em;
+	padding: 0 0.25rem;
+	background: #15150f;
+	border-radius: 5px;
+	font-weight: 900;
+}
+.nba .win { color: #7ef244; }
+.nba .loss { color: #ff6a60; }
+
+.live {
+	position: relative;
+	display: inline-block;
+	flex: none;
+	width: 0.7em;
+	height: 0.7em;
+	background: radial-gradient(circle at 35% 30%, #ff9a90, var(--color-live) 70%);
+	border: 2px solid var(--ink);
+	border-radius: 50%;
+	cursor: help;
+	outline: none;
+	animation: live-pulse 1.6s ease-out infinite;
+}
+.live::before { content: ""; position: absolute; inset: -8px; } /* easier to hover */
+.live:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+
+@keyframes live-pulse {
+	0% { box-shadow: 0 0 0 0 var(--color-pulse); }
+	70%, 100% { box-shadow: 0 0 0 9px rgba(230, 46, 46, 0); }
+}
+
+/************************************************************
+ * GITHUB: the pink/lilac "Wi-Fi" bubble
+ ************************************************************/
+.github {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 14rem;
+	height: auto;
+	display: block;
+	overflow: visible; /* the title tab hangs off the top edge */
+	padding: 1.3rem 0.8rem 0.6rem;
+	background:
+		repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 14px, rgba(255, 255, 255, 0.22) 14px 26px),
+		linear-gradient(160deg, #ffd8ee 0%, #f2a6da 48%, #b98be8 100%);
+	color: #15150f;
+	border: 3px solid var(--ink);
+	border-radius: 28px 28px 38px 38px;
+	box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.7), 0 3px 0 rgba(0, 0, 0, 0.85), 0 10px 18px -8px rgba(0, 0, 0, 0.4);
+}
+
+.github-head {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	margin: 0 0 0.35rem;
+}
+
+/* the title hangs off the top edge like a label tab */
+.github-title {
+	position: absolute;
+	top: -0.8rem;
+	left: 0.9rem;
+	padding: 0 0.8rem 0.1rem;
+	background: #15150f;
+	color: #ffe45a;
+	font-size: 0.9rem;
+	font-weight: 900;
+	line-height: 1.3;
+	border: 2px solid #15150f;
+	border-radius: 999px;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.github-title a:hover { color: #fff; }
+
+.github-total {
+	padding: 0 0.5rem;
+	background: rgba(255, 255, 255, 0.85);
+	font-size: 0.68rem;
+	font-weight: 900;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+	border: 2px solid var(--ink);
+	border-radius: 999px;
+}
+
+/* grid-template resets any template areas / row sizes the base stylesheet gives the grid */
+.github-grid {
+	display: grid;
+	grid-template: none / repeat(7, minmax(0, 1fr));
+	grid-auto-rows: auto;
+	align-content: start;
+	height: auto;
+	min-height: 0;
+	overflow: visible;
+	gap: 3px;
+}
+
+.github-weekday {
+	text-align: center;
+	font-size: 0.58rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	line-height: 1.2;
+}
+
+.github-cell {
+	box-sizing: border-box;
+	width: auto;
+	height: auto;
+	min-height: 0;
+	aspect-ratio: 1;
+	background: var(--level-0);
+	border: 1.5px solid var(--ink);
+	border-radius: 4px;
+	transition: transform 0.12s ease;
+}
+.github-cell[data-level="1"] { background: var(--level-1); }
+.github-cell[data-level="2"] { background: var(--level-2); }
+.github-cell[data-level="3"] { background: var(--level-3); }
+.github-cell[data-level="4"] { background: var(--level-4); }
+.github-cell.is-pad,
+.github-cell.is-future { background: transparent; border-color: transparent; }
+.github-cell.is-future { border-color: rgba(21, 21, 15, 0.25); border-style: dashed; }
+.github-cell:not(.is-pad):not(.is-future):hover { transform: scale(1.25); position: relative; z-index: 2; box-shadow: 0 0 0 2px #fff; }
+
+.github-legend {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 3px;
+	margin: 0.4rem 0 0;
+	font-size: 0.58rem;
+	font-weight: 800;
+	line-height: 1;
+	text-transform: uppercase;
+}
+.github-swatch { width: 0.65rem; height: 0.65rem; background: var(--level-0); border: 1.5px solid var(--ink); border-radius: 3px; }
+.github-swatch[data-level="1"] { background: var(--level-1); }
+.github-swatch[data-level="2"] { background: var(--level-2); }
+.github-swatch[data-level="3"] { background: var(--level-3); }
+.github-swatch[data-level="4"] { background: var(--level-4); }
+
+/************************************************************
+ * SERVERS: the dome buttons (Vault / Options / Data)
+ ************************************************************/
+.servers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.8rem 0.9rem;
+	width: auto; /* the base pins the list to 160px, which stacked the tiles */
+	margin: 0;
+	padding: 0;
+}
+
+.server {
+	--dome-a: #b9ffb4;
+	--dome-b: #35d12a;
+	--dome-ink: #b8ffb2;
+	position: relative;
+	box-sizing: border-box;
+	display: block;
+	flex: 0 1 9.8rem;
+	margin: 0;
+	padding: 1.1rem 0.7rem 2.3rem;
+	background:
+		radial-gradient(ellipse 80% 40% at 30% 12%, rgba(255, 255, 255, 0.65), transparent 70%),
+		linear-gradient(180deg, var(--dome-a) 0%, var(--dome-b) 100%);
+	color: #15150f;
+	border: 3px solid var(--ink);
+	border-radius: 70px 70px 12px 12px / 56px 56px 12px 12px;
+	box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 3px 0 rgba(0, 0, 0, 0.85), 0 10px 18px -8px rgba(0, 0, 0, 0.4);
+	transition: transform 0.16s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.2s ease;
+}
+
+/* the base strips top/bottom padding from the first/last row and adds a rule between rows;
+   these selectors out-rank that so every dome keeps its own padding and outline */
+.servers .server,
+.servers .server:first-child,
+.servers .server:last-child { padding: 1.1rem 0.7rem 2.3rem; }
+.servers .server + .server { border-top: 3px solid var(--ink); }
+
+.server:nth-child(3n+2) { --dome-a: #ecd0ff; --dome-b: #a76df0; --dome-ink: #e8ceff; }
+.server:nth-child(3n+3) { --dome-a: #c8fcff; --dome-b: #1fcdf2; --dome-ink: #c4fbff; }
+
+.server:hover {
+	transform: translateY(-3px) scale(1.03);
+	box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), 0 3px 0 rgba(0, 0, 0, 0.85), 0 0 0 3px #ffd23a, 0 0 18px 3px rgba(255, 210, 58, 0.6);
+}
+
+.server-head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	margin: 0 0 0.35rem;
+	text-align: center;
+}
+/* the black strip along the bottom carries the server's name, like the button labels */
+.server-name {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 0.1rem 0 0.2rem;
+	background: #15150f;
+	color: var(--dome-ink);
+	font-size: 0.95rem;
+	font-weight: 900;
+	line-height: 1.3;
+	text-align: center;
+	border-radius: 0 0 8px 8px;
+}
+.server-ip {
+	padding: 0 0.5rem;
+	background: rgba(21, 21, 15, 0.82);
+	color: #fff;
+	font-size: 0.62rem;
+	font-weight: 800;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+	border-radius: 999px;
+}
+
+/* grid-template (shorthand) clears any template areas the base stylesheet gives a meter;
+   the children are put back on auto placement so label / bar / value sit on one row */
+.meter {
+	display: grid;
+	grid-template: none / 5em minmax(0, 1fr) 2.5em;
+	align-items: center;
+	gap: 4px;
+	margin: 0 0 3px;
+	font-size: 0.6rem;
+	font-weight: 900;
+	line-height: 1.2;
+}
+.meter > * { grid-area: auto; grid-row: auto; grid-column: auto; }
+.meter-label { text-transform: uppercase; letter-spacing: 0.02em; }
+.meter-value { text-align: right; font-variant-numeric: tabular-nums; }
+
+.meter-track {
+	height: 8px;
+	overflow: hidden;
+	background: #15150f;
+	border: 2px solid #15150f;
+	border-radius: 999px;
+}
+.meter-fill {
+	width: var(--pct, 0%);
+	height: 100%;
+	background: linear-gradient(180deg, #d8ff9e 0%, #49d63a 100%);
+	border-right: 2px solid #15150f;
+	transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+.meter-fill[style*="--pct: 0%"] { border-right: 0; }
+.meter-fill.is-high { background: linear-gradient(180deg, #ff9a90 0%, #e62e2e 100%); }
+
+.server.is-offline { filter: grayscale(1) brightness(0.9); opacity: 0.7; }
+
+/************************************************************
+ * POPUPS: weather, live score and lyrics cards (info-box style)
+ ************************************************************/
+.popup {
+	position: fixed;
+	z-index: 100;
+	box-sizing: border-box;
+	overflow: hidden;
+	padding: 20px 14px 12px;
+	background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
+	color: #1a1a14;
+	font-size: 0.85rem;
+	font-weight: 700;
+	border: 3px solid #15150f;
+	border-radius: 14px;
+	box-shadow: inset 0 0 0 1px #fff, 0 4px 0 #15150f, 0 14px 26px rgba(0, 0, 0, 0.35);
+	pointer-events: none;
+}
+.popup[hidden] { display: none; }
+
+/* an olive striped title strip, like the bumpers */
+.popup::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 8px;
+	background: repeating-linear-gradient(to bottom, var(--brawl-stripe-light) 0 2px, var(--brawl-stripe-dark) 2px 4px);
+	border-bottom: 3px solid var(--brawl-olive);
+}
+
+/* Weather card */
+.weather-card { width: 340px; max-width: calc(100vw - 20px); }
+.weather-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.weather-card-city { font-size: 1.05rem; font-weight: 900; text-transform: uppercase; }
+.weather-card-offset { padding: 0 8px; background: #15150f; color: #ffe45a; font-size: 0.7rem; font-weight: 800; border-radius: 999px; }
+
+.weather-now { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.weather-now .weather-icon { width: 2.6rem; height: 2.6rem; }
+.weather-now-temp { color: #15150f; font-size: 2rem; font-weight: 900; line-height: 1; } /* the base uses the (pale yellow) hover accent here */
+.weather-now-sub { color: #55554a; font-size: 0.78rem; }
+
+.weather-hours { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; margin-bottom: 8px; }
+.weather-hour {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 4px 1px;
+	background: rgba(21, 21, 15, 0.06);
+	border: 1.5px solid rgba(21, 21, 15, 0.18);
+	border-radius: 8px;
+	font-size: 0.64rem;
+}
+.weather-hour .weather-icon { width: 1.5em; height: 1.5em; }
+.weather-hour-label { color: #55554a; font-weight: 800; text-transform: lowercase; }
+.weather-hour-temp { font-weight: 900; }
+.weather-rain { width: 100%; height: 4px; overflow: hidden; background: rgba(21, 21, 15, 0.15); border-radius: 999px; }
+.weather-rain i { display: block; width: var(--pct, 0%); height: 100%; background: #2d8ae8; }
+
+.weather-caption { margin: 0 0 8px; padding: 3px 8px; background: #fff7b0; border: 2px solid #15150f; border-radius: 8px; font-size: 0.74rem; font-weight: 800; }
+
+.weather-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.weather-facts > div { padding: 3px 6px; background: rgba(21, 21, 15, 0.06); border-radius: 8px; }
+.weather-fact-label { display: block; color: #55554a; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; }
+.weather-fact-value { display: block; font-size: 0.82rem; font-weight: 900; }
+
+.weather-fx { padding-top: 6px; border-top: 2px dashed rgba(21, 21, 15, 0.3); }
+.weather-fx-pair { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; color: #55554a; }
+.weather-fx-rate { font-size: 1.05rem; font-weight: 900; }
+.weather-fx-range { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 800; color: #55554a; }
+.weather-fx-track { position: relative; flex: 1; height: 6px; background: rgba(21, 21, 15, 0.18); border-radius: 999px; }
+.weather-fx-track i { position: absolute; top: -3px; left: var(--pos, 50%); width: 6px; height: 12px; background: #e62e2e; border: 1.5px solid #15150f; border-radius: 3px; transform: translateX(-50%); }
+
+/* Live score card */
+.live-card { width: 320px; max-width: calc(100vw - 20px); }
+.live-card .matchup { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.live-card .side { display: inline-flex; align-items: center; gap: 6px; }
+.live-card .side .logo { width: 2.2rem; height: 2.2rem; object-fit: contain; }
+.live-card .side .abbr { font-weight: 900; text-transform: uppercase; }
+.live-card .side b { font-size: 1.7rem; font-weight: 900; font-variant-numeric: tabular-nums; color: #e62e2e; text-shadow: 1px 1px 0 #ffd23a; }
+.live-card .sep { font-weight: 900; color: #55554a; text-transform: lowercase; }
+.live-card .status { margin: 6px auto 0; width: max-content; padding: 0 12px; background: #15150f; color: #ffe45a; font-weight: 900; text-transform: lowercase; border-radius: 999px; }
+.live-card .play { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 2px dashed rgba(21, 21, 15, 0.3); font-size: 0.8rem; }
+.live-card .play .shot { width: 2.8rem; height: 2.1rem; object-fit: cover; object-position: top; background: rgba(21, 21, 15, 0.08); border-radius: 6px; }
+.live-card .when { margin-right: 6px; color: #e62e2e; font-weight: 900; }
+.live-card .pts { margin-left: 6px; padding: 0 6px; background: #3fcf2e; border: 1.5px solid #15150f; border-radius: 6px; font-weight: 900; }
+
+/* Lyrics card */
+.lyrics-card { display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(420px, calc(100vw - 20px)); }
+.lyrics-art { width: 4.4rem; height: 4.4rem; object-fit: cover; border: 3px solid #15150f; border-radius: 10px; }
+.lyrics-text { min-width: 0; }
+.lyrics-song { font-size: 1.05rem; font-weight: 900; text-transform: uppercase; line-height: 1.15; }
+.lyrics-artist { display: inline-block; margin: 3px 0; padding: 0 9px; background: #ffd23a; border: 2px solid #15150f; border-radius: 999px; font-weight: 800; }
+.lyrics-meta { color: #55554a; font-size: 0.78rem; }
+
+/************************************************************
+ * Minimal view: just the greeting and the nav buttons
+ ************************************************************/
+:root[data-view="minimal"] .weather,
+:root[data-view="minimal"] .nba,
+:root[data-view="minimal"] .dash-github,
+:root[data-view="minimal"] .dash-servers,
+:root[data-view="minimal"] .lyrics,
+:root[data-view="minimal"] .popup { display: none; }
+
+:root[data-view="minimal"] .dash {
+	grid-template-columns: minmax(0, 560px);
+	grid-template-areas: "nav";
+}
+
+/************************************************************
+ * Narrow screens: slot contents tighten up
+ ************************************************************/
+@media (max-width: 1280px) {
+	.ident h2 { display: none; }
+}
+
+@media (max-width: 820px) {
+	.ident { row-gap: 0; }
+	.ident::before { display: none; }
+	main nav { border-radius: 26px; }
+	main nav:nth-child(even) { margin-left: 0 !important; }
+}
+
+/************************************************************
+ * Motion
+ ************************************************************/
+@keyframes brawl-sheen {
+	from { transform: translateX(-170%) skewX(-24deg); }
+	to { transform: translateX(360%) skewX(-24deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.left-image, .right-image, .live { animation: none; }
+	main nav ul li a:hover::after, main nav ul li a:focus-visible::after { animation: none; }
+	* { transition-duration: 0.01ms !important; }
+}
